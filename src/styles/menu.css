@@ -545,7 +545,6 @@ body[data-theme='dark'] .menu-stat--ifood span {
   overflow: hidden;
   animation: fade-scale 0.9s ease both;
   transition: transform 0.25s ease;
-  will-change: transform;
   text-align: center;
 }
 
@@ -620,7 +619,6 @@ body[data-theme='dark'] .menu-stat--ifood span {
   object-fit: cover;
   display: block;
   transform-origin: center;
-  will-change: transform;
   backface-visibility: hidden;
   transition: transform 0.35s ease;
   animation: menuDishFloat 7s ease-in-out infinite;

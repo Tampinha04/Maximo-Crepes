@@ -1,0 +1,7 @@
+{
+  "name": "maximo-crepes-site",
+  "private": true,
+  "scripts": {
+    "sync:anota": "node scripts/sync-anota-menu.js"
+  }
+}

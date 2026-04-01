@@ -7,6 +7,10 @@
       name="description"
       content="Cardápio completo da Máximo Crepes: crepes salgados, especiais, vegetarianos, doces e hambúrgueres artesanais preparados com ingredientes selecionados."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -15,12 +19,12 @@
       referrerpolicy="no-referrer"
     />
     <script
+      defer
       src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
       integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <script src="https://unpkg.com/scrollreveal"></script>
     <link rel="stylesheet" href="styles/styles.css" />
     <link rel="stylesheet" href="styles/cardapio.css" />
     <link rel="icon" href="images/logo.png" type="image/png" />
@@ -88,6 +92,7 @@
           <li class="nav-item"><a href="#crepes-doces">Crepes doces</a></li>
           <li class="nav-item"><a href="#hamburgueres-tradicionais">Hambúrgueres tradicionais</a></li>
           <li class="nav-item"><a href="#hamburgueres-artesanais">Hambúrgueres artesanais</a></li>
+          <li class="nav-item"><a href="#bebidas">Bebidas</a></li>
           <li class="nav-item"><a href="../index.html#home">Voltar para o site</a></li>
         </ul>
         <button id="mobile_theme_toggle" class="theme-toggle mobile-only" type="button" aria-pressed="false">
@@ -133,7 +138,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
         </div>
         <div class="menu-hero__media" aria-label="Espaço para imagem 1080 por 1080 pixels">
           <div class="menu-hero__photo-shell">
-            <img src="images/imagem chamativa.png" alt="Crepe artesanal servido com recheio farto" loading="lazy" />
+            <img src="images/imagem chamativa.png" alt="Crepe artesanal servido com recheio farto" loading="eager" decoding="async" fetchpriority="high" width="1080" height="1080" />
           </div>
           <span class="menu-hero__media-caption"></span>
         </div>
@@ -173,7 +178,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
           <i class="fa-solid fa-bars" aria-hidden="true"></i>
         </button>
         <div class="menu-tabs__overlay" hidden></div>
-        <div
+                        <div
           id="menu-tabs-panel"
           class="menu-tabs__panel"
           role="group"
@@ -185,181 +190,182 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
           <button type="button" class="menu-tab" data-target="#crepes-doces">Crepes doces</button>
           <button type="button" class="menu-tab" data-target="#hamburgueres-tradicionais">Hambúrgueres tradicionais</button>
           <button type="button" class="menu-tab" data-target="#hamburgueres-artesanais">Hambúrgueres artesanais</button>
+          <button type="button" class="menu-tab" data-target="#bebidas">Bebidas</button>
         </div>
       </nav>
 
-      <section id="menu-principal" class="menu-sections">
+                  <section id="menu-principal" class="menu-sections">
         <section id="crepes-salgados" class="menu-category">
           <header class="menu-category__header">
             <h2>Crepes salgados</h2>
             <p>Receitas clássicas com massa leve e recheios generosos para qualquer momento do dia.</p>
           </header>
           <div class="menu-grid">
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/1gnTgwqN/papai.png" alt="Crepe do Papai com carne de sol, bacon e calabresa" loading="lazy" />
+                <img src="images/cardapio/anota/crepe-do-papai.jpg" alt="Crepe do Papai" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Crepe do Papai</h3>
+                  <h3 class="menu-card__title">Crepe do Papai</h3>
                 </header>
-                <p class="menu-card__description">Queijo, carne de sol, bacon, calabresa, milho, tomate, orégano e catupiry.</p>
+                <p class="menu-card__description">Queijo, carne de sol, calabresa, bacon, milho, tomate, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 28,00</span>
+                  <span class="menu-card__price">R$ 30,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/1gnTgwNd/mamae.png" alt="Crepe da Mamãe com frango, bacon e calabresa" loading="lazy" />
+                <img src="images/cardapio/anota/crepe-da-mamae.png" alt="Crepe da Mamãe" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Crepe da Mamãe</h3>
+                  <h3 class="menu-card__title">Crepe da Mamãe</h3>
                 </header>
-                <p class="menu-card__description">Queijo, frango, bacon, calabresa, milho, tomate, orégano e catupiry.</p>
+                <p class="menu-card__description">Queijo, frango, calabresa, bacon, milho, tomate, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 28,00</span>
+                  <span class="menu-card__price">R$ 30,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/zyP6X03p/carnedesol.png" alt="Crepe Carne de Sol com milho e catupiry" loading="lazy" />
+                <img src="images/cardapio/anota/carne-de-sol.png" alt="Carne de Sol" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Carne de Sol</h3>
+                  <h3 class="menu-card__title">Carne de Sol</h3>
                 </header>
                 <p class="menu-card__description">Queijo, carne de sol, milho, tomate, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 25,00</span>
+                  <span class="menu-card__price">R$ 28,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/PCq0jBfQ/baconcomcatupiry.png" alt="Crepe Bacon com Catupiry" loading="lazy" />
+                <img src="images/cardapio/anota/bacon-com-catupiry.png" alt="Bacon com Catupiry" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Bacon com Catupiry</h3>
+                  <h3 class="menu-card__title">Bacon com Catupiry</h3>
                 </header>
                 <p class="menu-card__description">Queijo, bacon, milho, tomate, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 25,00</span>
+                  <span class="menu-card__price">R$ 28,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/nXwgc0Mg/frangocombacon.jpg" alt="Crepe Frango com Bacon" loading="lazy" />
+                <img src="images/cardapio/anota/frango-com-bacon.png" alt="Frango com Bacon" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Frango com Bacon</h3>
+                  <h3 class="menu-card__title">Frango com Bacon</h3>
                 </header>
                 <p class="menu-card__description">Queijo, frango, bacon, milho, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 24,00</span>
+                  <span class="menu-card__price">R$ 26,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/LJ0w6NnK/frangocomcalabresa.png" alt="Ilustra??o do crepe Frango com Calabresa" loading="lazy" />
+                <img src="images/cardapio/anota/frango-com-calabresa.png" alt="Frango com Calabresa" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Frango com Calabresa</h3>
+                  <h3 class="menu-card__title">Frango com Calabresa</h3>
                 </header>
                 <p class="menu-card__description">Queijo, frango, calabresa, milho, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 23,00</span>
+                  <span class="menu-card__price">R$ 26,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/9DfshvXt/calabresa.png" alt="Crepe Calabresa" loading="lazy" />
+                <img src="images/cardapio/anota/calabresa.png" alt="Calabresa" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Calabresa</h3>
+                  <h3 class="menu-card__title">Calabresa</h3>
                 </header>
                 <p class="menu-card__description">Queijo, calabresa, milho, tomate, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 22,00</span>
+                  <span class="menu-card__price">R$ 26,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/ZWD2KV0Q/frangocomazeitona.jpg" alt="Crepe Frango com Azeitona" loading="lazy" />
+                <img src="images/cardapio/anota/calabresa-e-presunto.png" alt="Calabresa e Presunto" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Frango com Azeitona</h3>
+                  <h3 class="menu-card__title">Calabresa e Presunto</h3>
+                </header>
+                <p class="menu-card__description">Queijo, calabresa, presunto, milho, tomate, orégano e catupiry.</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 26,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/frango-com-azeitona.png" alt="Frango com Azeitona" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Frango com Azeitona</h3>
                 </header>
                 <p class="menu-card__description">Queijo, frango, azeitona, milho, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 23,00</span>
+                  <span class="menu-card__price">R$ 26,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/hX36PpfR/frangocompalmito.jpg" alt="Crepe Frango com Palmito" loading="lazy" />
+                <img src="images/cardapio/anota/frango-com-palmito.jpg" alt="Frango com Palmito" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Frango com Palmito</h3>
+                  <h3 class="menu-card__title">Frango com Palmito</h3>
                 </header>
                 <p class="menu-card__description">Queijo, frango, palmito, milho, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 23,00</span>
+                  <span class="menu-card__price">R$ 26,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/bZFWN3s8/frangocomcatupiry.png" alt="Crepe Frango com Catupiry" loading="lazy" />
+                <img src="images/cardapio/anota/frango-com-catupiry.png" alt="Frango com Catupiry" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Frango com Catupiry</h3>
+                  <h3 class="menu-card__title">Frango com Catupiry</h3>
                 </header>
                 <p class="menu-card__description">Queijo, frango, milho, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
+                  <span class="menu-card__price">R$ 23,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/GB8NBGy4/napolitano.png" alt="Crepe Napolitano com presunto e tomate" loading="lazy" />
+                <img src="images/cardapio/anota/napolitano.png" alt="Napolitano" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Napolitano</h3>
+                  <h3 class="menu-card__title">Napolitano</h3>
                 </header>
                 <p class="menu-card__description">Queijo, presunto, milho, tomate, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card">
-              <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe de Queijo" loading="lazy" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                    <h3 class="menu-card__title">Crepe de Queijo</h3>
-                </header>
-                <p class="menu-card__description">Queijo e orégano.</p>
-                <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 15,00</span>
+                  <span class="menu-card__price">R$ 23,00</span>
                 </div>
               </div>
             </article>
@@ -371,73 +377,101 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             <p>Combinações exclusivas com borda de queijo e ingredientes selecionados.</p>
           </header>
           <div class="menu-grid">
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/5XtDVZ9g/bacon-supreme.png" alt="Crepe Bacon Supreme com cheddar" loading="lazy" />
+                <img src="images/cardapio/anota/bacon-supreme.png" alt="Bacon Supreme" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Bacon Supreme</h3>
+                  <h3 class="menu-card__title">Bacon Supreme</h3>
                 </header>
-                <p class="menu-card__description">Queijo, bacon, tomate, cheddar, manjericão, orégano e borda de queijo.</p>
+                <p class="menu-card__description">Queijo, bacon, tomate, manjericão, cheddar, orégano E borda de queijo.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 30,00</span>
+                  <span class="menu-card__price">R$ 35,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/ZWqXS1YL/baconcombanana.png" alt="Crepe Bacon com Banana e borda de queijo" loading="lazy" />
+                <img src="images/cardapio/anota/calabresa-supreme.png" alt="Calabresa Supreme" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Bacon com Banana</h3>
+                  <h3 class="menu-card__title">Calabresa Supreme</h3>
                 </header>
-                <p class="menu-card__description">Queijo, bacon, banana, milho, tomate, orégano, catupiry e borda de queijo.</p>
+                <p class="menu-card__description">Queijo, calabresa, milho, tomate, cebola caramelizada, cheddar, orégano e borda de queijo.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 30,00</span>
+                  <span class="menu-card__price">R$ 35,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/MnrNKdXd/carnedesolespecial.png" alt="Ilustra??o do crepe Carne de Sol Especial" loading="lazy" />
+                <img src="images/cardapio/anota/carne-de-sol-especial.png" alt="Carne de Sol Especial" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Carne de Sol Especial</h3>
+                  <h3 class="menu-card__title">Carne de Sol Especial</h3>
                 </header>
-                <p class="menu-card__description">Queijo, carne de sol, tomate, milho, cheddar, orégano e borda de queijo.</p>
+                <p class="menu-card__description">Queijo, carne de sol, milho, tomate, cebola caramelizada, orégano e borda de queijo.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 30,00</span>
+                  <span class="menu-card__price">R$ 35,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe Carne com Banana" loading="lazy" />
+                <img src="images/cardapio/anota/carne-com-banana.png" alt="Carne com Banana" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Carne com Banana</h3>
+                  <h3 class="menu-card__title">Carne com Banana</h3>
                 </header>
                 <p class="menu-card__description">Queijo, carne de sol, banana, milho, tomate, orégano, catupiry e borda de queijo.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 30,00</span>
+                  <span class="menu-card__price">R$ 35,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/4YFqNBnM/frangocaipira.png" alt="Ilustra??o do crepe Frango Caipira" loading="lazy" />
+                <img src="images/cardapio/anota/frango-caipira.png" alt="Frango Caipira" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Frango Caipira</h3>
+                  <h3 class="menu-card__title">Frango Caipira</h3>
                 </header>
                 <p class="menu-card__description">Queijo, frango, bacon, ovo, cheddar, milho, orégano e borda de queijo.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 30,00</span>
+                  <span class="menu-card__price">R$ 35,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/pepperoni.png" alt="Pepperoni" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Pepperoni</h3>
+                </header>
+                <p class="menu-card__description">Queijo, pepperoni, tomate, orégano e borda de queijo.</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 35,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/peito-de-peru.png" alt="Peito de Peru" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Peito de Peru</h3>
+                </header>
+                <p class="menu-card__description">Queijo, peito de peru, tomate seco, rúcula, orégano e borda de queijo.</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 35,00</span>
                 </div>
               </div>
             </article>
@@ -449,45 +483,59 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             <p>Opções leves e cheias de sabor, sem abrir mão da cremosidade.</p>
           </header>
           <div class="menu-grid">
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/XZRP9qfy/vegetariano.png" alt="Ilustra??o do crepe Vegetariano" loading="lazy" />
+                <img src="images/cardapio/anota/vegetariano.png" alt="Vegetariano" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Vegetariano</h3>
+                  <h3 class="menu-card__title">Vegetariano</h3>
                 </header>
                 <p class="menu-card__description">Queijo, palmito, azeitona, tomate, milho, orégano e catupiry.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 25,00</span>
+                  <span class="menu-card__price">R$ 26,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/mcvn7kYr/ruculacomtomateseco.png" alt="Ilustra??o do crepe Rúcula com Tomate Seco" loading="lazy" />
+                <img src="images/cardapio/anota/rucula-com-tomate-seco.png" alt="Rúcula com Tomate Seco" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Rúcula com Tomate Seco</h3>
+                  <h3 class="menu-card__title">Rúcula com Tomate Seco</h3>
                 </header>
-                <p class="menu-card__description">Queijo, tomate seco, tomate, rúcula e orégano.</p>
+                <p class="menu-card__description">Queijo, tomate, tomate seco, rúcula e orégano.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 22,00</span>
+                  <span class="menu-card__price">R$ 24,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/Ffdqf3Jw/margherita.jpg" alt="Crepe Margherita com tomate e manjericão" loading="lazy" />
+                <img src="images/cardapio/anota/margherita.png" alt="Margherita" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Margherita</h3>
+                  <h3 class="menu-card__title">Margherita</h3>
                 </header>
-                <p class="menu-card__description">Queijo, tomate, manjericão e orégano.</p>
+                <p class="menu-card__description">Queijo, tomate, manjericão e orégano</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
+                  <span class="menu-card__price">R$ 22,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/crepe-de-queijo.png" alt="Crepe de Queijo" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Crepe de Queijo</h3>
+                </header>
+                <p class="menu-card__description">Queijo e orégano</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 18,00</span>
                 </div>
               </div>
             </article>
@@ -499,171 +547,171 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             <p>Combinações doces para fechar o pedido com chave de ouro.</p>
           </header>
           <div class="menu-grid">
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/2qbJqhZj/morangocomchocolate.png" alt="Ilustra??o do crepe Tropical" loading="lazy" />
+                <img src="images/cardapio/anota/tropical.png" alt="Tropical" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Tropical</h3>
+                  <h3 class="menu-card__title">Tropical</h3>
                 </header>
-                <p class="menu-card__description">Queijo, morango, chocolate, leite condensado e coco ralado.</p>
+                <p class="menu-card__description">Queijo, morango, banana, coco ralado, leite condensado e chocolate.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 22,00</span>
+                  <span class="menu-card__price">R$ 27,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/2qbJqhZj/morangocomchocolate.png" alt="Ilustra??o do crepe Morango com Chocolate" loading="lazy" />
+                <img src="images/cardapio/anota/morango-com-chocolate.png" alt="Morango c/ Chocolate" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Morango com Chocolate</h3>
+                  <h3 class="menu-card__title">Morango c/ Chocolate</h3>
                 </header>
-                <p class="menu-card__description">Queijo, morango, chocolate e leite condensado.</p>
+                <p class="menu-card__description">Queijo, morango, leite condensado e chocolate.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 21,00</span>
+                  <span class="menu-card__price">R$ 25,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Crepe Ouro Branco com chocolate" loading="lazy" />
+                <img src="images/cardapio/anota/ouro-branco.png" alt="Ouro Branco" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Ouro Branco</h3>
+                  <h3 class="menu-card__title">Ouro Branco</h3>
                 </header>
-                <p class="menu-card__description">Queijo, bombom Ouro Branco e chocolate.</p>
+                <p class="menu-card__description">Queijo, ouro branco e chocolate.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
+                  <span class="menu-card__price">R$ 24,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe Banana com Chocolate" loading="lazy" />
+                <img src="images/cardapio/anota/banana-com-chocolate.png" alt="Banana c/ Chocolate" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Banana com Chocolate</h3>
+                  <h3 class="menu-card__title">Banana c/ Chocolate</h3>
                 </header>
-                <p class="menu-card__description">Queijo, banana, chocolate, canela e leite condensado.</p>
+                <p class="menu-card__description">Queijo, banana, canela, leite condensado e chocolate.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
+                  <span class="menu-card__price">R$ 23,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe Banana Caramelada" loading="lazy" />
+                <img src="images/cardapio/anota/banana-caramelada.png" alt="Banana Caramelada" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Banana Caramelada</h3>
+                  <h3 class="menu-card__title">Banana Caramelada</h3>
                 </header>
-                <p class="menu-card__description">Queijo, banana, caramelo e canela.</p>
+                <p class="menu-card__description">Queijo, banana, canela e caramelo.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
+                  <span class="menu-card__price">R$ 23,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/TyLSygD5/prestigio.jpg" alt="Crepe Prestígio com chocolate e coco" loading="lazy" />
+                <img src="images/cardapio/anota/chocolate-com-pacoca.png" alt="Chocolate com Paçoca" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Prestígio</h3>
-                </header>
-                <p class="menu-card__description">Queijo, chocolate, coco ralado e leite condensado.</p>
-                <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card">
-              <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe Chocolate com Paçoca" loading="lazy" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                    <h3 class="menu-card__title">Chocolate com Paçoca</h3>
+                  <h3 class="menu-card__title">Chocolate com Paçoca</h3>
                 </header>
                 <p class="menu-card__description">Queijo, paçoca e chocolate.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
+                  <span class="menu-card__price">R$ 23,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe Paçoquita" loading="lazy" />
+                <img src="images/cardapio/anota/pacoquita.png" alt="Paçoquita" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Paçoquita</h3>
+                  <h3 class="menu-card__title">Paçoquita</h3>
                 </header>
                 <p class="menu-card__description">Queijo, paçoca, coco ralado e leite condensado.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
+                  <span class="menu-card__price">R$ 23,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe Creme de Avelã" loading="lazy" />
+                <img src="images/cardapio/anota/prestigio.png" alt="Prestígio" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Creme de Avelã</h3>
+                  <h3 class="menu-card__title">Prestígio</h3>
                 </header>
-                <p class="menu-card__description">Queijo e creme de avelã.</p>
+                <p class="menu-card__description">Queijo, coco ralado, leite condensado e chocolate</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 18,00</span>
+                  <span class="menu-card__price">R$ 23,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe Doce de Leite" loading="lazy" />
+                <img src="images/cardapio/anota/creme-de-avela.png" alt="Creme de Avelã" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Doce de Leite</h3>
+                  <h3 class="menu-card__title">Creme de Avelã</h3>
+                </header>
+                <p class="menu-card__description">Queijo e chocolate.</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 20,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/doce-de-leite.png" alt="Doce de Leite" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Doce de Leite</h3>
                 </header>
                 <p class="menu-card__description">Queijo, coco ralado e doce de leite.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 18,00</span>
+                  <span class="menu-card__price">R$ 20,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe Leite Condensado" loading="lazy" />
+                <img src="images/cardapio/anota/leite-condensado.png" alt="Leite Condensado" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Leite Condensado</h3>
+                  <h3 class="menu-card__title">Leite Condensado</h3>
                 </header>
                 <p class="menu-card__description">Queijo, coco ralado e leite condensado.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 18,00</span>
+                  <span class="menu-card__price">R$ 20,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" alt="Ilustra??o do crepe Romeu e Julieta" loading="lazy" />
+                <img src="images/cardapio/anota/romeu-e-julieta.png" alt="Romeu e Julieta" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Romeu e Julieta</h3>
+                  <h3 class="menu-card__title">Romeu e Julieta</h3>
                 </header>
-                <p class="menu-card__description">Queijo e goiabada.</p>
+                <p class="menu-card__description">Queijo e goiabada</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 18,00</span>
+                  <span class="menu-card__price">R$ 20,00</span>
                 </div>
               </div>
             </article>
@@ -675,73 +723,73 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             <p>Lanches práticos e cheios de recheio para acompanhar seu crepe preferido.</p>
           </header>
           <div class="menu-grid">
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/7GSW949t/x-baguncinha.png" alt="Ilustra??o do lanche X-Baguncinha" loading="lazy" />
+                <img src="images/cardapio/anota/x-baguncinha.png" alt="X-Baguncinha" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">X-Baguncinha</h3>
+                  <h3 class="menu-card__title">X-Baguncinha</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, dois hambúrguers, dois queijos, dois presuntos, bacon, salsicha, ovo, alface, tomate e milho.</p>
+                <p class="menu-card__description">Pão, maionese, 2x hambúrgueres, 2x queijos, 2x presuntos, bacon, salsicha, ovo, alface, tomate e milho.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 30,00</span>
+                  <span class="menu-card__price">R$ 32,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/V01HHhH0/x-tudo.png" alt="Ilustra??o do lanche X-Tudo" loading="lazy" />
+                <img src="images/cardapio/anota/x-tudo.png" alt="X-Tudo" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">X-Tudo</h3>
+                  <h3 class="menu-card__title">X-Tudo</h3>
                 </header>
                 <p class="menu-card__description">Pão, maionese, hambúrguer, queijo, presunto, bacon, salsicha, ovo, alface, tomate e milho.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 25,00</span>
+                  <span class="menu-card__price">R$ 27,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/S2cvd4VS/x-bacon.png" alt="Ilustra??o do lanche X-Bacon" loading="lazy" />
+                <img src="images/cardapio/anota/x-bacon.png" alt="X-Bacon" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">X-Bacon</h3>
+                  <h3 class="menu-card__title">X-Bacon</h3>
                 </header>
                 <p class="menu-card__description">Pão, maionese, hambúrguer, queijo, presunto, bacon, ovo, alface, tomate e milho.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 23,00</span>
+                  <span class="menu-card__price">R$ 25,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/XrDm7QXs/foto-sem-foto2.png" alt="Ilustra??o do lanche X-Salada" loading="lazy" />
+                <img src="images/cardapio/anota/x-salada.png" alt="X-Salada" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">X-Salada</h3>
+                  <h3 class="menu-card__title">X-Salada</h3>
                 </header>
                 <p class="menu-card__description">Pão, maionese, hambúrguer, queijo, presunto, ovo, alface, tomate e milho.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 20,00</span>
+                  <span class="menu-card__price">R$ 22,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/mz75j4Vs/x-burguer.jpg" alt="Ilustra??o do lanche X-Burguer" loading="lazy" />
+                <img src="images/cardapio/anota/x-burger.jpg" alt="X-Burguer" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">X-Burguer</h3>
+                  <h3 class="menu-card__title">X-Burguer</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, hambúrguer e queijo.</p>
+                <p class="menu-card__description">Pão, maionese, hambúrguer e queijo</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 13,00</span>
+                  <span class="menu-card__price">R$ 15,00</span>
                 </div>
               </div>
             </article>
@@ -750,104 +798,322 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
         <section id="hamburgueres-artesanais" class="menu-category">
           <header class="menu-category__header">
             <h2>Hambúrgueres artesanais</h2>
-            <p>Blends selecionados com 150 g e combinações autorais.</p>
+            <p>Blends selecionados com 180 g e combinações autorais atualizadas do Anota Aí.</p>
           </header>
           <div class="menu-grid">
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/JyDgyZkw/maximoburger.png" alt="Máximo Burger com bacon e barbecue" loading="lazy" />
+                <img src="images/cardapio/anota/maximo-burger.png" alt="Máximo Burger" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Máximo Burger</h3>
+                  <h3 class="menu-card__title">Máximo Burger</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, barbecue, dois blends bovinos (150 g cada), queijo, bacon, tomate e alface.</p>
+                <p class="menu-card__description">Pão, maionese, barbecue, 2x blend Maturatta (180g cada), queijo, bacon, alface e tomate.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 32,00</span>
+                  <span class="menu-card__price">R$ 35,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/XrDm7QXs/foto-sem-foto2.png" alt="Ilustra??o do lanche Chicken Supreme" loading="lazy" />
+                <img src="images/cardapio/anota/supremo.png" alt="Supremo" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Chicken Supreme</h3>
+                  <h3 class="menu-card__title">Supremo</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend de frango com bacon (150 g), tomate, alface e cebola caramelizada com bacon.</p>
+                <p class="menu-card__description">Pão, maionese, Blend Maturatta® (180g), queijo, bacon, cream cheese e cebola caramelizada.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 30,00</span>
+                  <span class="menu-card__price">R$ 32,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/XrDm7QXs/foto-sem-foto2.png" alt="Ilustra??o do lanche Frango ao Pesto" loading="lazy" />
+                <img src="images/cardapio/anota/classico.png" alt="Classico" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Frango ao Pesto</h3>
+                  <h3 class="menu-card__title">Classico</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend de frango com bacon (150 g), tomate, alface e molho pesto.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), queijo, cebola caramelizada, picles, tomate e alface.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 28,00</span>
+                  <span class="menu-card__price">R$ 32,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/kV6ZVKbV/nordestino.png" alt="Ilustra??o do lanche Nordestino com queijo coalho" loading="lazy" />
+                <img src="images/cardapio/anota/original.png" alt="Original" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Nordestino</h3>
+                  <h3 class="menu-card__title">Original</h3>
                 </header>
-                <p class="menu-card__description">Pão, queijo coalho, melaço de cana, blend bovino (150 g) e queijo.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), cheddar, bacon e picles.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 28,00</span>
+                  <span class="menu-card__price">R$ 32,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/XrDm7QXs/foto-sem-foto2.png" alt="Ilustra??o do lanche Caramelizado Burger" loading="lazy" />
+                <img src="images/cardapio/anota/nordestino.png" alt="Nordestino" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Caramelizado Burger</h3>
+                  <h3 class="menu-card__title">Nordestino</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend bovino (150 g), cheddar e cebola caramelizada com bacon.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), bacon, queijo coalho e melaço de cana.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 27,00</span>
+                  <span class="menu-card__price">R$ 30,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/XrDm7QXs/foto-sem-foto2.png" alt="Ilustra??o do lanche American Burger" loading="lazy" />
+                <img src="images/cardapio/anota/caramelizado.png" alt="Caramelizado" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">American Burger</h3>
+                  <h3 class="menu-card__title">Caramelizado</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend bovino (150 g), queijo e bacon.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), cheddar e cebola caramelizada.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 27,00</span>
+                  <span class="menu-card__price">R$ 30,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card">
+            <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="https://i.postimg.cc/XrDm7QXs/foto-sem-foto2.png" alt="Ilustra??o do lanche Salad Burger" loading="lazy" />
+                <img src="images/cardapio/anota/american.png" alt="American" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                    <h3 class="menu-card__title">Salad Burger</h3>
+                  <h3 class="menu-card__title">American</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend bovino (150 g), queijo, ovo, alface e tomate.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), queijo e bacon.</p>
                 <div class="menu-card__footer">
-                    <span class="menu-card__price">R$ 26,00</span>
+                  <span class="menu-card__price">R$ 29,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/salad.png" alt="Salad" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Salad</h3>
+                </header>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), queijo, ovo, tomate e alface.</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 27,00</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+        <section id="bebidas" class="menu-category">
+          <header class="menu-category__header">
+            <h2>Bebidas</h2>
+            <p>Refrigerantes e águas para completar o seu pedido.</p>
+          </header>
+          <div class="menu-grid">
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/coca-cola-original-310-ml.png" alt="Coca-Cola Original 310 Ml" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Coca-Cola Original 310 Ml</h3>
+                </header>
+                <p class="menu-card__description">Lata 310ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 6,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/coca-cola-zero-acucar-310ml.webp" alt="Coca-Cola Zero Açucar 310ml" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Coca-Cola Zero Açucar 310ml</h3>
+                </header>
+                <p class="menu-card__description">Lata 310ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 6,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/coca-cola-original-600ml.png" alt="Coca-Cola Original 600ml" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Coca-Cola Original 600ml</h3>
+                </header>
+                <p class="menu-card__description">Garrafa 600ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 8,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/coca-cola-600ml-zero-acucar.webp" alt="Coca-Cola 600ml Zero Açucar" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Coca-Cola 600ml Zero Açucar</h3>
+                </header>
+                <p class="menu-card__description">Garrafa 600ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 8,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/coca-cola-garrafa-2l.png" alt="Coca-Cola Garrafa 2l" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Coca-Cola Garrafa 2l</h3>
+                </header>
+                <p class="menu-card__description">Garrafa 2l</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 14,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/guarana-antarctica-350ml.png" alt="Guaraná Antarctica 350ml" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Guaraná Antarctica 350ml</h3>
+                </header>
+                <p class="menu-card__description">Lata 350ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 6,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/guarana-zero-acucar-antarctica-350ml.jpg" alt="Guaraná Zero Açúcar Antarctica 350ml" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Guaraná Zero Açúcar Antarctica 350ml</h3>
+                </header>
+                <p class="menu-card__description">Lata 350ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 6,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/guarana-antarctica-garrafa-600ml.png" alt="Guaraná Antarctica Garrafa 600ml" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Guaraná Antarctica Garrafa 600ml</h3>
+                </header>
+                <p class="menu-card__description">Garrafa 600ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 8,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/guarana-antarctica-zero-acucar-600ml.webp" alt="Guaraná Antarctica Zero Açúcar 600ml" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Guaraná Antarctica Zero Açúcar 600ml</h3>
+                </header>
+                <p class="menu-card__description">Unidade 600ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 8,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/guarana-antarctica-2-l.png" alt="Guaraná Antárctica 2 L" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Guaraná Antárctica 2 L</h3>
+                </header>
+                <p class="menu-card__description">Garrafa 2l</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 14,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/limoneto-h2oh-500ml.png" alt="Limoneto H2oh 500ml" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Limoneto H2oh 500ml</h3>
+                </header>
+                <p class="menu-card__description">Garrafa 500ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 8,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/limao-h2oh-500ml.png" alt="Limão H2oh 500ml" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Limão H2oh 500ml</h3>
+                </header>
+                <p class="menu-card__description">Embalagem 500ml</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 8,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/agua-mineral-sem-gas.png" alt="Água Mineral Sem Gás" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Água Mineral Sem Gás</h3>
+                </header>
+                <p class="menu-card__description">Garrafa de Água mineral sem gás 500ml&#39;s</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 4,00</span>
+                </div>
+              </div>
+            </article>
+            <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media">
+                <img src="images/cardapio/anota/agua-mineral-gaseificada.png" alt="Água mineral gaseificada" loading="lazy" decoding="async" />
+              </figure>
+              <div class="menu-card__body">
+                <header class="menu-card__header">
+                  <h3 class="menu-card__title">Água mineral gaseificada</h3>
+                </header>
+                <p class="menu-card__description">Garrafa de água mineral gaseificada 500ml&#39;s</p>
+                <div class="menu-card__footer">
+                  <span class="menu-card__price">R$ 4,00</span>
                 </div>
               </div>
             </article>
@@ -862,7 +1128,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
       </p>
     </footer>
 
-    <script src="javascript/script.js"></script>
+    <script defer src="javascript/script.js"></script>
   </body>
 </html>
 

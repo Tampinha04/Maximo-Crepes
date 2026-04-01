@@ -7,6 +7,11 @@
       name="description"
       content="Máximo Crepes: crepes artesanais com ingredientes frescos, entregues com qualidade e carinho em Brasília."
     />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link rel="preconnect" href="https://unpkg.com" crossorigin />
+    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -17,12 +22,13 @@
     <link rel="stylesheet" href="src/styles/styles.css" />
 
     <script
+      defer
       src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
       integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <script src="https://unpkg.com/scrollreveal"></script>
+    <script defer src="https://unpkg.com/scrollreveal"></script>
 
     <link rel="icon" href="src/images/logo.png" type="image/png" />
     <title>Máximo Crepes</title>
@@ -157,7 +163,14 @@
         </div>
 
         <div id="banner">
-          <img src="src/images/celularcrepesaindo.png" alt="Crepe artesanal servido em prato" />
+          <img
+            src="src/images/celularcrepesaindo.png"
+            alt="Crepe artesanal servido em prato"
+            width="1080"
+            height="1080"
+            decoding="async"
+            fetchpriority="high"
+          />
           <span class="banner-emoji emoji-star" aria-hidden="true">
             <i class="fa-solid fa-star"></i>
           </span>
@@ -204,7 +217,7 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
             <div class="menu-header-side">
               <div class="menu-stats menu-stats--essentials" aria-label="Indicadores essenciais do menu">
                 <div class="menu-stat">
-                  <strong>44</strong>
+                  <strong>48</strong>
                   <span>Sabores exclusivos</span>
                 </div>
                 <div class="menu-stat menu-stat--delivery">
@@ -240,32 +253,28 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
         </div>
         <div id="dishes" class="menu-dishes">
 
-<article class="dish">
+          <article class="dish" data-anota-sync="true">
             <div class="dish-media">
               <div class="dish-ribbon">
                 <i class="fa-solid fa-crown" aria-hidden="true"></i>
                 <span>Top 1</span>
               </div>
-              <img src="https://i.postimg.cc/1gnTgwqN/papai.png" class="dish-image" alt="Crepe Carne de Sol Especial" />
-              <span class="dish-tag">Autoral</span>
+              <img src="src/images/cardapio/anota/crepe-do-papai.jpg" class="dish-image" alt="Crepe do Papai" loading="lazy" decoding="async" />
+              <span class="dish-tag">Tradicional</span>
             </div>
             <div class="dish-content">
-              <h3 class="dish-title">CREPE DO PAPAI</h3>
+              <h3 class="dish-title">Crepe do Papai</h3>
               <p class="dish-description">
-                Queijo, carne de sol, bacon, calabresa, milho, tomate, orégano e catupiry.
+                Queijo, carne de sol, calabresa, bacon, milho, tomate, orégano e catupiry.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Avaliação 5 estrelas">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span>+500 avaliações</span>
+                <div class="dish-rate" aria-label="Crepe tradicional">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>Crepe tradicional</span>
                 </div>
                 <span class="dish-time">
-                  <i class="fa-solid fa-user-tie" aria-hidden="true"></i>
-                  Papai na Cozinha
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  R$ 30,00
                 </span>
               </div>
               <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
@@ -275,32 +284,28 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
             </div>
           </article>
 
-          <article class="dish">
+          <article class="dish" data-anota-sync="true">
             <div class="dish-media">
               <div class="dish-ribbon">
                 <i class="fa-solid fa-crown" aria-hidden="true"></i>
                 <span>Top 2</span>
               </div>
-              <img src="https://i.postimg.cc/1gnTgwNd/mamae.png" class="dish-image" alt="Crepe Carne de Sol Especial" />
-              <span class="dish-tag">Autoral</span>
+              <img src="src/images/cardapio/anota/crepe-da-mamae.png" class="dish-image" alt="Crepe da Mamãe" loading="lazy" decoding="async" />
+              <span class="dish-tag">Tradicional</span>
             </div>
             <div class="dish-content">
-              <h3 class="dish-title">CREPE DA MAMÃE</h3>
+              <h3 class="dish-title">Crepe da Mamãe</h3>
               <p class="dish-description">
-                Queijo, frango, bacon, calabresa, milho, tomate, orégano e catupiry.
+                Queijo, frango, calabresa, bacon, milho, tomate, orégano e catupiry.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Avaliação 5 estrelas">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span>480 avaliações</span>
+                <div class="dish-rate" aria-label="Crepe tradicional">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>Crepe tradicional</span>
                 </div>
                 <span class="dish-time">
-                  <i class="fa-solid fa-user-nurse" aria-hidden="true"></i>
-                  Mamãe na Cozinha
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  R$ 30,00
                 </span>
               </div>
               <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
@@ -310,32 +315,28 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
             </div>
           </article>
 
-          <article class="dish">
+          <article class="dish" data-anota-sync="true">
             <div class="dish-media">
               <div class="dish-ribbon">
                 <i class="fa-solid fa-crown" aria-hidden="true"></i>
                 <span>Top 3</span>
               </div>
-              <img src="https://i.postimg.cc/5XtDVZ9g/bacon-supreme.png" class="dish-image" alt="Crepe Bacon Supreme" />
-              <span class="dish-tag">Único</span>
+              <img src="src/images/cardapio/anota/bacon-supreme.png" class="dish-image" alt="Bacon Supreme" loading="lazy" decoding="async" />
+              <span class="dish-tag">Especial</span>
             </div>
             <div class="dish-content">
-              <h3 class="dish-title">BACON SUPREME</h3>
+              <h3 class="dish-title">Bacon Supreme</h3>
               <p class="dish-description">
-                Queijo, bacon, tomate, cheddar, manjericão, orégano e borda de queijo.
+                Queijo, bacon, tomate, manjericão, cheddar, orégano E borda de queijo.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Avaliação 5 estrelas">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span>500+ avaliações</span>
+                <div class="dish-rate" aria-label="Crepe especial">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>Crepe especial</span>
                 </div>
                 <span class="dish-time">
-                  <i class="fa-solid fa-seedling" aria-hidden="true"></i>
-                  Seleção premium
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  R$ 35,00
                 </span>
               </div>
               <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
@@ -345,32 +346,28 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
             </div>
           </article>
 
-          <article class="dish">
+          <article class="dish" data-anota-sync="true">
             <div class="dish-media">
               <div class="dish-ribbon">
                 <i class="fa-solid fa-crown" aria-hidden="true"></i>
                 <span>Top 4</span>
               </div>
-              <img src="https://i.postimg.cc/4YFqNBnM/frangocaipira.png" class="dish-image" alt="Crepe Frango Caipira" />
-              <span class="dish-tag">CLÁSSICO</span>
+              <img src="src/images/cardapio/anota/frango-caipira.png" class="dish-image" alt="Frango Caipira" loading="lazy" decoding="async" />
+              <span class="dish-tag">Especial</span>
             </div>
             <div class="dish-content">
-              <h3 class="dish-title">FRANGO CAIPIRA</h3>
+              <h3 class="dish-title">Frango Caipira</h3>
               <p class="dish-description">
                 Queijo, frango, bacon, ovo, cheddar, milho, orégano e borda de queijo.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Avaliação;o 5 estrelas">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span>450 avaliações</span>
+                <div class="dish-rate" aria-label="Crepe especial">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>Crepe especial</span>
                 </div>
                 <span class="dish-time">
-                  <i class="fa-solid fa-fire-flame-curved" aria-hidden="true"></i>
-                  Sabor único
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  R$ 35,00
                 </span>
               </div>
               <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
@@ -380,32 +377,28 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
             </div>
           </article>
 
-          <article class="dish">
+          <article class="dish" data-anota-sync="true">
             <div class="dish-media">
               <div class="dish-ribbon">
                 <i class="fa-solid fa-crown" aria-hidden="true"></i>
                 <span>Top 5</span>
               </div>
-              <img src="https://i.postimg.cc/2qbJqhZj/morangocomchocolate.png" class="dish-image" alt="Crepe Morango com Chocolate" />
-              <span class="dish-tag">CLÁSSICO</span>
+              <img src="src/images/cardapio/anota/morango-com-chocolate.png" class="dish-image" alt="Morango c/ Chocolate" loading="lazy" decoding="async" />
+              <span class="dish-tag">Doce</span>
             </div>
             <div class="dish-content">
-              <h3 class="dish-title">MORANGO C/ CHOCOLATE</h3>
+              <h3 class="dish-title">Morango c/ Chocolate</h3>
               <p class="dish-description">
-                Queijo, Morango, Chocolate e Leite condensado.
+                Queijo, morango, leite condensado e chocolate.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Avaliação;o 5 estrelas">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span>450 avaliações</span>
+                <div class="dish-rate" aria-label="Crepe doce">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>Crepe doce</span>
                 </div>
                 <span class="dish-time">
-                  <i class="fa-solid fa-gem" aria-hidden="true"></i>
-                  Clássico Perfeito
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  R$ 25,00
                 </span>
               </div>
               <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
@@ -415,32 +408,28 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
             </div>
           </article>
 
-          <article class="dish">
+          <article class="dish" data-anota-sync="true">
             <div class="dish-media">
               <div class="dish-ribbon">
                 <i class="fa-solid fa-crown" aria-hidden="true"></i>
                 <span>Top 6</span>
               </div>
-              <img src="https://i.postimg.cc/CR6XLmdr/fotosemfoto.png" class="dish-image" alt="Crepe Ouro Branco" />
-              <span class="dish-tag">NOBRE</span>
+              <img src="src/images/cardapio/anota/ouro-branco.png" class="dish-image" alt="Ouro Branco" loading="lazy" decoding="async" />
+              <span class="dish-tag">Doce</span>
             </div>
             <div class="dish-content">
-              <h3 class="dish-title">OURO BRANCO</h3>
+              <h3 class="dish-title">Ouro Branco</h3>
               <p class="dish-description">
-                Queijo, Chocolate e Ouro Branco.
+                Queijo, ouro branco e chocolate.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Avaliação;o 5 estrelas">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span>450 avaliações</span>
+                <div class="dish-rate" aria-label="Crepe doce">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>Crepe doce</span>
                 </div>
                 <span class="dish-time">
-                  <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                  Sabor Imperial
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  R$ 24,00
                 </span>
               </div>
               <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
@@ -450,32 +439,28 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
             </div>
           </article>
 
-          <article class="dish">
+          <article class="dish" data-anota-sync="true">
             <div class="dish-media">
               <div class="dish-ribbon">
                 <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 4</span>
+                <span>Top 7</span>
               </div>
-              <img src="https://i.postimg.cc/JyDgyZkw/maximoburger.png" class="dish-image" alt="Máximo Burger" />
-              <span class="dish-tag">Burger</span>
+              <img src="src/images/cardapio/anota/maximo-burger.png" class="dish-image" alt="Máximo Burger" loading="lazy" decoding="async" />
+              <span class="dish-tag">Artesanal</span>
             </div>
             <div class="dish-content">
               <h3 class="dish-title">Máximo Burger</h3>
               <p class="dish-description">
-                Pão, maionese, barbecue, duas vezes blend bovino (150 g), queijo, bacon, tomate e alface.
+                Pão, maionese, barbecue, 2x blend Maturatta (180g cada), queijo, bacon, alface e tomate.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Avaliação 5 estrelas">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span>420 avaliações</span>
+                <div class="dish-rate" aria-label="Burger artesanal">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>Burger artesanal</span>
                 </div>
                 <span class="dish-time">
-                  <i class="fa-solid fa-star" aria-hidden="true"></i>
-                  O Sabor Máximo
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  R$ 35,00
                 </span>
               </div>
               <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
@@ -485,32 +470,28 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
             </div>
           </article>
 
-          <article class="dish">
+          <article class="dish" data-anota-sync="true">
             <div class="dish-media">
               <div class="dish-ribbon">
                 <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 4</span>
+                <span>Top 8</span>
               </div>
-              <img src="https://i.postimg.cc/kV6ZVKbV/nordestino.png" class="dish-image" alt="Máximo Burger" />
-              <span class="dish-tag">ARRETADO</span>
+              <img src="src/images/cardapio/anota/nordestino.png" class="dish-image" alt="Nordestino" loading="lazy" decoding="async" />
+              <span class="dish-tag">Artesanal</span>
             </div>
             <div class="dish-content">
-              <h3 class="dish-title">NORDESTINO</h3>
+              <h3 class="dish-title">Nordestino</h3>
               <p class="dish-description">
-                Pão, blend bovino (150g), queijo coalho, melaço de cana.
+                Pão, maionese, blend Maturatta® (180g), bacon, queijo coalho e melaço de cana.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Avaliação 5 estrelas">
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <i class="fa-solid fa-star"></i>
-                  <span>420 avaliações</span>
+                <div class="dish-rate" aria-label="Burger artesanal">
+                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+                  <span>Burger artesanal</span>
                 </div>
                 <span class="dish-time">
-                  <i class="fa-solid fa-sun" aria-hidden="true"></i>
-                  Toque Nordestino
+                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
+                  R$ 30,00
                 </span>
               </div>
               <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
@@ -547,7 +528,7 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
               <div class="testimonials-google-card" aria-label="Media de avaliacoes no Google">
                 <div class="google-card-top">
                   <span class="google-logo" aria-hidden="true">
-                    <img src="src/images/google-reviews.svg" alt="" />
+                    <img src="src/images/google-reviews.svg" alt="" loading="lazy" decoding="async" />
                   </span>
                   <div>
                     <strong>Google Reviews</strong>
@@ -570,11 +551,11 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
               <div class="testimonials-progress" aria-live="polite">
                 <div class="progress-info">
                   <span class="progress-label">Meta deste ano</span>
-                  <strong>150 avaliações</strong>
-                  <span class="progress-status"><b>131 depoimentos</b> registrados. Faltam 19 para liberar o combo surpresa.</span>
+                  <strong>250 avaliações</strong>
+                  <span class="progress-status"><b>142 depoimentos</b> registrados. Faltam 108 para liberar o combo surpresa.</span>
                 </div>
                 <div class="progress-bar" role="presentation" aria-hidden="true">
-                  <span class="progress-bar-fill" style="--progress: 87%;"></span>
+                  <span class="progress-bar-fill" style="--progress: 60%;"></span>
                 </div>
               </div>
 
@@ -842,7 +823,7 @@ Simplesmente sensacional</p>
               <span class="highlight-tag">Atualizações diárias</span>
             </div>
             <div class="highlight-visual" aria-label="Exemplo de interações no grupo exclusivo">
-              <img src="src/images/celulargrupo.png" alt="Visual do grupo exclusivo Máximo Crepes em um celular" />
+              <img src="src/images/celulargrupo.png" alt="Visual do grupo exclusivo Máximo Crepes em um celular" loading="lazy" decoding="async" />
             </div>
             <div class="highlight-footer">
               <span class="highlight-status">
@@ -864,7 +845,7 @@ Simplesmente sensacional</p>
 
       <section id="sobre-nos" class="sobre-nos">
         <div class="sobre-imagem">
-          <img src="src/images/entregadecrepes.png" alt="Dois crepes servidos na loja Máximo Crepes" />
+          <img src="src/images/entregadecrepes.png" alt="Dois crepes servidos na loja Máximo Crepes" loading="lazy" decoding="async" />
           <div class="sobre-experiencia" aria-hidden="true">
             <span>Desde</span>
             <strong>2002</strong>
@@ -933,7 +914,7 @@ Simplesmente sensacional</p>
       </p>
     </footer>
 
-    <script src="src/javascript/script.js"></script>
+    <script defer src="src/javascript/script.js"></script>
   </body>
 </html>
 

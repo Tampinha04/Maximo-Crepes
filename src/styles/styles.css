@@ -11,12 +11,12 @@
 
 :root {
   --header-offset: 120px;
-  --color-primary-1: #d7dacf;
-  --color-primary-2: #a4d000;
+  --color-primary-1: #e6f1ca;
+  --color-primary-2: #99c600;
   --color-primary-3: #ffffff;
-  --color-primary-4: #8ec200;
-  --color-primary-5: #a4d000;
-  --color-primary-6: #a4d000;
+  --color-primary-4: #84ae00;
+  --color-primary-5: #99c600;
+  --color-primary-6: #99c600;
   --color-primary-7: #ffc400;
   --color-primary-8: #e53935;
 
@@ -28,12 +28,12 @@
   --shadow-soft: rgba(0, 0, 0, 0.08);
   --shadow-strong: rgba(0, 0, 0, 0.16);
 
-  --neon-top: rgba(183, 225, 90, 0.16);
-  --neon-mid: rgba(183, 225, 90, 0.32);
-  --neon-bottom: rgba(147, 204, 51, 0.88);
+  --neon-top: rgba(230, 241, 202, 0.34);
+  --neon-mid: rgba(153, 198, 0, 0.24);
+  --neon-bottom: rgba(153, 198, 0, 0.82);
   --neon-contrast-top: rgba(255, 255, 255, 0.98);
-  --neon-contrast-mid: rgba(236, 248, 205, 0.94);
-  --neon-contrast-bottom: rgba(210, 242, 150, 0.96);
+  --neon-contrast-mid: rgba(243, 248, 231, 0.94);
+  --neon-contrast-bottom: rgba(230, 241, 202, 0.96);
   --surface-neon: linear-gradient(180deg, var(--neon-top) 0%, var(--neon-mid) 48%, var(--neon-bottom) 100%);
   --surface-contrast: linear-gradient(180deg, var(--neon-contrast-top) 0%, var(--neon-contrast-mid) 52%, var(--neon-contrast-bottom) 100%);
 }
@@ -164,9 +164,9 @@ html {
 body {
   background-color: var(--color-primary-1);
   background-image:
-    radial-gradient(600px at 16% 10%, rgba(140, 214, 52, 0.24), rgba(140, 214, 52, 0)),
-    radial-gradient(720px at 82% 84%, rgba(173, 232, 90, 0.18), rgba(173, 232, 90, 0)),
-    linear-gradient(140deg, rgba(247, 250, 238, 0.95) 0%, rgba(231, 243, 200, 0.88) 45%, rgba(215, 218, 207, 0.93) 100%);
+    radial-gradient(600px at 16% 10%, rgba(153, 198, 0, 0.2), rgba(153, 198, 0, 0)),
+    radial-gradient(720px at 82% 84%, rgba(230, 241, 202, 0.56), rgba(230, 241, 202, 0)),
+    linear-gradient(140deg, rgba(252, 254, 247, 0.98) 0%, rgba(243, 248, 231, 0.95) 44%, rgba(230, 241, 202, 0.96) 100%);
   background-attachment: fixed;
   background-repeat: no-repeat;
   background-size: cover;
@@ -185,6 +185,13 @@ body[data-theme='dark'] {
   background-attachment: fixed;
   background-repeat: no-repeat;
   background-size: cover;
+}
+
+@media (max-width: 768px) {
+  body,
+  body[data-theme='dark'] {
+    background-attachment: scroll;
+  }
 }
 
 a {
@@ -364,8 +371,8 @@ body[data-theme='dark'] .btn-default::before {
   min-height: 44px;
   padding: 8px 16px;
   border-radius: 24px;
-  border: 1px solid rgba(164, 208, 0, 0.28);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(235, 248, 205, 0.92) 52%, rgba(214, 242, 160, 0.94) 100%);
+  border: 1px solid rgba(153, 198, 0, 0.28);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.94) 0%, rgba(243, 248, 231, 0.94) 52%, rgba(230, 241, 202, 0.98) 100%);
   color: var(--color-neutral-1);
   cursor: pointer;
   transition: background 0.45s ease, color 0.3s ease, border-color 0.3s ease, transform 0.25s ease,
@@ -375,8 +382,8 @@ body[data-theme='dark'] .btn-default::before {
 .theme-toggle:hover,
 .theme-toggle:focus {
   transform: translateY(-2px);
-  box-shadow: 0 12px 24px rgba(147, 204, 51, 0.28) !important;
-  border-color: rgba(164, 208, 0, 0.4);
+  box-shadow: 0 12px 24px rgba(153, 198, 0, 0.22) !important;
+  border-color: rgba(153, 198, 0, 0.4);
 }
 
 .theme-toggle.is-dark {

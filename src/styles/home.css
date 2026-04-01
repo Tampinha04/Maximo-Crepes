@@ -128,7 +128,7 @@ body[data-theme='dark'] .banner-emoji {
   color: var(--color-neutral-1);
   font-size: 0.88rem;
   font-weight: 600;
-  border: 1px solid rgba(164, 208, 0, 0.4);
+  border: 1px solid rgba(153, 198, 0, 0.4);
   backdrop-filter: blur(6px);
   transform: rotateX(14deg) rotateY(-18deg) translateZ(40px);
   transform-origin: center;
@@ -141,7 +141,7 @@ body[data-theme='dark'] .banner-emoji {
   position: absolute;
   inset: 4px;
   border-radius: inherit;
-  background: linear-gradient(145deg, rgba(164, 208, 0, 0.18), rgba(140, 214, 52, 0.08));
+  background: linear-gradient(145deg, rgba(153, 198, 0, 0.16), rgba(230, 241, 202, 0.18));
   opacity: 0.9;
   z-index: -1;
 }

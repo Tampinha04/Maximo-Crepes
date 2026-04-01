@@ -1,8 +1,6 @@
-﻿// script.js — Máximo Crepes (corrigido UTF-8, FA6/FA5, acessibilidade)
+// script.js — Máximo Crepes (corrigido UTF-8, FA6/FA5, acessibilidade)
 
 $(document).ready(function () {
-  const THEME_STORAGE_KEY = 'maximo-crepes-theme';
-
   const $body = $('body');
   const rootElement = document.documentElement;
   const $header = $('.site-header');
@@ -21,6 +19,10 @@ $(document).ready(function () {
   const $menuTabsPanel = $('.menu-tabs__panel');
   const $menuTabsToggle = $('.menu-tabs__toggle');
   const $menuTabsOverlay = $('.menu-tabs__overlay');
+  const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection || null;
+  const saveDataEnabled = Boolean(connection && connection.saveData);
+  const totalDishes = $('.dish').length;
+  const totalMenuCards = $('.menu-card').length;
 
   let currentActiveMenuTab = null;
   let lastScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
@@ -31,9 +33,6 @@ $(document).ready(function () {
     return id && $(`.nav-item a[href="#${id}"]`).length;
   });
 
-  const prefersDarkScheme = window.matchMedia
-    ? window.matchMedia('(prefers-color-scheme: dark)')
-    : null;
   const reduceMotionQuery = window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
     : null;
@@ -81,6 +80,16 @@ $(document).ready(function () {
     }, 650);
   }
 
+  function schedulePreloaderHide() {
+    const nextFrame = window.requestAnimationFrame || function (callback) {
+      return window.setTimeout(callback, 16);
+    };
+
+    nextFrame(function () {
+      nextFrame(hidePreloader);
+    });
+  }
+
   function updateHeaderVisibility() {
     if (!$header.length) return;
 
@@ -123,6 +132,14 @@ $(document).ready(function () {
       .getPropertyValue('--menu-category-offset');
     const numericValue = parseInt(rawValue, 10);
     return Number.isNaN(numericValue) ? 120 : numericValue;
+  }
+
+  function applyImageLoadingHints() {
+    $('img').each(function () {
+      if (!this.getAttribute('decoding')) {
+        this.setAttribute('decoding', 'async');
+      }
+    });
   }
 
   // ---------- Abas do cardápio (tabs/dropdown) ----------
@@ -257,29 +274,15 @@ $(document).ready(function () {
   }
 
   function applyTheme(theme, options) {
-    const settings = $.extend({ persist: true }, options);
     const normalizedTheme = theme === 'dark' ? 'dark' : 'light';
 
     $body.attr('data-theme', normalizedTheme);
     updateThemeToggleState(normalizedTheme === 'dark');
-
-    if (settings.persist) {
-      localStorage.setItem(THEME_STORAGE_KEY, normalizedTheme);
-    }
-  }
-
-  function getStoredTheme() {
-    return localStorage.getItem(THEME_STORAGE_KEY);
   }
 
   function initTheme() {
-    const storedTheme = getStoredTheme();
-    if (storedTheme) {
-      applyTheme(storedTheme);
-    } else {
-      const prefersDark = prefersDarkScheme ? prefersDarkScheme.matches : false;
-      applyTheme(prefersDark ? 'dark' : 'light', { persist: false });
-    }
+    // O site sempre começa em modo claro.
+    applyTheme('light');
   }
 
   // ---------- Menu mobile ----------
@@ -302,18 +305,6 @@ $(document).ready(function () {
 
   // Init tema
   initTheme();
-
-  if (prefersDarkScheme) {
-    if (typeof prefersDarkScheme.addEventListener === 'function') {
-      prefersDarkScheme.addEventListener('change', function (event) {
-        if (!getStoredTheme()) applyTheme(event.matches ? 'dark' : 'light', { persist: false });
-      });
-    } else if (typeof prefersDarkScheme.addListener === 'function') {
-      prefersDarkScheme.addListener(function (event) {
-        if (!getStoredTheme()) applyTheme(event.matches ? 'dark' : 'light', { persist: false });
-      });
-    }
-  }
 
   $themeToggles.on('click', function () {
     const nextTheme = $body.attr('data-theme') === 'dark' ? 'light' : 'dark';
@@ -429,12 +420,9 @@ $(document).ready(function () {
   setHeaderOffset();
   updateHeaderVisibility();
   setActiveMenuTab();
-
-  if (document.readyState === 'complete') {
-    hidePreloader();
-  } else {
-    $(window).on('load', hidePreloader);
-  }
+  applyImageLoadingHints();
+  schedulePreloaderHide();
+  $(window).one('load', hidePreloader);
 
   // ---------- ScrollReveal (se disponível) ----------
   if (scrollReveal) {
@@ -459,15 +447,19 @@ $(document).ready(function () {
       easing: 'cubic-bezier(0.33, 1, 0.68, 1)',
     });
 
-    scrollReveal.reveal('.dish', {
-      origin: 'bottom', duration: 1500, distance: '45px', scale: 0.96, interval: 140,
-      easing: 'cubic-bezier(0.33, 1, 0.68, 1)',
-    });
+    if (!saveDataEnabled && totalDishes > 0 && totalDishes <= 4) {
+      scrollReveal.reveal('.dish', {
+        origin: 'bottom', duration: 900, distance: '28px', scale: 0.98, interval: 80,
+        easing: 'cubic-bezier(0.33, 1, 0.68, 1)',
+      });
+    }
 
-    scrollReveal.reveal('.menu-card', {
-      origin: 'bottom', duration: 1450, distance: '42px', scale: 0.97, interval: 120,
-      easing: 'cubic-bezier(0.33, 1, 0.68, 1)',
-    });
+    if (!saveDataEnabled && totalMenuCards > 0 && totalMenuCards <= 12) {
+      scrollReveal.reveal('.menu-card', {
+        origin: 'bottom', duration: 850, distance: '26px', scale: 0.98, interval: 70,
+        easing: 'cubic-bezier(0.33, 1, 0.68, 1)',
+      });
+    }
 
     scrollReveal.reveal('.localizacao-bloco', {
       origin: 'left', duration: 1600, distance: '40px',
