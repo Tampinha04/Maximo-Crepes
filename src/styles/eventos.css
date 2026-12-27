@@ -1,0 +1,726 @@
+/* =====================================================================
+   Máximo Crepes — Área de Eventos no Goiás
+   Usa as variáveis de tema globais (styles.css): claro/escuro automático.
+   ===================================================================== */
+
+.eventos-page main {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px 80px;
+}
+
+/* ---- Botão fantasma (admin / sair) ---- */
+.btn-ghost {
+  background: transparent;
+  border: 1.5px solid var(--color-primary-2);
+  color: var(--color-primary-4);
+}
+.btn-ghost:hover {
+  background: var(--color-primary-2);
+  color: #fff;
+}
+
+/* ---- Visibilidade conforme login admin ---- */
+.evt-admin-show {
+  display: none !important;
+}
+body.evt-is-admin .evt-admin-show {
+  display: inline-flex !important;
+}
+body.evt-is-admin .evt-admin-hide {
+  display: none !important;
+}
+
+/* ===================== HERO ===================== */
+.evt-hero {
+  position: relative;
+  margin-top: var(--header-offset);
+  padding: 64px 40px;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-primary-2), var(--color-primary-4));
+  color: #fff;
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.45);
+}
+.evt-hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.22), transparent 55%);
+  pointer-events: none;
+}
+.evt-hero__content {
+  position: relative;
+  max-width: 620px;
+}
+.evt-hero__pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-bottom: 18px;
+}
+.evt-hero h1 {
+  font-size: clamp(2.1rem, 5vw, 3.2rem);
+  line-height: 1.05;
+  margin: 0 0 16px;
+}
+.evt-hero p {
+  font-size: 1.05rem;
+  line-height: 1.6;
+  opacity: 0.95;
+  margin: 0 0 26px;
+}
+.evt-hero__cta .btn-default {
+  background: #fff;
+  color: var(--color-primary-4);
+}
+.evt-hero__cta .btn-default:hover {
+  background: var(--color-primary-7);
+  color: var(--color-neutral-1);
+}
+
+/* ===================== BANNER DEMO ===================== */
+.evt-demo-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0 0;
+  padding: 14px 18px;
+  border-radius: 14px;
+  border: 1px solid var(--color-primary-7);
+  background: color-mix(in srgb, var(--color-primary-7) 18%, transparent);
+  color: var(--color-neutral-1);
+  font-size: 0.92rem;
+}
+/* o display:flex acima não pode vencer o [hidden] */
+.evt-demo-banner[hidden] {
+  display: none;
+}
+.evt-demo-banner code {
+  background: rgba(0, 0, 0, 0.08);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+/* ===================== ABAS ===================== */
+.evt-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 34px 0 28px;
+}
+.evt-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-neutral-0);
+  color: var(--color-neutral-2);
+  font-weight: 600;
+  font-size: 0.98rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.evt-tab:hover {
+  border-color: var(--color-primary-2);
+  color: var(--color-primary-4);
+}
+.evt-tab.active {
+  background: var(--color-primary-2);
+  border-color: var(--color-primary-2);
+  color: #fff;
+  box-shadow: 0 10px 24px -12px var(--color-primary-2);
+}
+
+/* ===================== PAINÉIS ===================== */
+.evt-panel {
+  display: none;
+  animation: evt-fade 0.35s ease;
+}
+.evt-panel.active {
+  display: block;
+}
+@keyframes evt-fade {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.evt-panel__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+}
+.evt-panel__head h2 {
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  color: var(--color-neutral-1);
+  margin: 0;
+}
+
+/* ===================== CALENDÁRIO ===================== */
+.evt-cal-layout {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 26px;
+  align-items: start;
+}
+.evt-cal {
+  background: var(--color-neutral-0);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 20px;
+  box-shadow: 0 18px 44px -30px var(--shadow-strong);
+}
+.evt-cal__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+.evt-cal__top strong {
+  font-size: 1.15rem;
+  color: var(--color-neutral-1);
+  text-transform: capitalize;
+}
+.evt-cal__nav {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  border: 1px solid var(--color-border);
+  background: var(--color-primary-1);
+  color: var(--color-primary-4);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+.evt-cal__nav:hover {
+  background: var(--color-primary-2);
+  color: #fff;
+}
+.evt-cal__grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 6px;
+}
+.evt-cal__dow {
+  text-align: center;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-neutral-2);
+  padding-bottom: 6px;
+}
+.evt-cal__cell {
+  position: relative;
+  aspect-ratio: 1;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: var(--color-primary-1);
+  color: var(--color-neutral-1);
+  font-size: 0.95rem;
+  cursor: default;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 7px 9px;
+  transition: all 0.18s ease;
+}
+.evt-cal__cell.is-empty {
+  background: transparent;
+}
+.evt-cal__cell.is-today {
+  border-color: var(--color-primary-2);
+  font-weight: 700;
+}
+.evt-cal__cell.has-event {
+  cursor: pointer;
+  background: color-mix(in srgb, var(--color-primary-2) 16%, transparent);
+}
+.evt-cal__cell.has-event:hover {
+  background: var(--color-primary-2);
+  color: #fff;
+}
+.evt-cal__cell.is-selected {
+  background: var(--color-primary-2);
+  color: #fff;
+  box-shadow: 0 8px 18px -8px var(--color-primary-2);
+}
+.evt-cal__dot {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 4px;
+  border-radius: 999px;
+  background: var(--color-primary-8);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---- Lista lateral de eventos ---- */
+.evt-cal-list {
+  background: var(--color-neutral-0);
+  border: 1px solid var(--color-border);
+  border-radius: 20px;
+  padding: 22px;
+  min-height: 200px;
+}
+.evt-cal-list__date {
+  font-size: 1.05rem;
+  color: var(--color-primary-4);
+  margin: 0 0 14px;
+}
+.evt-event-card {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  border-radius: 14px;
+  border: 1px solid var(--color-border);
+  margin-bottom: 12px;
+  background: var(--color-primary-1);
+}
+.evt-event-card__time {
+  flex-shrink: 0;
+  font-weight: 700;
+  color: var(--color-primary-4);
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.evt-event-card__body h4 {
+  margin: 0 0 5px;
+  color: var(--color-neutral-1);
+  font-size: 1.02rem;
+}
+.evt-event-card__body p {
+  margin: 3px 0;
+  color: var(--color-neutral-2);
+  font-size: 0.88rem;
+  line-height: 1.45;
+}
+.evt-event-card__place {
+  color: var(--color-primary-4) !important;
+  font-weight: 600;
+}
+
+/* ===================== FILTRO DE CATEGORIAS ===================== */
+.evt-cat-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 22px;
+}
+.evt-cat-chip {
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-neutral-0);
+  color: var(--color-neutral-2);
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.evt-cat-chip:hover {
+  border-color: var(--color-primary-2);
+  color: var(--color-primary-4);
+}
+.evt-cat-chip.active {
+  background: var(--color-primary-2);
+  border-color: var(--color-primary-2);
+  color: #fff;
+}
+
+/* ===================== GRIDS (cardápio / vídeos) ===================== */
+.evt-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 22px;
+}
+.evt-grid--videos {
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+}
+
+.evt-menu-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--color-neutral-0);
+  box-shadow: 0 16px 40px -30px var(--shadow-strong);
+  transition: transform 0.2s ease;
+}
+.evt-menu-card:hover {
+  transform: translateY(-4px);
+}
+.evt-menu-card__media {
+  margin: 0;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+}
+.evt-menu-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.evt-menu-card__body {
+  padding: 16px 18px 20px;
+}
+.evt-menu-card__tag {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--color-primary-4);
+  background: color-mix(in srgb, var(--color-primary-2) 16%, transparent);
+  padding: 3px 10px;
+  border-radius: 999px;
+  margin-bottom: 9px;
+}
+.evt-menu-card__body h3 {
+  margin: 0 0 6px;
+  color: var(--color-neutral-1);
+  font-size: 1.1rem;
+}
+.evt-menu-card__body p {
+  margin: 0 0 12px;
+  color: var(--color-neutral-2);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+.evt-menu-card__price {
+  font-weight: 800;
+  color: var(--color-primary-4);
+  font-size: 1.05rem;
+}
+
+/* ---- Vídeos ---- */
+.evt-video-card {
+  position: relative;
+  border: 1px solid var(--color-border);
+  border-radius: 18px;
+  overflow: hidden;
+  background: var(--color-neutral-0);
+  box-shadow: 0 16px 40px -30px var(--shadow-strong);
+}
+.evt-video-card__frame {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: #000;
+}
+.evt-video-card__frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+.evt-video-card__link {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  aspect-ratio: 9 / 16;
+  background: var(--color-primary-1);
+  color: var(--color-primary-4);
+  font-weight: 700;
+  text-decoration: none;
+}
+.evt-video-card__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 16px;
+}
+.evt-video-card__bar h3 {
+  margin: 0;
+  font-size: 0.98rem;
+  color: var(--color-neutral-1);
+}
+
+/* ---- Botão de excluir (admin) ---- */
+.evt-del {
+  flex-shrink: 0;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  border: none;
+  background: color-mix(in srgb, var(--color-primary-8) 14%, transparent);
+  color: var(--color-primary-8);
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+.evt-menu-card .evt-del,
+.evt-event-card .evt-del {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+}
+.evt-del:hover {
+  background: var(--color-primary-8);
+  color: #fff;
+}
+
+/* ---- Mensagem vazia ---- */
+.evt-empty {
+  color: var(--color-neutral-2);
+  font-size: 0.95rem;
+  padding: 8px 0;
+}
+
+/* ---- Botão "Como chegar" no card de evento ---- */
+.evt-event-card__map {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--color-primary-4);
+  text-decoration: none;
+}
+.evt-event-card__map:hover {
+  text-decoration: underline;
+}
+
+/* ===================== GRUPO VIP ===================== */
+.evt-grupo {
+  display: flex;
+  justify-content: center;
+}
+.evt-grupo__content {
+  max-width: 640px;
+  text-align: center;
+  background: linear-gradient(135deg, var(--color-primary-2), var(--color-primary-4));
+  color: #fff;
+  padding: 48px 36px;
+  border-radius: 26px;
+  box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.45);
+}
+.evt-grupo__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  font-size: 1.6rem;
+  margin-bottom: 16px;
+}
+.evt-grupo__content h2 {
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 4vw, 2.3rem);
+}
+.evt-grupo__content > p {
+  font-size: 1.02rem;
+  line-height: 1.6;
+  opacity: 0.96;
+  margin: 0 0 22px;
+}
+.evt-grupo__benefits {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 26px;
+  display: inline-flex;
+  flex-direction: column;
+  gap: 12px;
+  text-align: left;
+}
+.evt-grupo__benefits li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 600;
+}
+.evt-grupo__benefits i {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+}
+.evt-grupo__cta {
+  background: #fff;
+  color: var(--color-primary-4);
+}
+.evt-grupo__cta:hover {
+  background: var(--color-primary-7);
+  color: var(--color-neutral-1);
+}
+.evt-grupo__note {
+  display: block;
+  margin-top: 14px;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* ===================== MODAIS ===================== */
+.evt-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(3px);
+}
+.evt-modal.open {
+  display: flex;
+  animation: evt-fade 0.25s ease;
+}
+.evt-modal__box {
+  position: relative;
+  width: 100%;
+  max-width: 460px;
+  max-height: 90vh;
+  overflow-y: auto;
+  background: var(--color-neutral-0);
+  border-radius: 20px;
+  padding: 30px 28px;
+  box-shadow: 0 30px 70px -20px rgba(0, 0, 0, 0.6);
+}
+.evt-modal__box h3 {
+  margin: 0 0 6px;
+  color: var(--color-neutral-1);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.evt-modal__box h3 i {
+  color: var(--color-primary-2);
+}
+.evt-modal__hint {
+  margin: 0 0 18px;
+  color: var(--color-neutral-2);
+  font-size: 0.88rem;
+}
+.evt-modal__close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 36px;
+  height: 36px;
+  border: none;
+  background: transparent;
+  font-size: 1.7rem;
+  line-height: 1;
+  color: var(--color-neutral-2);
+  cursor: pointer;
+}
+.evt-modal__close:hover {
+  color: var(--color-primary-8);
+}
+
+/* ---- Formulários ---- */
+.evt-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+.evt-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-neutral-2);
+}
+.evt-form input,
+.evt-form textarea,
+.evt-form select {
+  padding: 11px 13px;
+  border-radius: 11px;
+  border: 1.5px solid var(--color-border);
+  background: var(--color-primary-1);
+  color: var(--color-neutral-1);
+  font: inherit;
+  font-weight: 400;
+}
+.evt-form input:focus,
+.evt-form textarea:focus,
+.evt-form select:focus {
+  outline: none;
+  border-color: var(--color-primary-2);
+}
+.evt-form__row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.evt-form .btn-default {
+  margin-top: 6px;
+  justify-content: center;
+}
+
+/* ===================== TOAST ===================== */
+.evt-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 28px;
+  transform: translate(-50%, 120%);
+  z-index: 1300;
+  padding: 13px 22px;
+  border-radius: 12px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.92rem;
+  box-shadow: 0 18px 40px -16px rgba(0, 0, 0, 0.5);
+  transition: transform 0.35s ease;
+  max-width: 90vw;
+}
+.evt-toast.is-ok {
+  background: var(--color-primary-4);
+}
+.evt-toast.is-error {
+  background: var(--color-primary-8);
+}
+.evt-toast.show {
+  transform: translate(-50%, 0);
+}
+
+/* ===================== RESPONSIVO ===================== */
+@media (max-width: 860px) {
+  .evt-cal-layout {
+    grid-template-columns: 1fr;
+  }
+  .evt-hero {
+    padding: 48px 26px;
+  }
+}
+@media (max-width: 520px) {
+  .evt-panel__head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .evt-form__row {
+    grid-template-columns: 1fr;
+  }
+  .evt-cal__cell {
+    padding: 4px 5px;
+    font-size: 0.82rem;
+  }
+}

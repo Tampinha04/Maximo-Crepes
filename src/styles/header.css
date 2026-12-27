@@ -18,9 +18,6 @@
 }
 
 .site-header.is-floating #navbar {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.1),
-    0 24px 45px rgba(5, 8, 12, 0.55);
 }
 
 #navbar {
@@ -33,28 +30,22 @@
   align-items: center;
   justify-content: space-between;
   gap: clamp(12px, 3vw, 32px);
-  background: linear-gradient(135deg, rgba(8, 12, 18, 0.96), rgba(13, 19, 26, 0.9));
-  border: 1px solid rgba(164, 208, 0, 0.18);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 18px 28px rgba(5, 8, 12, 0.45);
+  background: #242424;
+  border: 1px solid rgba(151, 200, 0, 0.18);
 }
 
 body[data-theme='dark'] #navbar {
-  background: linear-gradient(135deg, rgba(3, 5, 8, 0.95), rgba(9, 13, 18, 0.9));
+  background: #2e2e2e;
   border-color: rgba(255, 255, 255, 0.08);
 }
 
 body[data-theme='dark'] .site-header.is-floating #navbar {
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 22px 38px rgba(0, 0, 0, 0.65);
 }
 
 #nav_list {
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.6vw, 32px);
+  gap: clamp(14px, 1.25vw, 18px);
   list-style: none;
   margin: 0;
   padding: 0;
@@ -70,6 +61,7 @@ body[data-theme='dark'] .site-header.is-floating #navbar {
   letter-spacing: 0.01em;
   color: rgba(243, 248, 255, 0.8);
   text-decoration: none;
+  white-space: nowrap;
   transition: color 0.3s ease, transform 0.25s ease;
 }
 
@@ -110,6 +102,7 @@ body[data-theme='dark'] .site-header.is-floating #navbar {
   display: inline-flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
 }
 
 .nav-actions .btn-default {
@@ -118,12 +111,28 @@ body[data-theme='dark'] .site-header.is-floating #navbar {
   background: var(--color-primary-6);
   color: #091106;
   font-weight: 700;
-  box-shadow: 0 18px 26px rgba(149, 209, 64, 0.35);
+  white-space: nowrap;
+}
+
+/* Botão de tema no cabeçalho: só a chave, sem moldura em volta */
+.nav-actions .theme-toggle,
+.nav-actions .theme-toggle.is-dark {
+  gap: 0;
+  padding: 0;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.nav-actions .theme-toggle:hover,
+.nav-actions .theme-toggle:focus {
+  transform: none;
 }
 
 body[data-theme='dark'] .nav-actions .btn-default {
   color: #061103;
-  box-shadow: 0 20px 36px rgba(80, 110, 24, 0.6);
 }
 
 #mobile_btn {
@@ -133,7 +142,7 @@ body[data-theme='dark'] .nav-actions .btn-default {
   width: 46px;
   height: 46px;
   border-radius: 14px;
-  border: 1px solid rgba(164, 208, 0, 0.34);
+  border: 1px solid rgba(151, 200, 0, 0.34);
   background: rgba(255, 255, 255, 0.05);
   color: rgba(248, 250, 252, 0.9);
   font-size: 1.2rem;
@@ -146,9 +155,14 @@ body[data-theme='dark'] .nav-actions .btn-default {
 
 #mobile_btn:hover,
 #mobile_btn:focus {
-  border-color: rgba(164, 208, 0, 0.6);
+  border-color: rgba(151, 200, 0, 0.6);
   background: rgba(255, 255, 255, 0.12);
   transform: translateY(-1px);
+}
+
+/* a logo nunca encolhe para dar espaço aos links */
+.nav-logo {
+  flex-shrink: 0;
 }
 
 .nav-logo img {
@@ -168,7 +182,7 @@ body[data-theme='dark'] .nav-actions .btn-default {
   height: 100vh;
   width: 0;
   background: rgba(9, 13, 18, 0.97);
-  border-left: 1px solid rgba(164, 208, 0, 0.2);
+  border-left: 1px solid rgba(151, 200, 0, 0.2);
   padding: 24px 20px 32px 20px;
   display: flex;
   flex-direction: column;
@@ -205,7 +219,7 @@ body[data-theme='dark'] .nav-actions .btn-default {
 
 #mobile_nav_list .nav-item a:hover,
 #mobile_nav_list .nav-item a:focus {
-  background-color: rgba(164, 208, 0, 0.18);
+  background-color: rgba(151, 200, 0, 0.18);
 }
 
 #mobile_menu .theme-toggle,
@@ -225,8 +239,8 @@ body[data-theme='dark'] .nav-actions .btn-default {
   min-height: 58px;
   padding: 16px 18px;
   border-radius: 18px;
-  border: 1px solid rgba(164, 208, 0, 0.28);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(255, 255, 255, 0.88));
+  border: 1px solid rgba(151, 200, 0, 0.28);
+  background: #ffffff;
   text-align: left;
   color: var(--color-neutral-1);
   transition:
@@ -234,12 +248,6 @@ body[data-theme='dark'] .nav-actions .btn-default {
     box-shadow 0.3s ease,
     border-color 0.3s ease,
     background 0.3s ease;
-}
-
-#mobile_menu .theme-toggle__icon {
-  width: 38px;
-  height: 38px;
-  flex-shrink: 0;
 }
 
 #mobile_menu .theme-toggle__text {
@@ -266,7 +274,7 @@ body[data-theme='dark'] .nav-actions .btn-default {
 #mobile_menu .theme-toggle:hover,
 #mobile_menu .theme-toggle:focus {
   transform: translateY(-2px);
-  border-color: rgba(164, 208, 0, 0.38);
+  border-color: rgba(151, 200, 0, 0.38);
 }
 
 body[data-theme='dark'] #mobile_menu {
@@ -275,8 +283,8 @@ body[data-theme='dark'] #mobile_menu {
 }
 
 body[data-theme='dark'] #mobile_menu .theme-toggle {
-  background: linear-gradient(135deg, rgba(27, 31, 35, 0.95), rgba(27, 31, 35, 0.85));
-  border-color: rgba(183, 225, 90, 0.32);
+  background: #2e2e2e;
+  border-color: rgba(151, 200, 0, 0.32);
   color: rgba(244, 252, 255, 0.95);
 }
 
@@ -290,7 +298,51 @@ body[data-theme='dark'] #mobile_menu .theme-toggle__state {
 
 body[data-theme='dark'] #mobile_menu .theme-toggle:hover,
 body[data-theme='dark'] #mobile_menu .theme-toggle:focus {
-  border-color: rgba(183, 225, 90, 0.45);
+  border-color: rgba(151, 200, 0, 0.45);
+}
+
+/* Entre 1170px e 1480px o menu tem 8 itens e ficava apertado: diminui os
+   espaços e o botão em vez de estourar a barra. */
+@media screen and (min-width: 1171px) and (max-width: 1480px) {
+  #navbar {
+    gap: 14px;
+    padding: 12px 20px;
+  }
+
+  #nav_list {
+    gap: 14px;
+  }
+
+  .nav-item a {
+    font-size: 0.94rem;
+  }
+
+  .nav-actions {
+    gap: 8px;
+  }
+
+  .nav-actions .btn-default {
+    padding: 11px 16px;
+  }
+}
+
+@media screen and (min-width: 1171px) and (max-width: 1290px) {
+  #nav_list {
+    gap: 10px;
+  }
+
+  .nav-item a {
+    font-size: 0.84rem;
+  }
+
+  .nav-logo img {
+    width: 56px;
+  }
+
+  .nav-actions .theme-toggle__icon {
+    --chave-l: 64px;
+    --chave-a: 36px;
+  }
 }
 
 @media screen and (max-width: 1170px) {
@@ -306,6 +358,11 @@ body[data-theme='dark'] #mobile_menu .theme-toggle:focus {
 
   #mobile_btn {
     display: inline-flex;
+  }
+
+  /* chave do tema encostada no botão do menu */
+  .nav-actions {
+    margin-left: auto;
   }
 
   #mobile_menu {

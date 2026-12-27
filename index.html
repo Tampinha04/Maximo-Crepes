@@ -7,6 +7,19 @@
       name="description"
       content="Máximo Crepes: crepes artesanais com ingredientes frescos, entregues com qualidade e carinho em Brasília."
     />
+    <link rel="canonical" href="https://maximocrepes.com.br/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Máximo Crepes" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://maximocrepes.com.br/" />
+    <meta property="og:title" content="Máximo Crepes | Crepes e burgers na Asa Norte" />
+    <meta property="og:description" content="Crepes e burgers artesanais feitos na hora na SQN 306, Asa Norte. Monte seu pedido no site e finalize no WhatsApp." />
+    <meta property="og:image" content="https://maximocrepes.com.br/src/images/compartilhar.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Crepe e hambúrguer artesanal do Máximo Crepes" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
@@ -20,6 +33,7 @@
       referrerpolicy="no-referrer"
     />
     <link rel="stylesheet" href="src/styles/styles.css" />
+    <link rel="stylesheet" href="src/styles/feedback.css" />
 
     <script
       defer
@@ -28,8 +42,6 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
-    <script defer src="https://unpkg.com/scrollreveal"></script>
-
     <link rel="icon" href="src/images/logo.png" type="image/png" />
     <title>Máximo Crepes</title>
     <!-- Google tag (gtag.js) -->
@@ -64,7 +76,13 @@
             <a href="#menu">Cardápio</a>
           </li>
           <li class="nav-item">
+            <a href="src/eventos.html">Eventos Goiás</a>
+          </li>
+          <li class="nav-item">
             <a href="#testimonials">Avaliações</a>
+          </li>
+          <li class="nav-item">
+            <a href="#opiniao">Sua opinião</a>
           </li>
           <li class="nav-item">
             <a href="#mapa">Localização</a>
@@ -79,9 +97,8 @@
         <div class="nav-actions">
         <button id="theme_toggle" class="theme-toggle" type="button" aria-pressed="false">
           <span class="theme-toggle__icon" aria-hidden="true">
-            <span class="theme-toggle__sun"></span>
-            <span class="theme-toggle__moon"></span>
-            <span class="theme-toggle__stars"></span>
+            <span class="theme-toggle__crepe"></span>
+            <span class="theme-toggle__burger"></span>
           </span>
           <div class="theme-toggle__text theme-toggle__text--inline" aria-hidden="true">
             <span class="theme-toggle__title">Tema do site</span>
@@ -89,7 +106,7 @@
           </div>
           <span class="sr-only">Ativar modo escuro</span>
         </button>
-          <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="btn-default desktop-only">Peça aqui</a>
+          <a href="src/cardapio.html" class="btn-default desktop-only">Peça aqui</a>
         </div>
         <button id="mobile_btn" aria-label="Abrir menu de navegação">
           <i class="fa-solid fa-bars"></i>
@@ -100,7 +117,9 @@
         <ul id="mobile_nav_list">
           <li class="nav-item"><a href="#home">Início</a></li>
           <li class="nav-item"><a href="#menu">Cardápio</a></li>
+          <li class="nav-item"><a href="src/eventos.html">Eventos Goiás</a></li>
           <li class="nav-item"><a href="#testimonials">Avaliações</a></li>
+          <li class="nav-item"><a href="#opiniao">Sua opinião</a></li>
           <li class="nav-item"><a href="#mapa">Localização</a></li>
           <li class="nav-item"><a href="#comunidade">Clube exclusivo</a></li>
           <li class="nav-item"><a href="#sobre-nos">Sobre nós</a></li>
@@ -108,9 +127,8 @@
         </ul>
         <button id="mobile_theme_toggle" class="theme-toggle mobile-only" type="button" aria-pressed="false">
           <span class="theme-toggle__icon" aria-hidden="true">
-            <span class="theme-toggle__sun"></span>
-            <span class="theme-toggle__moon"></span>
-            <span class="theme-toggle__stars"></span>
+            <span class="theme-toggle__crepe"></span>
+            <span class="theme-toggle__burger"></span>
           </span>
           <div class="theme-toggle__text" aria-hidden="true">
             <span class="theme-toggle__title">Tema do site</span>
@@ -118,7 +136,7 @@
           </div>
           <span class="sr-only">Ativar modo escuro</span>
         </button>
-        <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="btn-default mobile-only">Peça aqui</a>
+        <a href="src/cardapio.html" class="btn-default mobile-only">Peça aqui</a>
       </div>
     </header>
 
@@ -127,20 +145,25 @@
         <div class="shape"></div>
         <div id="cta">
           <h1 class="title">
-            Crepe de verdade, com a <span>MÁXIMA</span> qualidade!
+            <span class="title-line">Crepes</span>
+            <span class="title-line">que</span>
+            <span class="title-line">abraçam a</span>
+            <span class="title-line"><span class="title-neon">família</span>.</span>
+            <span class="title-line">Burgers</span>
+            <span class="title-line">que puxam</span>
+            <span class="title-line">o <span class="title-neon">rolê</span>.</span>
           </h1>
 
           <p class="description">
-            Receitas autênticas feitas com paixão, trazendo o melhor da França até você.
+            Crepes e burgers artesanais, feitos na hora com ingredientes frescos para reunir a família e animar o seu rolê.
           </p>
 
           <div id="cta_buttons">
-            <a href="src/cardapio.html" class="btn-default">Ver cardápio</a>
-
-            <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" id="phone_button" class="btn-default phone-link">
-              <i class="fa-solid fa-phone"></i>
-              <span>(61) 98271-4522</span>
+            <a href="src/cardapio.html" class="btn-default">
+              <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+              Peça agora
             </a>
+            <a href="src/cardapio.html" class="btn-default btn-outline">Ver cardápio</a>
           </div>
 
           <div class="social-media-buttons">
@@ -163,21 +186,18 @@
         </div>
 
         <div id="banner">
-          <img
-            src="src/images/celularcrepesaindo.png"
-            alt="Crepe artesanal servido em prato"
-            width="1080"
-            height="1080"
-            decoding="async"
-            fetchpriority="high"
-          />
-          <span class="banner-emoji emoji-star" aria-hidden="true">
-            <i class="fa-solid fa-star"></i>
-          </span>
-          <span class="banner-emoji emoji-heart" aria-hidden="true">
-            <i class="fa-solid fa-heart"></i>
-          </span>
-          <span class="banner-emoji emoji-crepe" aria-hidden="true">🥞</span>
+          <div class="hero-food">
+            <img
+              class="hero-food__img"
+              src="src/images/hero-crepe-burger.webp"
+              data-ingredientes="src/images/hero-ingredientes.webp"
+              alt="Crepe recheado do Máximo Crepes com queijo derretido puxando até um burger artesanal"
+              width="1300"
+              height="1245"
+              decoding="async"
+              fetchpriority="high"
+            />
+          </div>
           <span class="banner-chip chip-delivery" aria-hidden="true">
             <i class="fa-solid fa-motorcycle"></i>
             <span>Entrega turbo</span>
@@ -186,67 +206,44 @@
             <i class="fa-solid fa-kitchen-set"></i>
             <span>Receita autoral</span>
           </span>
-          <span class="banner-chip chip-rating" role="img" aria-label="Avaliação 5 de 5 estrelas">
+          <span class="banner-chip chip-rating" role="img" aria-label="Nota no Google">
             <span class="rating-stars" aria-hidden="true">
               <i class="fa-solid fa-star"></i>
             </span>
-            <span class="rating-value">5 ESTRELAS</span>
+            <span class="rating-value"><span data-google-nota>4,8</span> no Google</span>
           </span>
         </div>
       </section>
 
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="hero-marquee__track">
+          <span>Crepes artesanais</span><span class="marquee-neon">✦</span><span>Burgers no ponto</span><span class="marquee-neon">✦</span><span>Feito na hora</span><span class="marquee-neon">✦</span><span>Massa fina e crocante</span><span class="marquee-neon">✦</span><span>Asa Norte · SQN 306</span><span class="marquee-neon">✦</span><span>Crepes artesanais</span><span class="marquee-neon">✦</span><span>Burgers no ponto</span><span class="marquee-neon">✦</span><span>Feito na hora</span><span class="marquee-neon">✦</span><span>Massa fina e crocante</span><span class="marquee-neon">✦</span><span>Asa Norte · SQN 306</span><span class="marquee-neon">✦</span>
+        </div>
+      </div>
+
       <section id="menu">
 
         <div class="menu-header">
-          <span class="menu-header-glow" aria-hidden="true"></span>
           <div class="menu-header-inner">
             <div class="menu-header-copy">
-              <div class="menu-header-title">
-                <div class="menu-header-title-text">
-                  <h3 class="section-subtitle">Cardápio Máximo Crepes</h3>
-                </div>
-                <span class="menu-header-watermark" aria-hidden="true">CARDÁPIO</span>
-              </div>
+              <h3 class="section-subtitle title-stamp">Cardápio <span class="title-neon">Máximo</span> Crepes</h3>
               <p class="menu-highlight">
-                O prazer de comer bem começa aqui. Massas leves e recheios caprichados,<br>
-preparados com cuidado em cada detalhe e inspirados em nossa identidade autoral.<br>
-Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
+                Massas leves e recheios caprichados, preparados com cuidado em cada detalhe. Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
               </p>
-            </div>
-
-            <div class="menu-header-side">
-              <div class="menu-stats menu-stats--essentials" aria-label="Indicadores essenciais do menu">
-                <div class="menu-stat">
-                  <strong>48</strong>
-                  <span>Sabores exclusivos</span>
-                </div>
-                <div class="menu-stat menu-stat--delivery">
-                  <strong>
-                    <i class="fa-solid fa-motorcycle" aria-hidden="true"></i>
-                  </strong>
-                  <span>Entrega turbinada</span>
-                </div>
-                <a class="menu-stat menu-stat--cta" href="src/cardapio.html">
-                  <strong>
-                    <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                  </strong>
-                  <span>Cardápio completo</span>
+              <div class="menu-header-actions">
+                <a class="btn-default" href="src/cardapio.html">
+                  <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                  Cardápio completo
                 </a>
                 <a
-                  class="menu-stat menu-stat--cta menu-stat--ifood"
+                  class="menu-header-link"
                   href="https://www.ifood.com.br/delivery/brasilia-df/maximo-crepes---crepes-e-hamburgueres-superquadra-norte-306/a8e8be0c-5c22-4bac-a58d-b3aad31147ca"
                   target="_blank"
                   rel="noopener"
                 >
-                  <strong aria-hidden="true">
-                    <img src="src/images/ifood-logo-white.svg" alt="" />
-                  </strong>
-                  <span>Peça pelo iFood</span>
+                  <img src="src/images/ifood-logo-white.svg" alt="iFood" />
+                  Peça pelo iFood
                 </a>
-                <div class="menu-stat">
-                  <strong>500+</strong>
-                  <span>Pedidos semanais</span>
-                </div>
               </div>
             </div>
           </div>
@@ -255,12 +252,8 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
 
           <article class="dish" data-anota-sync="true">
             <div class="dish-media">
-              <div class="dish-ribbon">
-                <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 1</span>
-              </div>
-              <img src="src/images/cardapio/anota/crepe-do-papai.jpg" class="dish-image" alt="Crepe do Papai" loading="lazy" decoding="async" />
-              <span class="dish-tag">Tradicional</span>
+              <span class="dish-category-label">Crepe Salgado Tradicional</span>
+              <img src="src/images/cardapio/ifood/crepe-do-papai.jpg" class="dish-image" alt="Crepe do Papai" loading="lazy" decoding="async" />
             </div>
             <div class="dish-content">
               <h3 class="dish-title">Crepe do Papai</h3>
@@ -268,16 +261,12 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
                 Queijo, carne de sol, calabresa, bacon, milho, tomate, orégano e catupiry.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Crepe tradicional">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                  <span>Crepe tradicional</span>
-                </div>
                 <span class="dish-time">
                   <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 30,00
+                  R$ 30,00
                 </span>
               </div>
-              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
+              <a href="src/cardapio.html?pedir=crepe-do-papai" class="dish-action">
                 <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
                 Pedir agora
               </a>
@@ -286,60 +275,21 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
 
           <article class="dish" data-anota-sync="true">
             <div class="dish-media">
-              <div class="dish-ribbon">
-                <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 2</span>
-              </div>
-              <img src="src/images/cardapio/anota/crepe-da-mamae.png" class="dish-image" alt="Crepe da Mamãe" loading="lazy" decoding="async" />
-              <span class="dish-tag">Tradicional</span>
-            </div>
-            <div class="dish-content">
-              <h3 class="dish-title">Crepe da Mamãe</h3>
-              <p class="dish-description">
-                Queijo, frango, calabresa, bacon, milho, tomate, orégano e catupiry.
-              </p>
-              <div class="dish-meta">
-                <div class="dish-rate" aria-label="Crepe tradicional">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                  <span>Crepe tradicional</span>
-                </div>
-                <span class="dish-time">
-                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 30,00
-                </span>
-              </div>
-              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                Pedir agora
-              </a>
-            </div>
-          </article>
-
-          <article class="dish" data-anota-sync="true">
-            <div class="dish-media">
-              <div class="dish-ribbon">
-                <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 3</span>
-              </div>
-              <img src="src/images/cardapio/anota/bacon-supreme.png" class="dish-image" alt="Bacon Supreme" loading="lazy" decoding="async" />
-              <span class="dish-tag">Especial</span>
+              <span class="dish-category-label">Crepe Salgado Especial</span>
+              <img src="src/images/cardapio/ifood/bacon-supreme.jpg" class="dish-image" alt="Bacon Supreme" loading="lazy" decoding="async" />
             </div>
             <div class="dish-content">
               <h3 class="dish-title">Bacon Supreme</h3>
               <p class="dish-description">
-                Queijo, bacon, tomate, manjericão, cheddar, orégano E borda de queijo.
+                Queijo, bacon, tomate, manjericão, cheddar, orégano e borda de queijo.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Crepe especial">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                  <span>Crepe especial</span>
-                </div>
                 <span class="dish-time">
                   <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 35,00
+                  R$ 35,00
                 </span>
               </div>
-              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
+              <a href="src/cardapio.html?pedir=bacon-supreme" class="dish-action">
                 <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
                 Pedir agora
               </a>
@@ -348,29 +298,21 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
 
           <article class="dish" data-anota-sync="true">
             <div class="dish-media">
-              <div class="dish-ribbon">
-                <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 4</span>
-              </div>
-              <img src="src/images/cardapio/anota/frango-caipira.png" class="dish-image" alt="Frango Caipira" loading="lazy" decoding="async" />
-              <span class="dish-tag">Especial</span>
+              <span class="dish-category-label">Crepe Doce</span>
+              <img src="src/images/cardapio/ifood/morango-com-chocolate.jpg" class="dish-image" alt="Morango com Chocolate" loading="lazy" decoding="async" />
             </div>
             <div class="dish-content">
-              <h3 class="dish-title">Frango Caipira</h3>
+              <h3 class="dish-title">Morango com Chocolate</h3>
               <p class="dish-description">
-                Queijo, frango, bacon, ovo, cheddar, milho, orégano e borda de queijo.
+                Queijo, morango, leite condensado e creme de avelã.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Crepe especial">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                  <span>Crepe especial</span>
-                </div>
                 <span class="dish-time">
                   <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 35,00
+                  R$ 25,00
                 </span>
               </div>
-              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
+              <a href="src/cardapio.html?pedir=morango-com-chocolate" class="dish-action">
                 <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
                 Pedir agora
               </a>
@@ -379,74 +321,8 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
 
           <article class="dish" data-anota-sync="true">
             <div class="dish-media">
-              <div class="dish-ribbon">
-                <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 5</span>
-              </div>
-              <img src="src/images/cardapio/anota/morango-com-chocolate.png" class="dish-image" alt="Morango c/ Chocolate" loading="lazy" decoding="async" />
-              <span class="dish-tag">Doce</span>
-            </div>
-            <div class="dish-content">
-              <h3 class="dish-title">Morango c/ Chocolate</h3>
-              <p class="dish-description">
-                Queijo, morango, leite condensado e chocolate.
-              </p>
-              <div class="dish-meta">
-                <div class="dish-rate" aria-label="Crepe doce">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                  <span>Crepe doce</span>
-                </div>
-                <span class="dish-time">
-                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 25,00
-                </span>
-              </div>
-              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                Pedir agora
-              </a>
-            </div>
-          </article>
-
-          <article class="dish" data-anota-sync="true">
-            <div class="dish-media">
-              <div class="dish-ribbon">
-                <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 6</span>
-              </div>
-              <img src="src/images/cardapio/anota/ouro-branco.png" class="dish-image" alt="Ouro Branco" loading="lazy" decoding="async" />
-              <span class="dish-tag">Doce</span>
-            </div>
-            <div class="dish-content">
-              <h3 class="dish-title">Ouro Branco</h3>
-              <p class="dish-description">
-                Queijo, ouro branco e chocolate.
-              </p>
-              <div class="dish-meta">
-                <div class="dish-rate" aria-label="Crepe doce">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                  <span>Crepe doce</span>
-                </div>
-                <span class="dish-time">
-                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 24,00
-                </span>
-              </div>
-              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                Pedir agora
-              </a>
-            </div>
-          </article>
-
-          <article class="dish" data-anota-sync="true">
-            <div class="dish-media">
-              <div class="dish-ribbon">
-                <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 7</span>
-              </div>
-              <img src="src/images/cardapio/anota/maximo-burger.png" class="dish-image" alt="Máximo Burger" loading="lazy" decoding="async" />
-              <span class="dish-tag">Artesanal</span>
+              <span class="dish-category-label">Burger Artesanal</span>
+              <img src="src/images/cardapio/ifood/maximo-burger.jpg" class="dish-image" alt="Máximo Burger" loading="lazy" decoding="async" />
             </div>
             <div class="dish-content">
               <h3 class="dish-title">Máximo Burger</h3>
@@ -454,47 +330,12 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
                 Pão, maionese, barbecue, 2x blend Maturatta (180g cada), queijo, bacon, alface e tomate.
               </p>
               <div class="dish-meta">
-                <div class="dish-rate" aria-label="Burger artesanal">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                  <span>Burger artesanal</span>
-                </div>
                 <span class="dish-time">
                   <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 35,00
+                  R$ 35,00
                 </span>
               </div>
-              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                Pedir agora
-              </a>
-            </div>
-          </article>
-
-          <article class="dish" data-anota-sync="true">
-            <div class="dish-media">
-              <div class="dish-ribbon">
-                <i class="fa-solid fa-crown" aria-hidden="true"></i>
-                <span>Top 8</span>
-              </div>
-              <img src="src/images/cardapio/anota/nordestino.png" class="dish-image" alt="Nordestino" loading="lazy" decoding="async" />
-              <span class="dish-tag">Artesanal</span>
-            </div>
-            <div class="dish-content">
-              <h3 class="dish-title">Nordestino</h3>
-              <p class="dish-description">
-                Pão, maionese, blend Maturatta® (180g), bacon, queijo coalho e melaço de cana.
-              </p>
-              <div class="dish-meta">
-                <div class="dish-rate" aria-label="Burger artesanal">
-                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
-                  <span>Burger artesanal</span>
-                </div>
-                <span class="dish-time">
-                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 30,00
-                </span>
-              </div>
-              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">
+              <a href="src/cardapio.html?pedir=maximo-burger" class="dish-action">
                 <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
                 Pedir agora
               </a>
@@ -503,7 +344,7 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
         </div>
 
         <div class="menu-footer">
-          <a href="src/cardapio.html" class="menu-button-desktop">Cardápio completo</a>
+          <a href="src/cardapio.html" class="menu-button-desktop">Ver cardápio completo</a>
         </div>
       </section>
 
@@ -513,31 +354,29 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
             <header class="testimonials-heading">
               <div class="testimonials-heading-surface">
                 <div class="testimonials-heading-top">
-                  <span class="testimonials-badge">Avaliacoes reais e abertas</span>
-                  <span class="testimonials-tagline">Top 1 crepe da Asa Norte</span>
+                  <span class="testimonials-badge">Avaliações no Google</span>
                 </div>
-                <h2 class="section-title" id="testimonials-title">Empurre o Maximo Crepes para o topo do Google</h2>
-                <h3 class="section-subtitle">Brasilia so descobre o crepe certo quando voce conta.</h3>
+                <h2 class="section-title title-stamp" id="testimonials-title">Quem prova, <span class="title-neon">conta</span></h2>
                 <p class="testimonials-intro">
-                  Escreva duas frases sobre o pedido de hoje, marque suas estrelas e puxe a fileira de vizinhos direto para a SQN 306.
+                  Já pediu com a gente? Conte no Google como foi a sua experiência. Toda opinião ajuda quem está escolhendo onde comer na Asa Norte.
                 </p>
               </div>
             </header>
 
             <div class="testimonials-proof">
-              <div class="testimonials-google-card" aria-label="Media de avaliacoes no Google">
+              <div class="testimonials-google-card" aria-label="Nota média no Google">
                 <div class="google-card-top">
                   <span class="google-logo" aria-hidden="true">
                     <img src="src/images/google-reviews.svg" alt="" loading="lazy" decoding="async" />
                   </span>
                   <div>
                     <strong>Google Reviews</strong>
-                    <span>Perfil oficial Maximo Crepes</span>
+                    <span>Perfil oficial Máximo Crepes</span>
                   </div>
                 </div>
-                <div class="google-card-score" aria-hidden="true">
-                  <strong>4,8</strong>
-                  <div class="google-stars">
+                <div class="google-card-score">
+                  <strong data-google-nota>4,8</strong>
+                  <div class="google-stars" aria-hidden="true">
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
                     <i class="fa-solid fa-star"></i>
@@ -545,46 +384,9 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
                     <i class="fa-solid fa-star"></i>
                   </div>
                 </div>
-                <p class="google-card-count">131 avaliações verificadas rumo a 150.</p>
+                <p class="google-card-count">Nota média dos clientes no Google.</p>
               </div>
 
-              <div class="testimonials-progress" aria-live="polite">
-                <div class="progress-info">
-                  <span class="progress-label">Meta deste ano</span>
-                  <strong>250 avaliações</strong>
-                  <span class="progress-status"><b>142 depoimentos</b> registrados. Faltam 108 para liberar o combo surpresa.</span>
-                </div>
-                <div class="progress-bar" role="presentation" aria-hidden="true">
-                  <span class="progress-bar-fill" style="--progress: 60%;"></span>
-                </div>
-              </div>
-
-              <ul class="testimonials-reasons" aria-label="Motivos para avaliar no Google">
-                <li>
-                  <i class="fa-solid fa-bullhorn" aria-hidden="true"></i>
-                  <div>
-                    <strong>Sua voz nos leva ao topo</strong>
-                    <span>Seu depoimento coloca a nossa banca antes das franquias genericas no Maps.</span>
-                  </div>
-                </li>
-              </ul>
-
-              <div class="testimonials-reminder" role="note">
-                <span class="testimonials-reminder-pill">2 minutos e vale ouro</span>
-                <p>
-                  Abra o Google Maps, selecione Maximo Crepes e descreva o pedido que fez hoje. Sua nota garante tempo de destaque e uma resposta personalizada da equipe.
-                </p>
-                <div class="testimonials-reminder-chips" role="list">
-                  <span role="listitem">
-                    <i class="fa-solid fa-stopwatch" aria-hidden="true"></i>
-                    Prioridade no retorno
-                  </span>
-                  <span role="listitem">
-                    <i class="fa-solid fa-ticket" aria-hidden="true"></i>
-                    Habilita sorteios relampago
-                  </span>
-                </div>
-              </div>
             </div>
             <div class="testimonials-cta-group">
               <a
@@ -594,40 +396,13 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
                 rel="noopener"
               >
                 <i class="fa-brands fa-google" aria-hidden="true"></i>
-                Quero avaliar no Google agora
+                Avaliar no Google
               </a>
             </div>
 
           </div>
 
-          <div class="testimonials-feed" aria-label="Algumas avaliacoes recentes">
-            <article class="testimonial-card">
-              <header class="testimonial-card-header">
-                <div class="testimonial-card-header-surface">
-                  <span class="testimonial-avatar" data-initials="LL" aria-hidden="true"></span>
-                  <div class="testimonial-identity">
-                    <strong>HIAGO ALVES</strong>
-                    <span>Cliente via iFood – Google Avaliações</span>
-                  </div>
-                  <span class="testimonial-date">nov/2025</span>
-                </div>
-              </header>
-              <div class="testimonial-rating" aria-label="Avaliacao cinco estrelas">
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-              </div>
-              <blockquote class="testimonial-quote">
-                <p>Simplesmente o melhor crepe da cidade! Massa fina e crocante, recheio muito bom. Fui diversas vezes e praticamente gabaritei o cardápio e, por incrível que pareça, todos os lanches são maravilhosos! Continuarei indo e recomendo a todos! Parabéns a toda a equipe Máximo!</p>
-              </blockquote>
-              <footer class="testimonial-source">
-                <i class="fa-brands fa-google" aria-hidden="true"></i>
-                <span>Avaliacao verificada</span>
-              </footer>
-            </article>
-
+          <div class="testimonials-feed" aria-label="Algumas avaliações recentes">
             <article class="testimonial-card">
               <header class="testimonial-card-header">
                 <div class="testimonial-card-header-surface">
@@ -639,7 +414,7 @@ Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
                   <span class="testimonial-date">nov/2025</span>
                 </div>
               </header>
-              <div class="testimonial-rating" aria-label="Avaliacao cinco estrelas">
+              <div class="testimonial-rating" aria-label="Avaliação cinco estrelas">
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -654,7 +429,7 @@ Estava tão bom que esquecemos de tirar foto.</p>
               </blockquote>
               <footer class="testimonial-source">
                 <i class="fa-brands fa-google" aria-hidden="true"></i>
-                <span>Avaliacao verificada</span>
+                <span>Avaliação verificada</span>
               </footer>
             </article>
 
@@ -669,7 +444,7 @@ Estava tão bom que esquecemos de tirar foto.</p>
                   <span class="testimonial-date">out/2025</span>
                 </div>
               </header>
-              <div class="testimonial-rating" aria-label="Avaliacao cinco estrelas">
+              <div class="testimonial-rating" aria-label="Avaliação cinco estrelas">
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
                 <i class="fa-solid fa-star" aria-hidden="true"></i>
@@ -682,7 +457,7 @@ Simplesmente sensacional</p>
               </blockquote>
               <footer class="testimonial-source">
                 <i class="fa-brands fa-google" aria-hidden="true"></i>
-                <span>Avaliacao verificada</span>
+                <span>Avaliação verificada</span>
               </footer>
             </article>
           </div>
@@ -692,7 +467,7 @@ Simplesmente sensacional</p>
         <div class="localizacao-bloco">
           <div class="localizacao-info">
             <span class="localizacao-badge">Venha nos visitar</span>
-            <h2>Estamos no coração de Brasília</h2>
+            <h2 class="title-stamp">Estamos no <span class="title-neon">coração</span> de Brasília</h2>
             <p class="localizacao-texto">
               Nosso quiosque fica na SQN 306, pertinho de você. Chegue para um crepe fresquinho, pegue seu pedido
               com agilidade ou combine a entrega pelo WhatsApp.
@@ -710,7 +485,7 @@ Simplesmente sensacional</p>
                 <i class="fa-solid fa-clock" aria-hidden="true"></i>
                 <div>
                   <strong>Horário</strong>
-                  <span>Quarta a Segunda das 17h30 ás 22h30</span>
+                  <span data-horario-texto>Quarta a segunda, das 17h30 às 22h30</span>
                 </div>
               </li>
               <li>
@@ -760,10 +535,6 @@ Simplesmente sensacional</p>
                 title="Mapa com a localização da Máximo Crepes"
               ></iframe>
             </div>
-            <div class="localizacao-mapa-nota">
-              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
-              <span> Chegue de ônibus na Rodoviária do Plano Piloto fica a 10 minutos de caminhada</span>
-            </div>
           </div>
         </div>
       </section>
@@ -775,11 +546,11 @@ Simplesmente sensacional</p>
               <span class="comunidade-heading-icon" aria-hidden="true">
                 <i class="fa-solid fa-people-group"></i>
               </span>
-              <h2 class="section-title">Clube Máximo</h2>
+              <h2 class="section-title title-stamp">Clube <span class="title-neon">Máximo</span></h2>
             </div>
             <h3 class="section-subtitle">Nosso grupo para quem vive a rotina da banca</h3>
             <p class="comunidade-intro">
-              Um ponto de encontro direto com a equipe: novidades, bastidores, cupons e conversas de quem ama crepe de verdade.
+              Um ponto de encontro direto com a equipe: novidades, bastidores, promoções e conversas de quem ama crepe de verdade.
               Junte-se para ficar por dentro de tudo e ajudar a construir novos sabores.
             </p>
 
@@ -792,15 +563,15 @@ Simplesmente sensacional</p>
                 </span>
                 <div>
                   <strong>PROMOÇÕES EM PRIMEIRA MÃO</strong>
-                  <span>Fique por dentro das promoções diárias antes de todo mundo.</span>
+                  <span>Quando tem promoção, quem é do grupo fica sabendo antes.</span>
                 </div>
               </li>
           
               <li>
-                <i class="fa-solid fa-ticket"></i>
+                <i class="fa-solid fa-utensils"></i>
                 <div>
-                  <strong>SORTEIOS EXCLUSIVOS</strong>
-                  <span>Participe de sorteios mensais só para membros do grupo.</span>
+                  <strong>NOVIDADES DO CARDÁPIO</strong>
+                  <span>Conheça os sabores novos e dê a sua opinião direto para a equipe.</span>
                 </div>
               </li>
 
@@ -820,10 +591,10 @@ Simplesmente sensacional</p>
           <aside class="comunidade-highlight" aria-label="O que acontece no Clube Máximo">
             <div class="highlight-header">
               <span class="highlight-title">Dentro do grupo</span>
-              <span class="highlight-tag">Atualizações diárias</span>
+              <span class="highlight-tag">Exemplo de mensagem</span>
             </div>
             <div class="highlight-visual" aria-label="Exemplo de interações no grupo exclusivo">
-              <img src="src/images/celulargrupo.png" alt="Visual do grupo exclusivo Máximo Crepes em um celular" loading="lazy" decoding="async" />
+              <img src="src/images/celulargrupo.webp" alt="Visual do grupo exclusivo Máximo Crepes em um celular" loading="lazy" decoding="async" />
             </div>
             <div class="highlight-footer">
               <span class="highlight-status">
@@ -832,11 +603,11 @@ Simplesmente sensacional</p>
               </span>
               <span class="highlight-status">
                 <i class="fa-solid fa-clock" aria-hidden="true"></i>
-                Avisos diariamente
+                Avisos da equipe
               </span>
               <span class="highlight-status">
                 <i class="fa-solid fa-gift" aria-hidden="true"></i>
-                Sorteios mensais
+                Promoções do grupo
               </span>
             </div>
           </aside>
@@ -845,7 +616,7 @@ Simplesmente sensacional</p>
 
       <section id="sobre-nos" class="sobre-nos">
         <div class="sobre-imagem">
-          <img src="src/images/entregadecrepes.png" alt="Dois crepes servidos na loja Máximo Crepes" loading="lazy" decoding="async" />
+          <img src="src/images/entregadecrepes.webp" alt="Equipe do Máximo Crepes entregando crepes a clientes" loading="lazy" decoding="async" />
           <div class="sobre-experiencia" aria-hidden="true">
             <span>Desde</span>
             <strong>2002</strong>
@@ -854,7 +625,7 @@ Simplesmente sensacional</p>
 
         <div class="sobre-texto">
           <span class="sobre-badge">Tradição que abraça</span>
-          <h2>Sobre nós</h2>
+          <h2 class="title-stamp">Sobre <span class="title-neon">nós</span></h2>
           <p class="sobre-intro">
             Somos uma família há mais de 20 anos entregando o melhor em custo-benefício, carinho e qualidade.
             Cada crepe sai da nossa chapa com ingredientes frescos, receitas autorais e o toque acolhedor que
@@ -891,37 +662,222 @@ Simplesmente sensacional</p>
               <span>Anos de história</span>
             </div>
             <div class="sobre-destaque">
-              <strong>44</strong>
+              <strong>48</strong>
               <span>Sabores no cardápio</span>
             </div>
             <div class="sobre-destaque">
               <strong>
-                5<i class="fa-solid fa-star sobre-rating-star" aria-hidden="true"></i>
+                <span data-google-nota>4,8</span><i class="fa-solid fa-star sobre-rating-star" aria-hidden="true"></i>
               </strong>
-              <span>Avaliação dos clientes</span>
+              <span>Nota no Google</span>
             </div>
           </div>
 
-          <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="btn-default sobre-cta">Conheça nossos sabores</a>
+          <a href="src/cardapio.html" class="btn-default sobre-cta">Conheça nossos sabores</a>
         </div>
+      </section>
+
+      <section id="eventos-goias-cta" class="eventos-cta">
+        <div class="eventos-cta__wrapper">
+          <div class="eventos-cta__content">
+            <span class="eventos-cta__badge">
+              <i class="fa-solid fa-truck-fast" aria-hidden="true"></i>
+              Máximo na estrada · Goiás
+            </span>
+            <h2 class="section-title title-stamp eventos-cta__title">
+              Tem <span class="title-neon">Máximo Crepes</span> rolando no Goiás
+            </h2>
+            <p class="eventos-cta__intro">
+              A gente leva a chapa para as festas, shows e eventos de Goiás. Veja onde a barraca vai estar,
+              o cardápio especial, os vídeos dos rolês e entre no grupo VIP para não perder nada.
+            </p>
+
+            <div class="eventos-cta__highlight" id="eventos-cta-highlight" hidden>
+              <span class="eventos-cta__highlight-pulse" aria-hidden="true"></span>
+              <div class="eventos-cta__highlight-text">
+                <strong id="eventos-cta-highlight-title">—</strong>
+                <span id="eventos-cta-highlight-meta">—</span>
+              </div>
+            </div>
+
+            <ul class="eventos-cta__perks">
+              <li><i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Calendário das festas</li>
+              <li><i class="fa-solid fa-utensils" aria-hidden="true"></i> Cardápio do Goiás</li>
+              <li><i class="fa-solid fa-film" aria-hidden="true"></i> Vídeos dos eventos</li>
+              <li><i class="fa-solid fa-star" aria-hidden="true"></i> Grupo VIP exclusivo</li>
+            </ul>
+
+            <div class="eventos-cta__actions">
+              <a href="src/eventos.html" class="btn-default eventos-cta__btn">
+                <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
+                Conhecer os eventos no Goiás
+              </a>
+              <span class="eventos-cta__note">Atualizado pela equipe toda semana</span>
+            </div>
+          </div>
+
+          <a href="src/eventos.html" class="eventos-cta__visual" aria-label="Ver a agenda de eventos no Goiás">
+            <img src="src/images/doiscrepe.jpg" alt="Crepes da Máximo servidos nos eventos do Goiás" loading="lazy" decoding="async" />
+            <span class="eventos-cta__cities" aria-hidden="true">
+              <span>Goiânia</span><span>Anápolis</span><span>Rio Verde</span>
+            </span>
+            <span class="eventos-cta__play" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
+          </a>
+        </div>
+      </section>
+
+      <section id="opiniao" class="fb-home fb-scope">
+        <div class="fb-home__grid">
+          <div class="fb-home__intro">
+            <span class="fb-badge"><i class="fa-solid fa-comments" aria-hidden="true"></i> Sua opinião</span>
+            <h2 class="section-title title-stamp fb-home__title">Sua voz no <span class="title-neon">Máximo</span></h2>
+            <p class="fb-home__text">
+              Teve uma ideia de sabor? Algo te encantou? Tem um ponto que a gente precisa melhorar?
+              Conta pra gente: cada mensagem é lida pela equipe, e as melhores ideias vão para votação aqui no site.
+            </p>
+            <ol class="fb-steps">
+              <li>
+                <span class="fb-steps__icon"><i class="fa-solid fa-pen" aria-hidden="true"></i></span>
+                <div><strong>Você conta</strong><span>Leva menos de 1 minuto, e pode ser anônimo.</span></div>
+              </li>
+              <li>
+                <span class="fb-steps__icon"><i class="fa-solid fa-eye" aria-hidden="true"></i></span>
+                <div><strong>A equipe lê</strong><span>Todas as mensagens são lidas toda semana.</span></div>
+              </li>
+              <li>
+                <span class="fb-steps__icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+                <div><strong>A galera vota</strong><span>As melhores ideias vão para votação aqui embaixo.</span></div>
+              </li>
+            </ol>
+            <a href="#fb-votacao" class="fb-link" id="fb-hero-vote" hidden><i class="fa-solid fa-check-to-slot" aria-hidden="true"></i> Votar nas ideias da galera</a>
+            <p class="fb-home__help">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Problema com um pedido em andamento?
+              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20Preciso%20de%20ajuda%20com%20meu%20pedido." target="_blank" rel="noopener">Fale direto no WhatsApp</a>
+            </p>
+          </div>
+
+          <div class="fb-card" id="fb-card">
+            <form id="fb-form-el" class="fb-form" novalidate>
+              <fieldset class="fb-types">
+                <legend>O que você quer compartilhar?</legend>
+                <label class="fb-type">
+                  <input type="radio" name="tipo" value="ideia" checked />
+                  <span><i class="fa-solid fa-lightbulb" aria-hidden="true"></i> Ideia</span>
+                </label>
+                <label class="fb-type">
+                  <input type="radio" name="tipo" value="sabor" />
+                  <span><i class="fa-solid fa-utensils" aria-hidden="true"></i> Novo sabor</span>
+                </label>
+                <label class="fb-type">
+                  <input type="radio" name="tipo" value="melhoria" />
+                  <span><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Melhoria</span>
+                </label>
+                <label class="fb-type">
+                  <input type="radio" name="tipo" value="elogio" />
+                  <span><i class="fa-solid fa-heart" aria-hidden="true"></i> Elogio</span>
+                </label>
+                <label class="fb-type">
+                  <input type="radio" name="tipo" value="reclamacao" />
+                  <span><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Reclamação</span>
+                </label>
+              </fieldset>
+
+              <fieldset class="fb-stars">
+                <legend>Como foi sua última experiência? <em>(opcional)</em></legend>
+                <div class="fb-stars__row">
+                  <input type="radio" name="nota" id="fb-nota-5" value="5" /><label for="fb-nota-5" title="Excelente"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">5 estrelas</span></label>
+                  <input type="radio" name="nota" id="fb-nota-4" value="4" /><label for="fb-nota-4" title="Muito boa"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">4 estrelas</span></label>
+                  <input type="radio" name="nota" id="fb-nota-3" value="3" /><label for="fb-nota-3" title="Boa"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">3 estrelas</span></label>
+                  <input type="radio" name="nota" id="fb-nota-2" value="2" /><label for="fb-nota-2" title="Regular"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">2 estrelas</span></label>
+                  <input type="radio" name="nota" id="fb-nota-1" value="1" /><label for="fb-nota-1" title="Ruim"><i class="fa-solid fa-star" aria-hidden="true"></i><span class="sr-only">1 estrela</span></label>
+                </div>
+                <span class="fb-stars__label" id="fb-stars-label" aria-live="polite"></span>
+              </fieldset>
+
+              <label class="fb-field">
+                <span id="fb-msg-label">Conta sua ideia</span>
+                <textarea name="mensagem" id="fb-mensagem" rows="5" maxlength="1500" required
+                  placeholder="Ex.: que tal um crepe de frango com cream cheese e pimenta biquinho?"></textarea>
+                <small class="fb-counter"><span id="fb-count">0</span>/1500</small>
+              </label>
+
+              <div class="fb-grid">
+                <label class="fb-field">
+                  <span>Seu nome <em>(opcional)</em></span>
+                  <input type="text" name="nome" maxlength="80" autocomplete="name" placeholder="Pode deixar em branco" />
+                </label>
+                <label class="fb-field">
+                  <span>WhatsApp ou e-mail <em>(opcional)</em></span>
+                  <input type="text" name="contato" maxlength="80" autocomplete="tel" placeholder="Se quiser uma resposta" />
+                </label>
+              </div>
+
+              <label class="fb-check">
+                <input type="checkbox" name="pode_contatar" />
+                <span>Pode me chamar para conversar sobre isso</span>
+              </label>
+
+              <!-- Campo invisível contra robôs: pessoas não preenchem -->
+              <label class="fb-hp" aria-hidden="true">Não preencha<input type="text" name="site" tabindex="-1" autocomplete="off" /></label>
+
+              <p class="fb-error" id="fb-error" role="alert" hidden></p>
+
+              <button type="submit" class="btn-default fb-submit" id="fb-submit">
+                <i class="fa-solid fa-paper-plane" aria-hidden="true"></i>
+                <span>Enviar para a equipe</span>
+              </button>
+              <p class="fb-privacy">
+                <i class="fa-solid fa-lock" aria-hidden="true"></i>
+                Sua mensagem é privada: só a equipe do Máximo Crepes tem acesso.
+              </p>
+            </form>
+
+            <div class="fb-success" id="fb-success" hidden tabindex="-1">
+              <span class="fb-success__icon"><i class="fa-solid fa-check" aria-hidden="true"></i></span>
+              <h2>Recebido, obrigado!</h2>
+              <p id="fb-success-text">Sua mensagem chegou para a equipe. É assim que o Máximo fica cada vez melhor.</p>
+              <div class="fb-success__actions">
+                <a href="src/cardapio.html" class="btn-default"><i class="fa-solid fa-bag-shopping" aria-hidden="true"></i> Ver o cardápio</a>
+                <button type="button" class="fb-link" id="fb-again">Enviar outra mensagem</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div id="fb-votacao" class="fb-vote" hidden>
+          <header class="fb-vote__header">
+            <div>
+              <span class="fb-badge"><i class="fa-solid fa-check-to-slot" aria-hidden="true"></i> Votação aberta</span>
+              <h2>Vote nas ideias da galera</h2>
+              <p>Ideias enviadas por clientes e escolhidas pela equipe. As mais votadas têm prioridade para virar realidade.</p>
+            </div>
+            <div class="fb-vote__tabs" role="tablist" aria-label="Ideias">
+              <button type="button" role="tab" class="fb-chip is-active" data-vote-tab="aberta" aria-selected="true">Em votação <b id="fb-vote-count-aberta">0</b></button>
+              <button type="button" role="tab" class="fb-chip" data-vote-tab="aprovada" aria-selected="false">Viraram realidade <b id="fb-vote-count-aprovada">0</b></button>
+            </div>
+          </header>
+          <ul class="fb-vote__list" id="fb-vote-list"></ul>
+        </div>
+
+        <div class="fb-toast" id="fb-toast" role="status"></div>
       </section>
     </main>
 
     <footer class="rodape">
       <p>
-        © 2025 - Máximo Crepes. Todos os direitos reservados. <br />
+        © 2027 - Máximo Crepes. Todos os direitos reservados. <br />
         CNPJ 21.193.217/0001-35 • SQN 306 Banca de Jornal - Asa Norte, DF.
       </p>
     </footer>
 
+    <script defer src="src/javascript/horario.js"></script>
     <script defer src="src/javascript/script.js"></script>
+    <script defer src="src/javascript/hero-animado.js"></script>
+    <script defer src="src/javascript/eventos-config.js"></script>
+    <script defer src="src/javascript/eventos-home.js"></script>
+    <script defer src="src/javascript/google-reviews.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script defer src="src/javascript/feedback.js"></script>
   </body>
 </html>
-
-
-
-
-
-
-
-

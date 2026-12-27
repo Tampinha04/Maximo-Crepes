@@ -43,10 +43,7 @@ body[data-theme='dark'] #testimonials {
   position: absolute;
   inset: clamp(28px, 6vw, 88px) clamp(4%, 8vw, 120px);
   border-radius: clamp(22px, 4vw, 50px);
-  background:
-    radial-gradient(720px at 18% 22%, rgba(164, 208, 0, 0.18), transparent 72%),
-    radial-gradient(640px at 86% 18%, rgba(255, 196, 0, 0.12), transparent 76%),
-    linear-gradient(145deg, rgba(255, 255, 255, 0.9) 0%, rgba(243, 249, 235, 0.7) 48%, rgba(238, 245, 255, 0.74) 100%);
+  background: transparent;
   opacity: 0.92;
   pointer-events: none;
   z-index: 0;
@@ -54,10 +51,7 @@ body[data-theme='dark'] #testimonials {
 }
 
 body[data-theme='dark'] #testimonials::before {
-  background:
-    radial-gradient(560px at 18% 22%, rgba(183, 225, 90, 0.2), transparent 72%),
-    radial-gradient(520px at 86% 18%, rgba(94, 120, 34, 0.18), transparent 74%),
-    linear-gradient(145deg, rgba(24, 30, 36, 0.95) 0%, rgba(27, 31, 35, 0.9) 48%, rgba(31, 37, 43, 0.92) 100%);
+  background: transparent;
   opacity: 0.9;
   animation: testimonials-glow 12s ease-in-out infinite;
 }
@@ -79,22 +73,16 @@ body[data-theme='dark'] #testimonials::before {
   gap: clamp(28px, 4vw, 36px);
   padding: clamp(32px, 4vw, 40px);
   border-radius: clamp(28px, 5vw, 40px);
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(247, 254, 230, 0.94) 48%, rgba(235, 243, 255, 0.92) 100%);
-  border: 1px solid rgba(164, 208, 0, 0.2);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 35px 60px rgba(164, 208, 0, 0.16);
+  background: #ffffff;
+  border: 1px solid rgba(151, 200, 0, 0.2);
   position: relative;
   overflow: hidden;
   animation: testimonials-rise 0.9s ease forwards;
 }
 
 body[data-theme='dark'] .testimonials-content {
-  background: linear-gradient(145deg, rgba(28, 32, 38, 0.98) 0%, rgba(31, 37, 43, 0.9) 65%, rgba(31, 37, 43, 0.86) 100%);
-  border-color: rgba(151, 199, 52, 0.24);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 28px 48px rgba(12, 20, 12, 0.55);
+  background: #2e2e2e;
+  border-color: rgba(151, 200, 0, 0.24);
 }
 
 .testimonials-content::after {
@@ -102,13 +90,13 @@ body[data-theme='dark'] .testimonials-content {
   position: absolute;
   inset: 12px;
   border-radius: inherit;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0) 60%);
+  background: transparent;
   pointer-events: none;
   z-index: 0;
 }
 
 body[data-theme='dark'] .testimonials-content::after {
-  background: linear-gradient(135deg, rgba(151, 199, 52, 0.08) 0%, rgba(151, 199, 52, 0) 65%);
+  background: transparent;
 }
 
 .testimonials-heading,
@@ -132,20 +120,14 @@ body[data-theme='dark'] .testimonials-content::after {
   gap: 16px;
   padding: 26px 28px 30px;
   border-radius: 28px;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 252, 223, 0.94) 65%, rgba(235, 245, 255, 0.92) 100%);
-  border: 1px solid rgba(164, 208, 0, 0.25);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.55),
-    0 24px 38px rgba(164, 208, 0, 0.16);
+  background: #ffffff;
+  border: 1px solid rgba(151, 200, 0, 0.25);
   color: var(--color-neutral-1);
 }
 
 body[data-theme='dark'] .testimonials-heading-surface {
-  background: linear-gradient(145deg, rgba(24, 30, 36, 0.95) 0%, rgba(31, 37, 43, 0.92) 70%, rgba(31, 37, 43, 0.88) 100%);
+  background: #2e2e2e;
   border-color: rgba(31, 37, 43, 0.9);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 20px 40px rgba(16, 22, 28, 0.4);
   color: #f8fafc;
 }
 
@@ -177,7 +159,7 @@ body[data-theme='dark'] .testimonials-heading-surface .section-subtitle {
   gap: 10px;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(164, 208, 0, 0.18);
+  background: rgba(151, 200, 0, 0.18);
   color: #111516;
   font-size: 0.82rem;
   font-weight: 600;
@@ -192,7 +174,7 @@ body[data-theme='dark'] .testimonials-heading-surface .section-subtitle {
 }
 
 body[data-theme='dark'] .testimonials-badge {
-  background: rgba(151, 199, 52, 0.25);
+  background: rgba(151, 200, 0, 0.25);
   color: var(--color-neutral-1);
 }
 
@@ -227,8 +209,8 @@ body[data-theme='dark'] .testimonials-heading-surface .testimonials-intro {
 .testimonials-google-card {
   padding: 24px;
   border-radius: 24px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(244, 252, 223, 0.94) 50%, rgba(235, 245, 255, 0.92) 100%);
-  border: 1px solid rgba(164, 208, 0, 0.22);
+  background: #ffffff;
+  border: 1px solid rgba(151, 200, 0, 0.22);
   display: flex;
   flex-direction: column;
   gap: 16px;
@@ -238,15 +220,15 @@ body[data-theme='dark'] .testimonials-heading-surface .testimonials-intro {
 }
 
 body[data-theme='dark'] .testimonials-google-card {
-  background: linear-gradient(135deg, rgba(26, 32, 37, 0.95) 0%, rgba(31, 37, 43, 0.9) 50%, rgba(31, 37, 43, 0.86) 100%);
-  border: 1px solid rgba(151, 199, 52, 0.26);
+  background: #2e2e2e;
+  border: 1px solid rgba(151, 200, 0, 0.26);
 }
 
 .testimonials-progress {
   padding: 22px;
   border-radius: 20px;
-  border: 1px dashed rgba(164, 208, 0, 0.36);
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(244, 252, 223, 0.9) 50%, rgba(235, 245, 255, 0.88) 100%);
+  border: 1px dashed rgba(151, 200, 0, 0.36);
+  background: #ffffff;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -255,8 +237,8 @@ body[data-theme='dark'] .testimonials-google-card {
 }
 
 body[data-theme='dark'] .testimonials-progress {
-  border-color: rgba(151, 199, 52, 0.4);
-  background: linear-gradient(135deg, rgba(26, 32, 37, 0.9) 0%, rgba(31, 37, 43, 0.86) 55%, rgba(31, 37, 43, 0.82) 100%);
+  border-color: rgba(151, 200, 0, 0.4);
+  background: #2e2e2e;
 }
 
 .progress-info {
@@ -309,19 +291,19 @@ body[data-theme='dark'] .progress-status b {
   width: 100%;
   height: 8px;
   border-radius: 999px;
-  background: rgba(164, 208, 0, 0.15);
+  background: rgba(151, 200, 0, 0.15);
   overflow: hidden;
 }
 
 body[data-theme='dark'] .progress-bar {
-  background: rgba(151, 199, 52, 0.18);
+  background: rgba(151, 200, 0, 0.18);
 }
 
 .progress-bar-fill {
   position: absolute;
   inset: 0;
   border-radius: inherit;
-  background: linear-gradient(90deg, rgb(0, 97, 5) 0%, rgba(164, 208, 0, 1) 100%);
+  background: #97c800;
   width: var(--progress, 82%);
   transition: width 0.6s ease;
 }
@@ -412,15 +394,15 @@ body[data-theme='dark'] .google-card-count {
   gap: 18px;
   padding: 18px 20px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.86) 0%, rgba(244, 252, 225, 0.78) 60%, rgba(235, 245, 255, 0.82) 100%);
-  border: 1px solid rgba(164, 208, 0, 0.16);
+  background: #ffffff;
+  border: 1px solid rgba(151, 200, 0, 0.16);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
   animation: testimonials-rise 0.9s ease forwards;
 }
 
 body[data-theme='dark'] .testimonials-reasons li {
-  background: linear-gradient(135deg, rgba(28, 34, 40, 0.96) 0%, rgba(31, 37, 43, 0.9) 60%, rgba(31, 37, 43, 0.86) 100%);
-  border: 1px solid rgba(151, 199, 52, 0.24);
+  background: #2e2e2e;
+  border: 1px solid rgba(151, 200, 0, 0.24);
 }
 
 .testimonials-reasons li:nth-child(1) {
@@ -442,13 +424,13 @@ body[data-theme='dark'] .testimonials-reasons li {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(164, 208, 0, 0.2);
+  background: rgba(151, 200, 0, 0.2);
   color: var(--color-primary-5);
   font-size: 1.25rem;
 }
 
 body[data-theme='dark'] .testimonials-reasons i {
-  background: rgba(151, 199, 52, 0.22);
+  background: rgba(151, 200, 0, 0.22);
   color: var(--color-primary-6);
 }
 
@@ -494,9 +476,8 @@ body[data-theme='dark'] .testimonials-reasons span {
 .testimonials-reminder {
   padding: 18px 20px;
   border-radius: 20px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(244, 252, 223, 0.86) 45%, rgba(235, 245, 255, 0.88) 100%);
-  border: 1px solid rgba(164, 208, 0, 0.2);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.4);
+  background: #ffffff;
+  border: 1px solid rgba(151, 200, 0, 0.2);
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -507,9 +488,8 @@ body[data-theme='dark'] .testimonials-reasons span {
 }
 
 body[data-theme='dark'] .testimonials-reminder {
-  background: linear-gradient(135deg, rgba(28, 34, 40, 0.95) 0%, rgba(31, 37, 43, 0.9) 55%, rgba(31, 37, 43, 0.86) 100%);
-  border-color: rgba(151, 199, 52, 0.26);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  background: #2e2e2e;
+  border-color: rgba(151, 200, 0, 0.26);
   color: rgba(226, 232, 240, 0.8);
 }
 
@@ -526,7 +506,7 @@ body[data-theme='dark'] .testimonials-reminder {
   width: fit-content;
   padding: 6px 14px;
   border-radius: 999px;
-  background: rgba(164, 208, 0, 0.15);
+  background: rgba(151, 200, 0, 0.15);
   font-size: 0.82rem;
   font-weight: 600;
   letter-spacing: 0.04em;
@@ -535,7 +515,7 @@ body[data-theme='dark'] .testimonials-reminder {
 }
 
 body[data-theme='dark'] .testimonials-reminder-pill {
-  background: rgba(151, 199, 52, 0.2);
+  background: rgba(151, 200, 0, 0.2);
   color: rgba(248, 250, 252, 0.9);
 }
 
@@ -551,14 +531,14 @@ body[data-theme='dark'] .testimonials-reminder-pill {
   gap: 8px;
   padding: 8px 14px;
   border-radius: 999px;
-  background: rgba(164, 208, 0, 0.15);
+  background: rgba(151, 200, 0, 0.15);
   font-size: 0.88rem;
   font-weight: 600;
   color: var(--color-neutral-1);
 }
 
 body[data-theme='dark'] .testimonials-reminder-chips span {
-  background: rgba(151, 199, 52, 0.22);
+  background: rgba(151, 200, 0, 0.22);
   color: rgba(248, 250, 252, 0.9);
 }
 
@@ -573,10 +553,13 @@ body[data-theme='dark'] .testimonials-reminder-chips i {
 .testimonials-reasons li:hover,
 .testimonials-reasons li:focus-within,
 .testimonials-google-card:hover,
-.testimonials-google-card:focus-within,
+.testimonials-google-card:focus-within {
+  transform: translateY(-4px);
+}
+
 .testimonial-card:hover,
 .testimonial-card:focus-within {
-  transform: translateY(-4px);
+  --card-lift: -6px;
 }
 
 body[data-theme='dark'] .testimonials-reasons li:hover,
@@ -595,27 +578,21 @@ body[data-theme='dark'] .testimonial-card:focus-within {
 
 .testimonial-card {
   position: relative;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.98) 0%, rgba(242, 250, 228, 0.92) 55%, rgba(235, 245, 255, 0.9) 100%);
+  background: #ffffff;
   border-radius: 26px;
   padding: 26px;
-  border: 1px solid rgba(164, 208, 0, 0.22);
+  border: 1px solid rgba(151, 200, 0, 0.22);
   display: flex;
   flex-direction: column;
   gap: 18px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-  animation: testimonials-rise 0.9s ease forwards;
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.65),
-    0 20px 35px rgba(164, 208, 0, 0.16);
+  transform: perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(var(--card-lift, 0px));
+  transition: transform 0.2s ease-out, box-shadow 0.3s ease;
   overflow: hidden;
 }
 
 body[data-theme='dark'] .testimonial-card {
-  background: linear-gradient(145deg, rgba(26, 32, 37, 0.96) 0%, rgba(31, 37, 43, 0.9) 55%, rgba(31, 37, 43, 0.86) 100%);
-  border: 1px solid rgba(151, 199, 52, 0.26);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.05),
-    0 24px 40px rgba(9, 12, 16, 0.55);
+  background: #2e2e2e;
+  border: 1px solid rgba(151, 200, 0, 0.26);
 }
 
 .testimonial-card::after {
@@ -623,24 +600,12 @@ body[data-theme='dark'] .testimonial-card {
   position: absolute;
   inset: 12px;
   border-radius: 22px;
-  border: 1px dashed rgba(164, 208, 0, 0.22);
+  border: 1px dashed rgba(151, 200, 0, 0.22);
   pointer-events: none;
 }
 
 body[data-theme='dark'] .testimonial-card::after {
-  border-color: rgba(150, 199, 52, 0);
-}
-
-.testimonial-card:nth-child(1) {
-  animation-delay: 0.24s;
-}
-
-.testimonial-card:nth-child(2) {
-  animation-delay: 0.34s;
-}
-
-.testimonial-card:nth-child(3) {
-  animation-delay: 0.44s;
+  border-color: rgba(151, 200, 0, 0);
 }
 
 .testimonial-card-header {
@@ -873,5 +838,56 @@ body[data-theme='dark'] .testimonial-source i {
 
   .testimonial-card {
     padding: 24px;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   Celular: as avaliações viram um carrossel lateral, igual aos destaques
+   do cardápio (#dishes). O próximo card aparece "espiando" na borda para
+   mostrar que dá para arrastar.
+   --------------------------------------------------------------------- */
+@media screen and (max-width: 768px) {
+  .testimonials-feed {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 6%;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(151, 200, 0, 0.3) transparent;
+    padding-bottom: 12px;
+    /* rola de ponta a ponta da tela, sem perder o respiro das laterais */
+    margin-inline: -6%;
+    padding-inline: 6%;
+  }
+
+  .testimonials-feed::-webkit-scrollbar {
+    height: 4px;
+  }
+
+  .testimonials-feed::-webkit-scrollbar-thumb {
+    background: rgba(151, 200, 0, 0.35);
+    border-radius: 999px;
+  }
+
+  .testimonial-card {
+    flex: 0 0 min(78vw, 330px);
+    scroll-snap-align: start;
+  }
+
+  /* o card seguinte aparece na borda: não pode ficar invisível esperando a
+     animação de entrada, que só dispara quando 15% dele está na tela */
+  .testimonials-feed .testimonial-card.reveal-on-scroll {
+    opacity: 1;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .testimonials-feed {
+    margin-inline: -5%;
+    padding-inline: 5%;
+    scroll-padding-inline: 5%;
   }
 }

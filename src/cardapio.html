@@ -7,10 +7,22 @@
       name="description"
       content="Cardápio completo da Máximo Crepes: crepes salgados, especiais, vegetarianos, doces e hambúrgueres artesanais preparados com ingredientes selecionados."
     />
+    <link rel="canonical" href="https://maximocrepes.com.br/src/cardapio.html" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Máximo Crepes" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://maximocrepes.com.br/src/cardapio.html" />
+    <meta property="og:title" content="Cardápio | Máximo Crepes" />
+    <meta property="og:description" content="Crepes salgados, doces, vegetarianos e burgers artesanais. Monte seu pedido e finalize no WhatsApp. SQN 306, Asa Norte." />
+    <meta property="og:image" content="https://maximocrepes.com.br/src/images/compartilhar.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Crepe e hambúrguer artesanal do Máximo Crepes" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -27,8 +39,19 @@
     ></script>
     <link rel="stylesheet" href="styles/styles.css" />
     <link rel="stylesheet" href="styles/cardapio.css" />
+    <link rel="stylesheet" href="styles/pedido.css" />
     <link rel="icon" href="images/logo.png" type="image/png" />
     <title>Cardápio | Máximo Crepes</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T72D3GRPHV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-T72D3GRPHV");
+    </script>
   </head>
   <body class="cardapio-page" data-theme="light">
     <div id="page_preloader" role="status" aria-live="polite">
@@ -51,7 +74,13 @@
             <a href="#cardapio-hero" aria-current="page">Cardápio</a>
           </li>
           <li class="nav-item">
+            <a href="eventos.html">Eventos Goiás</a>
+          </li>
+          <li class="nav-item">
             <a href="../index.html#testimonials">Avaliações</a>
+          </li>
+          <li class="nav-item">
+            <a href="../index.html#opiniao">Sua opinião</a>
           </li>
           <li class="nav-item">
             <a href="../index.html#mapa">Localização</a>
@@ -66,9 +95,8 @@
         <div class="nav-actions">
           <button id="theme_toggle" class="theme-toggle" type="button" aria-pressed="false">
             <span class="theme-toggle__icon" aria-hidden="true">
-              <span class="theme-toggle__sun"></span>
-              <span class="theme-toggle__moon"></span>
-              <span class="theme-toggle__stars"></span>
+              <span class="theme-toggle__crepe"></span>
+              <span class="theme-toggle__burger"></span>
             </span>
             <div class="theme-toggle__text theme-toggle__text--inline" aria-hidden="true">
               <span class="theme-toggle__title">Tema do site</span>
@@ -76,7 +104,7 @@
             </div>
             <span class="sr-only">Ativar modo escuro</span>
           </button>
-          <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="btn-default desktop-only">Pe?a aqui</a>
+          <a href="#crepes-salgados" class="btn-default desktop-only" data-pedido-start>Peça aqui</a>
         </div>
         <button id="mobile_btn" aria-label="Abrir menu de navegação">
           <i class="fa-solid fa-bars"></i>
@@ -93,13 +121,14 @@
           <li class="nav-item"><a href="#hamburgueres-tradicionais">Hambúrgueres tradicionais</a></li>
           <li class="nav-item"><a href="#hamburgueres-artesanais">Hambúrgueres artesanais</a></li>
           <li class="nav-item"><a href="#bebidas">Bebidas</a></li>
+          <li class="nav-item"><a href="eventos.html">Eventos Goiás</a></li>
+          <li class="nav-item"><a href="../index.html#opiniao">Sua opinião</a></li>
           <li class="nav-item"><a href="../index.html#home">Voltar para o site</a></li>
         </ul>
         <button id="mobile_theme_toggle" class="theme-toggle mobile-only" type="button" aria-pressed="false">
           <span class="theme-toggle__icon" aria-hidden="true">
-            <span class="theme-toggle__sun"></span>
-            <span class="theme-toggle__moon"></span>
-            <span class="theme-toggle__stars"></span>
+            <span class="theme-toggle__crepe"></span>
+            <span class="theme-toggle__burger"></span>
           </span>
           <div class="theme-toggle__text" aria-hidden="true">
             <span class="theme-toggle__title">Tema do site</span>
@@ -107,45 +136,27 @@
           </div>
           <span class="sr-only">Ativar modo escuro</span>
         </button>
-        <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="btn-default mobile-only">Pe?a aqui</a>
+        <a href="#crepes-salgados" class="btn-default mobile-only" data-pedido-start>Peça aqui</a>
       </div>
     </header>
     <main>
       <section id="cardapio-hero" class="menu-hero">
         <div class="menu-hero__content">
           <div class="menu-hero__status">
-            <span class="menu-hero__status-pill">
-              <i class="fa-solid fa-medal" aria-hidden="true"></i>
-              Qualidade Máxima
-            </span>
-            <span class="menu-hero__status-pill">
-              <i class="fa-solid fa-motorcycle" aria-hidden="true"></i>
-              Entrega turbinada
-            </span>
-            <span class="menu-hero__status-pill">
-              <i class="fa-solid fa-star" aria-hidden="true"></i>
-              Avaliações 4,9/5
-            </span>
+            <span class="menu-hero__status-pill menu-hero__status-pill--horario" data-horario-pill hidden></span>
           </div>
-          <h1>Cardápio Máximo Crepes</h1>
-          <p>
-            No Máximo Crepes, cada receita nasce da vontade de oferecer uma experiência única, unindo sabor, cuidado e ingredientes selecionados com carinho. Trabalhamos diariamente para entregar crepes e hambúrgueres que realmente surpreendem — daqueles que despertam memória afetiva e garantem conforto em cada mordida.
-
-Aqui você encontra desde opções clássicas até combinações autorais criadas especialmente para quem ama descobrir novos sabores. Tudo é preparado na hora, com massas leves, recheios generosos e ingredientes frescos, resultando no equilíbrio perfeito entre textura, aroma e qualidade.
-
-Escolha o seu favorito e permita-se viver uma experiência gastronômica completa, do preparo ao último pedaço.
-          </p>
+          <h1>Cardápio <span class="title-neon">Máximo</span> Crepes</h1>
+          <p>Tudo feito na hora. Monte seu pedido aqui e finalize no WhatsApp.</p>
         </div>
-        <div class="menu-hero__media" aria-label="Espaço para imagem 1080 por 1080 pixels">
+        <div class="menu-hero__media">
           <div class="menu-hero__photo-shell">
-            <img src="images/imagem chamativa.png" alt="Crepe artesanal servido com recheio farto" loading="eager" decoding="async" fetchpriority="high" width="1080" height="1080" />
+            <img src="images/imagem-chamativa.webp" alt="Crepe e hambúrguer artesanal do Máximo Crepes" loading="lazy" decoding="async" width="1080" height="1080" />
           </div>
-          <span class="menu-hero__media-caption"></span>
         </div>
         <div class="menu-hero__actions">
-          <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="btn-default">
-            <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-            Fazer pedido agora
+          <a href="#crepes-salgados" class="btn-default" data-pedido-start>
+            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+            Montar meu pedido
           </a>
           <a href="../index.html#mapa" class="menu-hero__link">Ver endereço</a>
         </div>
@@ -166,6 +177,12 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
           </div>
         </div>
       </section>
+
+      <div class="hero-marquee" aria-hidden="true">
+        <div class="hero-marquee__track">
+          <span>Crepes salgados</span><span class="marquee-neon">✦</span><span>Crepes especiais</span><span class="marquee-neon">✦</span><span>Vegetarianos</span><span class="marquee-neon">✦</span><span>Crepes doces</span><span class="marquee-neon">✦</span><span>Burgers artesanais</span><span class="marquee-neon">✦</span><span>Bebidas geladas</span><span class="marquee-neon">✦</span><span>Crepes salgados</span><span class="marquee-neon">✦</span><span>Crepes especiais</span><span class="marquee-neon">✦</span><span>Vegetarianos</span><span class="marquee-neon">✦</span><span>Crepes doces</span><span class="marquee-neon">✦</span><span>Burgers artesanais</span><span class="marquee-neon">✦</span><span>Bebidas geladas</span><span class="marquee-neon">✦</span>
+        </div>
+      </div>
 
       <nav class="menu-tabs menu-tabs--floating" aria-label="Categorias do cardápio">
         <button
@@ -203,7 +220,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/crepe-do-papai.jpg" alt="Crepe do Papai" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/crepe-do-papai.jpg" alt="Crepe do Papai" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -215,9 +232,10 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+            
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/crepe-da-mamae.png" alt="Crepe da Mamãe" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/crepe-da-mamae.jpg" alt="Crepe da Mamãe" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -229,9 +247,10 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/carne-de-sol.png" alt="Carne de Sol" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/carne-de-sol.jpg" alt="Carne de Sol" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -243,9 +262,11 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+
+            
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/bacon-com-catupiry.png" alt="Bacon com Catupiry" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/bacon-com-catupiry.jpg" alt="Bacon com Catupiry" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -257,9 +278,11 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+            
+            
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/frango-com-bacon.png" alt="Frango com Bacon" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-bacon.jpg" alt="Frango com Bacon" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -271,9 +294,11 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+
+            
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/frango-com-calabresa.png" alt="Frango com Calabresa" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-calabresa.jpg" alt="Frango com Calabresa" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -285,9 +310,11 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+
+            
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/calabresa.png" alt="Calabresa" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/calabresa.jpg" alt="Calabresa" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -299,8 +326,10 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+
+            
             <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
+              <figure class="menu-card__media menu-card__media--arte">
                 <img src="images/cardapio/anota/calabresa-e-presunto.png" alt="Calabresa e Presunto" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
@@ -313,9 +342,11 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+
+            
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/frango-com-azeitona.png" alt="Frango com Azeitona" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-azeitona.jpg" alt="Frango com Azeitona" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -327,9 +358,11 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+
+            
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/frango-com-palmito.jpg" alt="Frango com Palmito" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-palmito.jpg" alt="Frango com Palmito" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -341,9 +374,11 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+
+            
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/frango-com-catupiry.png" alt="Frango com Catupiry" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-catupiry.jpg" alt="Frango com Catupiry" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -355,9 +390,10 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
+
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/napolitano.png" alt="Napolitano" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/napolitano.jpg" alt="Napolitano" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -369,8 +405,10 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
-          </div>
-        </section>
+
+
+
+          </div></section>
         <section id="crepes-especiais" class="menu-category">
           <header class="menu-category__header">
             <h2>Crepes especiais</h2>
@@ -379,20 +417,20 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/bacon-supreme.png" alt="Bacon Supreme" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/bacon-supreme.jpg" alt="Bacon Supreme" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Bacon Supreme</h3>
                 </header>
-                <p class="menu-card__description">Queijo, bacon, tomate, manjericão, cheddar, orégano E borda de queijo.</p>
+                <p class="menu-card__description">Queijo, bacon, tomate, manjericão, cheddar, orégano e borda de queijo.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 35,00</span>
                 </div>
               </div>
             </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
+             <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media menu-card__media--arte">
                 <img src="images/cardapio/anota/calabresa-supreme.png" alt="Calabresa Supreme" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
@@ -407,7 +445,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/carne-de-sol-especial.png" alt="Carne de Sol Especial" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/carne-de-sol-especial.jpg" alt="Carne de Sol Especial" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -421,7 +459,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/carne-com-banana.png" alt="Carne com Banana" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/carne-de-sol-com-banana.jpg" alt="Carne com Banana" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -435,7 +473,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/frango-caipira.png" alt="Frango Caipira" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-caipira.jpg" alt="Frango Caipira" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -448,7 +486,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
               </div>
             </article>
             <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
+              <figure class="menu-card__media menu-card__media--arte">
                 <img src="images/cardapio/anota/pepperoni.png" alt="Pepperoni" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
@@ -461,8 +499,8 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
+             <article class="menu-card" data-anota-sync="true">
+              <figure class="menu-card__media menu-card__media--arte">
                 <img src="images/cardapio/anota/peito-de-peru.png" alt="Peito de Peru" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
@@ -475,8 +513,10 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
                 </div>
               </div>
             </article>
-          </div>
-        </section>
+
+
+
+          </div></section>
         <section id="crepes-vegetarianos" class="menu-category">
           <header class="menu-category__header">
             <h2>Crepes vegetarianos</h2>
@@ -485,7 +525,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/vegetariano.png" alt="Vegetariano" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/vegetariano.jpg" alt="Vegetariano" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -499,7 +539,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/rucula-com-tomate-seco.png" alt="Rúcula com Tomate Seco" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/rucula-com-tomate-seco.jpg" alt="Rúcula com Tomate Seco" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -513,49 +553,51 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/margherita.png" alt="Margherita" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/margherita.jpg" alt="Margherita" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Margherita</h3>
                 </header>
-                <p class="menu-card__description">Queijo, tomate, manjericão e orégano</p>
+                <p class="menu-card__description">Queijo, tomate, manjericão e orégano.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 22,00</span>
                 </div>
               </div>
             </article>
             <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
+              <figure class="menu-card__media menu-card__media--arte">
                 <img src="images/cardapio/anota/crepe-de-queijo.png" alt="Crepe de Queijo" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Crepe de Queijo</h3>
                 </header>
-                <p class="menu-card__description">Queijo e orégano</p>
+                <p class="menu-card__description">Queijo e orégano.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 18,00</span>
                 </div>
               </div>
             </article>
-          </div>
-        </section>
+
+
+
+          </div></section>
         <section id="crepes-doces" class="menu-category">
           <header class="menu-category__header">
             <h2>Crepes doces</h2>
-            <p>Combinações doces para fechar o pedido com chave de ouro.</p>
+            <p>Combinações doces para fechar o pedido com chave de ouro. O chocolate dos nossos crepes é creme de avelã: se você tem alergia, avise no pedido.</p>
           </header>
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/tropical.png" alt="Tropical" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/tropical.jpg" alt="Tropical" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Tropical</h3>
                 </header>
-                <p class="menu-card__description">Queijo, morango, banana, coco ralado, leite condensado e chocolate.</p>
+                <p class="menu-card__description">Queijo, morango, banana, coco ralado, leite condensado e creme de avelã.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 27,00</span>
                 </div>
@@ -563,13 +605,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/morango-com-chocolate.png" alt="Morango c/ Chocolate" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/morango-com-chocolate.jpg" alt="Morango com Chocolate" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                  <h3 class="menu-card__title">Morango c/ Chocolate</h3>
+                  <h3 class="menu-card__title">Morango com Chocolate</h3>
                 </header>
-                <p class="menu-card__description">Queijo, morango, leite condensado e chocolate.</p>
+                <p class="menu-card__description">Queijo, morango, leite condensado e creme de avelã.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 25,00</span>
                 </div>
@@ -577,13 +619,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/ouro-branco.png" alt="Ouro Branco" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/ouro-branco.jpg" alt="Ouro Branco" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Ouro Branco</h3>
                 </header>
-                <p class="menu-card__description">Queijo, ouro branco e chocolate.</p>
+                <p class="menu-card__description">Queijo, ouro branco e creme de avelã.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 24,00</span>
                 </div>
@@ -591,13 +633,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/banana-com-chocolate.png" alt="Banana c/ Chocolate" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/banana-com-chocolate.jpg" alt="Banana com Chocolate" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                  <h3 class="menu-card__title">Banana c/ Chocolate</h3>
+                  <h3 class="menu-card__title">Banana com Chocolate</h3>
                 </header>
-                <p class="menu-card__description">Queijo, banana, canela, leite condensado e chocolate.</p>
+                <p class="menu-card__description">Queijo, banana, canela, leite condensado e creme de avelã.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 23,00</span>
                 </div>
@@ -605,7 +647,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/banana-caramelada.png" alt="Banana Caramelada" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/banana-caramelada.jpg" alt="Banana Caramelada" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -618,14 +660,14 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
               </div>
             </article>
             <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
+              <figure class="menu-card__media menu-card__media--arte">
                 <img src="images/cardapio/anota/chocolate-com-pacoca.png" alt="Chocolate com Paçoca" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Chocolate com Paçoca</h3>
                 </header>
-                <p class="menu-card__description">Queijo, paçoca e chocolate.</p>
+                <p class="menu-card__description">Queijo, paçoca e creme de avelã.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 23,00</span>
                 </div>
@@ -633,7 +675,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/pacoquita.png" alt="Paçoquita" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/pacoquita.jpg" alt="Paçoquita" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -647,13 +689,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/prestigio.png" alt="Prestígio" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/prestigio.jpg" alt="Prestígio" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Prestígio</h3>
                 </header>
-                <p class="menu-card__description">Queijo, coco ralado, leite condensado e chocolate</p>
+                <p class="menu-card__description">Queijo, coco ralado, leite condensado e creme de avelã.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 23,00</span>
                 </div>
@@ -661,13 +703,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/creme-de-avela.png" alt="Creme de Avelã" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/creme-de-avela.jpg" alt="Creme de Avelã" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Creme de Avelã</h3>
                 </header>
-                <p class="menu-card__description">Queijo e chocolate.</p>
+                <p class="menu-card__description">Queijo e creme de avelã.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 20,00</span>
                 </div>
@@ -675,7 +717,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/doce-de-leite.png" alt="Doce de Leite" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/doce-de-leite.jpg" alt="Doce de Leite" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -689,7 +731,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/leite-condensado.png" alt="Leite Condensado" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/leite-condensado.jpg" alt="Leite Condensado" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -703,20 +745,21 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/romeu-e-julieta.png" alt="Romeu e Julieta" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/romeu-e-julieta.jpg" alt="Romeu e Julieta" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Romeu e Julieta</h3>
                 </header>
-                <p class="menu-card__description">Queijo e goiabada</p>
+                <p class="menu-card__description">Queijo e goiabada.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 20,00</span>
                 </div>
               </div>
             </article>
-          </div>
-        </section>
+
+
+          </div></section>
         <section id="hamburgueres-tradicionais" class="menu-category">
           <header class="menu-category__header">
             <h2>Hambúrgueres tradicionais</h2>
@@ -725,7 +768,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/x-baguncinha.png" alt="X-Baguncinha" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/x-baguncinha.jpg" alt="X-Baguncinha" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -739,7 +782,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/x-tudo.png" alt="X-Tudo" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/x-tudo.jpg" alt="X-Tudo" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -753,7 +796,7 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/x-bacon.png" alt="X-Bacon" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/x-bacon.jpg" alt="X-Bacon" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -766,8 +809,8 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
               </div>
             </article>
             <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/x-salada.png" alt="X-Salada" loading="lazy" decoding="async" />
+              <figure class="menu-card__media menu-card__media--arte">
+                <img src="images/cardapio/sem-foto.png" alt="X-Salada" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -781,29 +824,31 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/x-burger.jpg" alt="X-Burguer" loading="lazy" decoding="async" />
+                <img src="images/cardapio/anota/x-burger.jpg" alt="X-Burger" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                  <h3 class="menu-card__title">X-Burguer</h3>
+                  <h3 class="menu-card__title">X-Burger</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, hambúrguer e queijo</p>
+                <p class="menu-card__description">Pão, maionese, hambúrguer e queijo.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 15,00</span>
                 </div>
               </div>
             </article>
-          </div>
-        </section>
+
+
+            
+          </div></section>
         <section id="hamburgueres-artesanais" class="menu-category">
           <header class="menu-category__header">
             <h2>Hambúrgueres artesanais</h2>
-            <p>Blends selecionados com 180 g e combinações autorais atualizadas do Anota Aí.</p>
+            <p>Blends selecionados com 180 g e combinações autorais.</p>
           </header>
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/maximo-burger.png" alt="Máximo Burger" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/maximo-burger.jpg" alt="Máximo Burger" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -817,27 +862,27 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/supremo.png" alt="Supremo" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/supremo-burger.jpg" alt="Supremo" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Supremo</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, Blend Maturatta® (180g), queijo, bacon, cream cheese e cebola caramelizada.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta (180g), queijo, bacon, cream cheese e cebola caramelizada.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 32,00</span>
                 </div>
               </div>
             </article>
             <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/classico.png" alt="Classico" loading="lazy" decoding="async" />
+              <figure class="menu-card__media menu-card__media--arte">
+                <img src="images/cardapio/anota/classico.png" alt="Clássico" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
-                  <h3 class="menu-card__title">Classico</h3>
+                  <h3 class="menu-card__title">Clássico</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), queijo, cebola caramelizada, picles, tomate e alface.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta (180g), queijo, cebola caramelizada, picles, tomate e alface.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 32,00</span>
                 </div>
@@ -845,13 +890,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/original.png" alt="Original" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/original-burger.jpg" alt="Original" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Original</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), cheddar, bacon e picles.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta (180g), cheddar, bacon e picles.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 32,00</span>
                 </div>
@@ -859,13 +904,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/nordestino.png" alt="Nordestino" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/nordestino.jpg" alt="Nordestino" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Nordestino</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), bacon, queijo coalho e melaço de cana.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta (180g), bacon, queijo coalho e melaço de cana.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 30,00</span>
                 </div>
@@ -873,13 +918,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/caramelizado.png" alt="Caramelizado" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/caramelizado-burger.jpg" alt="Caramelizado" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Caramelizado</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), cheddar e cebola caramelizada.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta (180g), cheddar e cebola caramelizada.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 30,00</span>
                 </div>
@@ -887,13 +932,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/american.png" alt="American" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/american-burger.jpg" alt="American" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">American</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), queijo e bacon.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta (180g), queijo e bacon.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 29,00</span>
                 </div>
@@ -901,13 +946,13 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/salad.png" alt="Salad" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/salad-burger.jpg" alt="Salad" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
                   <h3 class="menu-card__title">Salad</h3>
                 </header>
-                <p class="menu-card__description">Pão, maionese, blend Maturatta® (180g), queijo, ovo, tomate e alface.</p>
+                <p class="menu-card__description">Pão, maionese, blend Maturatta (180g), queijo, ovo, tomate e alface.</p>
                 <div class="menu-card__footer">
                   <span class="menu-card__price">R$ 27,00</span>
                 </div>
@@ -915,219 +960,26 @@ Escolha o seu favorito e permita-se viver uma experiência gastronômica complet
             </article>
           </div>
         </section>
+
         <section id="bebidas" class="menu-category">
           <header class="menu-category__header">
             <h2>Bebidas</h2>
-            <p>Refrigerantes e águas para completar o seu pedido.</p>
+            <p>Escolha o tamanho e depois a bebida gelada para acompanhar o seu pedido.</p>
           </header>
-          <div class="menu-grid">
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/coca-cola-original-310-ml.png" alt="Coca-Cola Original 310 Ml" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Coca-Cola Original 310 Ml</h3>
-                </header>
-                <p class="menu-card__description">Lata 310ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 6,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/coca-cola-zero-acucar-310ml.webp" alt="Coca-Cola Zero Açucar 310ml" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Coca-Cola Zero Açucar 310ml</h3>
-                </header>
-                <p class="menu-card__description">Lata 310ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 6,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/coca-cola-original-600ml.png" alt="Coca-Cola Original 600ml" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Coca-Cola Original 600ml</h3>
-                </header>
-                <p class="menu-card__description">Garrafa 600ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 8,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/coca-cola-600ml-zero-acucar.webp" alt="Coca-Cola 600ml Zero Açucar" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Coca-Cola 600ml Zero Açucar</h3>
-                </header>
-                <p class="menu-card__description">Garrafa 600ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 8,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/coca-cola-garrafa-2l.png" alt="Coca-Cola Garrafa 2l" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Coca-Cola Garrafa 2l</h3>
-                </header>
-                <p class="menu-card__description">Garrafa 2l</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 14,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/guarana-antarctica-350ml.png" alt="Guaraná Antarctica 350ml" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Guaraná Antarctica 350ml</h3>
-                </header>
-                <p class="menu-card__description">Lata 350ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 6,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/guarana-zero-acucar-antarctica-350ml.jpg" alt="Guaraná Zero Açúcar Antarctica 350ml" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Guaraná Zero Açúcar Antarctica 350ml</h3>
-                </header>
-                <p class="menu-card__description">Lata 350ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 6,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/guarana-antarctica-garrafa-600ml.png" alt="Guaraná Antarctica Garrafa 600ml" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Guaraná Antarctica Garrafa 600ml</h3>
-                </header>
-                <p class="menu-card__description">Garrafa 600ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 8,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/guarana-antarctica-zero-acucar-600ml.webp" alt="Guaraná Antarctica Zero Açúcar 600ml" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Guaraná Antarctica Zero Açúcar 600ml</h3>
-                </header>
-                <p class="menu-card__description">Unidade 600ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 8,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/guarana-antarctica-2-l.png" alt="Guaraná Antárctica 2 L" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Guaraná Antárctica 2 L</h3>
-                </header>
-                <p class="menu-card__description">Garrafa 2l</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 14,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/limoneto-h2oh-500ml.png" alt="Limoneto H2oh 500ml" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Limoneto H2oh 500ml</h3>
-                </header>
-                <p class="menu-card__description">Garrafa 500ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 8,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/limao-h2oh-500ml.png" alt="Limão H2oh 500ml" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Limão H2oh 500ml</h3>
-                </header>
-                <p class="menu-card__description">Embalagem 500ml</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 8,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/agua-mineral-sem-gas.png" alt="Água Mineral Sem Gás" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Água Mineral Sem Gás</h3>
-                </header>
-                <p class="menu-card__description">Garrafa de Água mineral sem gás 500ml&#39;s</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 4,00</span>
-                </div>
-              </div>
-            </article>
-            <article class="menu-card" data-anota-sync="true">
-              <figure class="menu-card__media">
-                <img src="images/cardapio/anota/agua-mineral-gaseificada.png" alt="Água mineral gaseificada" loading="lazy" decoding="async" />
-              </figure>
-              <div class="menu-card__body">
-                <header class="menu-card__header">
-                  <h3 class="menu-card__title">Água mineral gaseificada</h3>
-                </header>
-                <p class="menu-card__description">Garrafa de água mineral gaseificada 500ml&#39;s</p>
-                <div class="menu-card__footer">
-                  <span class="menu-card__price">R$ 4,00</span>
-                </div>
-              </div>
-            </article>
-          </div>
+          <div class="menu-grid" data-bebidas-grid></div>
         </section>
       </section>
     </main>
     <footer class="rodape">
       <p>
-        2025 - Máximo Crepes. Todos os direitos reservados. <br />
+        2027 - Máximo Crepes. Todos os direitos reservados. <br />
         CNPJ 21.193.217/0001-35 • SQN 306 Banca de Jornal - Asa Norte, DF.
       </p>
     </footer>
 
+    <script defer src="javascript/horario.js"></script>
+    <script defer src="javascript/pedido-config.js"></script>
+    <script defer src="javascript/pedido.js"></script>
     <script defer src="javascript/script.js"></script>
   </body>
 </html>

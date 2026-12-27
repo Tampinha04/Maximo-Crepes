@@ -1,3 +1,5 @@
 node_modules/
 src/data/anota-menu.json
 src/data/anota-sync-report.json
+src/data/ifood-catalog.json
+src/data/ifood-sync-report.json

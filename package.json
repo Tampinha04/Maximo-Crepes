@@ -2,6 +2,7 @@
   "name": "maximo-crepes-site",
   "private": true,
   "scripts": {
-    "sync:anota": "node scripts/sync-anota-menu.js"
+    "sync:anota": "node scripts/sync-anota-menu.js",
+    "sync:ifood": "node scripts/sync-ifood-images.js"
   }
 }

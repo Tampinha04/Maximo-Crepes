@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Crepe">
+  <!-- recheio -->
+  <g fill="#fff" stroke="#2b1a10" stroke-width="3">
+    <circle cx="19" cy="18" r="9"/>
+    <circle cx="45" cy="18" r="9"/>
+    <circle cx="32" cy="14" r="10.5"/>
+  </g>
+  <!-- massa -->
+  <path d="M8 22 Q32 13 56 22 Q58.500 23 57 26 L35.500 57 Q32 61.500 28.500 57 L7 26 Q5.500 23 8 22 Z" fill="#f7b955" stroke="#2b1a10" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M12.500 25.500 Q32 18 51.500 25.500" fill="none" stroke="#ffdc97" stroke-width="3" stroke-linecap="round"/>
+  <!-- carinha -->
+  <circle cx="23.500" cy="32" r="2.700" fill="#2b1a10"/>
+  <circle cx="40.500" cy="32" r="2.700" fill="#2b1a10"/>
+  <path d="M28 34.500 Q30 37.800 32 34.800 Q34 37.800 36 34.500" fill="none" stroke="#2b1a10" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="19.800" cy="36.800" rx="2.700" ry="1.700" fill="#ff7f6e"/>
+  <ellipse cx="44.200" cy="36.800" rx="2.700" ry="1.700" fill="#ff7f6e"/>
+</svg>

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Eventos Máximo Crepes no Goiás: veja em quais eventos de prefeituras, shows e festas a nossa barraca de crepes vai estar, o cardápio e os vídeos."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/eventos.css" />
+    <link rel="icon" href="images/logo.png" type="image/png" />
+    <title>Eventos no Goiás | Máximo Crepes</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T72D3GRPHV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-T72D3GRPHV");
+    </script>
+  </head>
+  <body class="eventos-page" data-theme="light">
+    <div id="page_preloader" role="status" aria-live="polite">
+      <div class="preloader-core">
+        <span class="preloader-spinner" aria-hidden="true"></span>
+        <strong>Carregando Máximo Crepes</strong>
+        <p>Preparando os eventos no Goiás...</p>
+      </div>
+    </div>
+
+    <header class="site-header">
+      <nav id="navbar">
+        <a href="../index.html#home" class="nav-logo" aria-label="Ir para a página inicial">
+          <img src="images/logo.png" alt="Logotipo Máximo Crepes" />
+        </a>
+        <ul id="nav_list">
+          <li class="nav-item"><a href="../index.html#home">Início</a></li>
+          <li class="nav-item"><a href="#evt-cardapio" data-evt-tab="evt-cardapio">Cardápio</a></li>
+          <li class="nav-item active"><a href="#eventos-hero" aria-current="page">Eventos Goiás</a></li>
+          <li class="nav-item"><a href="#evt-grupo" data-evt-tab="evt-grupo">Grupo VIP</a></li>
+          <li class="nav-item"><a href="#" class="evt-maps-link" target="_blank" rel="noopener">Localização</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="theme_toggle" class="theme-toggle" type="button" aria-pressed="false">
+            <span class="theme-toggle__icon" aria-hidden="true">
+              <span class="theme-toggle__crepe"></span>
+              <span class="theme-toggle__burger"></span>
+            </span>
+            <div class="theme-toggle__text theme-toggle__text--inline" aria-hidden="true">
+              <span class="theme-toggle__title">Tema do site</span>
+              <span class="theme-toggle__state">Modo claro</span>
+            </div>
+            <span class="sr-only">Ativar modo escuro</span>
+          </button>
+          <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20Quero%20saber%20onde%20a%20M%C3%A1ximo%20Crepes%20vai%20estar%20no%20Goi%C3%A1s!" class="btn-default desktop-only evt-admin-hide">Fale com a gente</a>
+          <button id="evt-logout-btn" class="btn-default btn-ghost evt-admin-show" type="button">
+            <i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sair do admin
+          </button>
+        </div>
+        <button id="mobile_btn" aria-label="Abrir menu de navegação">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+
+      <div id="mobile_menu" aria-hidden="true">
+        <ul id="mobile_nav_list">
+          <li class="nav-item"><a href="../index.html#home">Início</a></li>
+          <li class="nav-item"><a href="#evt-calendario" data-evt-tab="evt-calendario">Calendário</a></li>
+          <li class="nav-item"><a href="#evt-cardapio" data-evt-tab="evt-cardapio">Cardápio Goiás</a></li>
+          <li class="nav-item"><a href="#evt-videos" data-evt-tab="evt-videos">Vídeos</a></li>
+          <li class="nav-item"><a href="#evt-grupo" data-evt-tab="evt-grupo">Grupo VIP</a></li>
+          <li class="nav-item"><a href="#" class="evt-maps-link" target="_blank" rel="noopener">Localização</a></li>
+          <li class="nav-item"><a href="../index.html#home">Voltar para o site</a></li>
+        </ul>
+        <button id="mobile_theme_toggle" class="theme-toggle mobile-only" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">
+            <span class="theme-toggle__crepe"></span>
+            <span class="theme-toggle__burger"></span>
+          </span>
+          <div class="theme-toggle__text" aria-hidden="true">
+            <span class="theme-toggle__title">Tema do site</span>
+            <span class="theme-toggle__state">Modo claro</span>
+          </div>
+          <span class="sr-only">Ativar modo escuro</span>
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <!-- HERO -->
+      <section id="eventos-hero" class="evt-hero">
+        <div class="evt-hero__content">
+          <span class="evt-hero__pill">
+            <i class="fa-solid fa-location-dot" aria-hidden="true"></i> Estado de Goiás
+          </span>
+          <h1>Onde a Máximo Crepes vai estar</h1>
+          <p>
+            Levamos nossa barraca de crepes para eventos de prefeituras, shows e
+            festas por todo o Goiás. Veja no calendário em quais eventos vamos
+            estar, confira o cardápio que servimos por lá e os vídeos dos nossos
+            crepes feitos na hora. É só aparecer e provar!
+          </p>
+          <div class="evt-hero__cta">
+            <a href="#evt-calendario" class="btn-default">
+              <i class="fa-solid fa-calendar-days" aria-hidden="true"></i>
+              Ver próximos eventos
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <div id="evt-demo-banner" class="evt-demo-banner" hidden>
+        <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+        <span>
+          <strong>Modo demonstração:</strong> os dados ficam salvos só neste navegador.
+          Configure o Supabase em <code>eventos-config.js</code> para ativar o banco real.
+        </span>
+      </div>
+
+      <!-- ABAS -->
+      <nav class="evt-tabs" aria-label="Seções de eventos">
+        <button type="button" class="evt-tab active" data-target="evt-calendario">
+          <i class="fa-solid fa-calendar-days" aria-hidden="true"></i> Calendário
+        </button>
+        <button type="button" class="evt-tab" data-target="evt-cardapio">
+          <i class="fa-solid fa-utensils" aria-hidden="true"></i> Cardápio Goiás
+        </button>
+        <button type="button" class="evt-tab" data-target="evt-videos">
+          <i class="fa-solid fa-video" aria-hidden="true"></i> Vídeos
+        </button>
+        <button type="button" class="evt-tab" data-target="evt-grupo">
+          <i class="fa-solid fa-crown" aria-hidden="true"></i> Grupo VIP
+        </button>
+      </nav>
+
+      <!-- PAINEL: CALENDÁRIO -->
+      <section id="evt-calendario" class="evt-panel active">
+        <div class="evt-panel__head">
+          <h2>Onde vamos estar</h2>
+          <button id="evt-add-evento" class="btn-default evt-admin-show" type="button">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Novo evento
+          </button>
+        </div>
+        <div class="evt-cal-layout">
+          <div class="evt-cal">
+            <div class="evt-cal__top">
+              <button id="evt-cal-prev" class="evt-cal__nav" type="button" aria-label="Mês anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <strong id="evt-cal-label"></strong>
+              <button id="evt-cal-next" class="evt-cal__nav" type="button" aria-label="Próximo mês">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
+            <div id="evt-cal-grid" class="evt-cal__grid"></div>
+          </div>
+          <aside id="evt-cal-list" class="evt-cal-list"></aside>
+        </div>
+      </section>
+
+      <!-- PAINEL: CARDÁPIO -->
+      <section id="evt-cardapio" class="evt-panel">
+        <div class="evt-panel__head">
+          <h2>Cardápio do Goiás</h2>
+          <button id="evt-add-cardapio" class="btn-default evt-admin-show" type="button">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Novo item
+          </button>
+        </div>
+        <div id="evt-cardapio-filter" class="evt-cat-filter"></div>
+        <div id="evt-cardapio-grid" class="evt-grid"></div>
+      </section>
+
+      <!-- PAINEL: VÍDEOS -->
+      <section id="evt-videos" class="evt-panel">
+        <div class="evt-panel__head">
+          <h2>Vídeos no Goiás</h2>
+          <button id="evt-add-video" class="btn-default evt-admin-show" type="button">
+            <i class="fa-solid fa-plus" aria-hidden="true"></i> Novo vídeo
+          </button>
+        </div>
+        <div id="evt-videos-grid" class="evt-grid evt-grid--videos"></div>
+      </section>
+
+      <!-- PAINEL: GRUPO VIP -->
+      <section id="evt-grupo" class="evt-panel">
+        <div class="evt-grupo">
+          <div class="evt-grupo__content">
+            <span class="evt-grupo__icon"><i class="fa-solid fa-crown"></i></span>
+            <h2>Grupo VIP do Goiás</h2>
+            <p>
+              Entre no nosso grupo exclusivo do Goiás e seja o primeiro a saber
+              em qual evento, show ou festa a barraca da Máximo Crepes vai estar.
+              Avisos antecipados, novidades do cardápio e promoções especiais
+              só para quem é do grupo!
+            </p>
+            <ul class="evt-grupo__benefits">
+              <li><i class="fa-solid fa-location-dot"></i> Saiba antes onde vamos estar</li>
+              <li><i class="fa-solid fa-percent"></i> Promoções exclusivas nos eventos</li>
+              <li><i class="fa-solid fa-bell"></i> Avisos de novos eventos em primeira mão</li>
+            </ul>
+            <!-- Enquanto não há link de convite, o botão pede a entrada pelo WhatsApp da loja.
+                 Quando o grupo existir, troque o href pelo convite (https://chat.whatsapp.com/...). -->
+            <a
+              href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20Quero%20entrar%20no%20grupo%20VIP%20do%20Goi%C3%A1s."
+              class="btn-default evt-grupo__cta"
+              target="_blank"
+              rel="noopener"
+            >
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Pedir para entrar no grupo
+            </a>
+            <span class="evt-grupo__note">É grátis e você sai quando quiser. Chega mais!</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <p>
+        © 2027 - Máximo Crepes. Todos os direitos reservados. <br />
+        CNPJ 21.193.217/0001-35 • SQN 306 Banca de Jornal - Asa Norte, DF.
+      </p>
+    </footer>
+
+    <!-- ===================== MODAIS ===================== -->
+    <div id="evt-modal-login" class="evt-modal" role="dialog" aria-modal="true" aria-label="Login admin">
+      <div class="evt-modal__box">
+        <button class="evt-modal__close" type="button" data-close-modal="evt-modal-login" aria-label="Fechar">&times;</button>
+        <h3><i class="fa-solid fa-lock"></i> Área administrativa</h3>
+        <p class="evt-modal__hint">Acesso restrito à equipe Máximo Crepes.</p>
+        <form id="evt-login-form" class="evt-form">
+          <label>E-mail
+            <input id="evt-login-email" type="email" autocomplete="username" required />
+          </label>
+          <label>Senha
+            <input id="evt-login-pass" type="password" autocomplete="current-password" required />
+          </label>
+          <button class="btn-default" type="submit">Entrar</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="evt-modal-evento" class="evt-modal" role="dialog" aria-modal="true" aria-label="Novo evento">
+      <div class="evt-modal__box">
+        <button class="evt-modal__close" type="button" data-close-modal="evt-modal-evento" aria-label="Fechar">&times;</button>
+        <h3><i class="fa-solid fa-calendar-plus"></i> Novo evento</h3>
+        <form id="evt-form-evento" class="evt-form">
+          <label>Nome do evento *
+            <input name="titulo" type="text" required placeholder="Ex.: Festa do Município de Anápolis" />
+          </label>
+          <div class="evt-form__row">
+            <label>Data *
+              <input name="data" type="date" required />
+            </label>
+            <label>Horário
+              <input name="hora" type="time" />
+            </label>
+          </div>
+          <div class="evt-form__row">
+            <label>Cidade
+              <input name="cidade" type="text" placeholder="Ex.: Goiânia" />
+            </label>
+            <label>Local
+              <input name="local" type="text" placeholder="Ex.: Praça Cívica / Parque de Exposições" />
+            </label>
+          </div>
+          <label>Endereço ou link do Google Maps
+            <input name="endereco" type="text" placeholder="Ex.: Praça Cívica, Goiânia - GO (ou cole um link do Maps)" />
+          </label>
+          <label>Descrição
+            <textarea name="descricao" rows="3" placeholder="Ex.: Estaremos com a barraca das 18h às 23h, perto do palco principal."></textarea>
+          </label>
+          <button class="btn-default" type="submit">Salvar evento</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="evt-modal-cardapio" class="evt-modal" role="dialog" aria-modal="true" aria-label="Novo item do cardápio">
+      <div class="evt-modal__box">
+        <button class="evt-modal__close" type="button" data-close-modal="evt-modal-cardapio" aria-label="Fechar">&times;</button>
+        <h3><i class="fa-solid fa-utensils"></i> Novo item do cardápio</h3>
+        <form id="evt-form-cardapio" class="evt-form">
+          <label>Nome *
+            <input name="nome" type="text" required placeholder="Ex.: Crepe do Papai" />
+          </label>
+          <label>Descrição
+            <textarea name="descricao" rows="2" placeholder="Ingredientes..."></textarea>
+          </label>
+          <div class="evt-form__row">
+            <label>Preço (R$)
+              <input name="preco" type="number" step="0.01" min="0" placeholder="30.00" />
+            </label>
+            <label>Categoria
+              <select name="categoria" id="evt-cardapio-cat"></select>
+            </label>
+          </div>
+          <label>Link da imagem (opcional)
+            <input name="imagem_url" type="url" placeholder="https://..." />
+          </label>
+          <button class="btn-default" type="submit">Salvar item</button>
+        </form>
+      </div>
+    </div>
+
+    <div id="evt-modal-video" class="evt-modal" role="dialog" aria-modal="true" aria-label="Novo vídeo">
+      <div class="evt-modal__box">
+        <button class="evt-modal__close" type="button" data-close-modal="evt-modal-video" aria-label="Fechar">&times;</button>
+        <h3><i class="fa-solid fa-video"></i> Novo vídeo</h3>
+        <form id="evt-form-video" class="evt-form">
+          <label>Título *
+            <input name="titulo" type="text" required placeholder="Ex.: Estação de crepes ao vivo" />
+          </label>
+          <label>Link do vídeo (YouTube ou Instagram) *
+            <input name="url" type="url" required placeholder="https://youtube.com/... ou https://instagram.com/reel/..." />
+          </label>
+          <button class="btn-default" type="submit">Salvar vídeo</button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Supabase + config + lógica -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="javascript/eventos-config.js"></script>
+    <script defer src="javascript/script.js"></script>
+    <script defer src="javascript/eventos.js"></script>
+  </body>
+</html>

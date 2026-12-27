@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hambúrguer">
+  <!-- pão de baixo -->
+  <path d="M9 47 H55 V50 Q55 57 47 57 H17 Q9 57 9 50 Z" fill="#f0a23c" stroke="#2b1a10" stroke-width="3" stroke-linejoin="round"/>
+  <!-- carne -->
+  <rect x="6.500" y="39" width="51" height="9.500" rx="4.750" fill="#7b4020" stroke="#2b1a10" stroke-width="3"/>
+  <!-- queijo -->
+  <path d="M9 36 H55 L47 41 L40 48.500 L32 41 H12 Z" fill="#ffc400" stroke="#2b1a10" stroke-width="2.200" stroke-linejoin="round"/>
+  <!-- alface -->
+  <path d="M6 34 H58 Q58 39.500 52.800 38.600 Q49 42 44.500 38.600 Q40.500 42 36.200 38.600 Q32 42 27.800 38.600 Q23.500 42 19.500 38.600 Q15 42 11.200 38.600 Q6 39.500 6 34 Z" fill="#97c800" stroke="#2b1a10" stroke-width="2.600" stroke-linejoin="round"/>
+  <!-- pão de cima -->
+  <path d="M7 33 Q7 8 32 8 Q57 8 57 33 Q57 34.500 55 34.500 H9 Q7 34.500 7 33 Z" fill="#f7b955" stroke="#2b1a10" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="#fff3d6">
+    <ellipse cx="22" cy="15.500" rx="2.500" ry="1.600" transform="rotate(-25 22 15.500)"/>
+    <ellipse cx="33" cy="13.500" rx="2.500" ry="1.600"/>
+    <ellipse cx="43.500" cy="17" rx="2.500" ry="1.600" transform="rotate(25 43.500 17)"/>
+  </g>
+  <!-- carinha -->
+  <circle cx="23.500" cy="24" r="2.700" fill="#2b1a10"/>
+  <circle cx="40.500" cy="24" r="2.700" fill="#2b1a10"/>
+  <path d="M28 26 Q30 29.300 32 26.300 Q34 29.300 36 26" fill="none" stroke="#2b1a10" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="18.800" cy="28.300" rx="2.700" ry="1.700" fill="#ff7f6e"/>
+  <ellipse cx="45.200" cy="28.300" rx="2.700" ry="1.700" fill="#ff7f6e"/>
+</svg>

@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <link rel="stylesheet" href="styles/styles.css" />
+    <link rel="stylesheet" href="styles/feedback.css" />
+    <link rel="icon" href="images/logo.png" type="image/png" />
+    <title>Painel de opiniões | Máximo Crepes</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T72D3GRPHV"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-T72D3GRPHV");
+    </script>
+  </head>
+  <body class="feedback-page fb-scope" data-theme="light">
+    <header class="site-header">
+      <nav id="navbar">
+        <a href="../index.html#home" class="nav-logo" aria-label="Ir para a página inicial">
+          <img src="images/logo.png" alt="Logotipo Máximo Crepes" />
+        </a>
+        <ul id="nav_list">
+          <li class="nav-item"><a href="../index.html#home">Início</a></li>
+          <li class="nav-item"><a href="cardapio.html">Cardápio</a></li>
+          <li class="nav-item"><a href="eventos.html">Eventos Goiás</a></li>
+          <li class="nav-item"><a href="../index.html#testimonials">Avaliações</a></li>
+          <li class="nav-item"><a href="../index.html#opiniao">Sua opinião</a></li>
+          <li class="nav-item"><a href="../index.html#comunidade">Clube exclusivo</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="theme_toggle" class="theme-toggle" type="button" aria-pressed="false">
+            <span class="theme-toggle__icon" aria-hidden="true">
+              <span class="theme-toggle__crepe"></span>
+              <span class="theme-toggle__burger"></span>
+            </span>
+            <div class="theme-toggle__text theme-toggle__text--inline" aria-hidden="true">
+              <span class="theme-toggle__title">Tema do site</span>
+              <span class="theme-toggle__state">Modo claro</span>
+            </div>
+            <span class="sr-only">Ativar modo escuro</span>
+          </button>
+          <a href="cardapio.html" class="btn-default desktop-only">Peça aqui</a>
+        </div>
+        <button id="mobile_btn" aria-label="Abrir menu de navegação">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+
+      <div id="mobile_menu" aria-hidden="true">
+        <ul id="mobile_nav_list">
+          <li class="nav-item"><a href="../index.html#home">Início</a></li>
+          <li class="nav-item"><a href="cardapio.html">Cardápio</a></li>
+          <li class="nav-item"><a href="eventos.html">Eventos Goiás</a></li>
+          <li class="nav-item"><a href="../index.html#testimonials">Avaliações</a></li>
+          <li class="nav-item"><a href="../index.html#opiniao">Sua opinião</a></li>
+          <li class="nav-item"><a href="../index.html#comunidade">Clube exclusivo</a></li>
+        </ul>
+        <button id="mobile_theme_toggle" class="theme-toggle mobile-only" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">
+            <span class="theme-toggle__crepe"></span>
+            <span class="theme-toggle__burger"></span>
+          </span>
+          <div class="theme-toggle__text" aria-hidden="true">
+            <span class="theme-toggle__title">Tema do site</span>
+            <span class="theme-toggle__state">Modo claro</span>
+          </div>
+          <span class="sr-only">Ativar modo escuro</span>
+        </button>
+        <a href="cardapio.html" class="btn-default mobile-only">Peça aqui</a>
+      </div>
+    </header>
+
+    <main class="fb-team">
+      <section class="fb-team__intro">
+        <span class="fb-badge"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Área da equipe</span>
+        <h1>Painel de opiniões</h1>
+        <p>O formulário e a votação dos clientes ficam no fim da <a href="../index.html#opiniao">página inicial</a>.</p>
+      </section>
+
+      <!-- Painel da equipe: aparece só depois do login (feedback.html#admin) -->
+      <section id="fb-admin" class="fb-admin" hidden>
+        <header class="fb-admin__header">
+          <div>
+            <span class="fb-badge"><i class="fa-solid fa-user-shield" aria-hidden="true"></i> Painel da equipe</span>
+            <h2>Mensagens dos clientes</h2>
+          </div>
+          <div class="fb-admin__header-actions">
+            <button type="button" class="fb-link" id="fb-refresh"><i class="fa-solid fa-rotate" aria-hidden="true"></i> Atualizar</button>
+            <button type="button" class="fb-link" id="fb-logout"><i class="fa-solid fa-right-from-bracket" aria-hidden="true"></i> Sair</button>
+          </div>
+        </header>
+
+        <div class="fb-admin__tabs" role="tablist" aria-label="Seções do painel">
+          <button type="button" role="tab" class="fb-admin__tab is-active" data-admin-tab="mensagens" aria-selected="true">
+            <i class="fa-solid fa-inbox" aria-hidden="true"></i> Mensagens
+          </button>
+          <button type="button" role="tab" class="fb-admin__tab" data-admin-tab="votacao" aria-selected="false">
+            <i class="fa-solid fa-check-to-slot" aria-hidden="true"></i> Votação <b id="fb-admin-vote-count">0</b>
+          </button>
+        </div>
+
+        <div data-admin-panel="votacao" hidden>
+          <p class="fb-admin__hint">
+            <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+            <span>Para publicar, vá em <b>Mensagens</b> e clique em <b>Colocar em votação</b> numa ideia, novo sabor ou melhoria.
+            Marque como <b>Virou realidade</b> quando a ideia for colocada em prática: ela aparece para os clientes nessa aba.</span>
+          </p>
+          <ul class="fb-list" id="fb-admin-votes"></ul>
+        </div>
+
+        <div data-admin-panel="mensagens">
+        <div class="fb-stats" id="fb-stats"></div>
+
+        <div class="fb-filters">
+          <div class="fb-filters__chips" id="fb-filter-tipo" role="group" aria-label="Filtrar por tipo"></div>
+          <label class="fb-field fb-field--inline">
+            <span>Status</span>
+            <select id="fb-filter-status">
+              <option value="">Todos</option>
+              <option value="novo">Novos</option>
+              <option value="lido">Lidos</option>
+              <option value="andamento">Em andamento</option>
+              <option value="resolvido">Resolvidos</option>
+            </select>
+          </label>
+        </div>
+
+        <p class="fb-admin__msg" id="fb-admin-msg" hidden></p>
+        <ul class="fb-list" id="fb-list"></ul>
+        </div>
+      </section>
+    </main>
+
+    <div class="fb-modal" id="fb-login" hidden>
+      <div class="fb-modal__backdrop" data-close-login></div>
+      <form class="fb-modal__box fb-form" id="fb-login-form" role="dialog" aria-modal="true" aria-labelledby="fb-login-title">
+        <h2 id="fb-login-title">Entrar como equipe</h2>
+        <p>Use o mesmo login da área de Eventos.</p>
+        <label class="fb-field"><span>E-mail</span><input type="email" id="fb-login-email" autocomplete="username" required /></label>
+        <label class="fb-field"><span>Senha</span><input type="password" id="fb-login-pass" autocomplete="current-password" required /></label>
+        <p class="fb-error" id="fb-login-error" role="alert" hidden></p>
+        <div class="fb-modal__actions">
+          <button type="button" class="fb-link" data-close-login>Cancelar</button>
+          <button type="submit" class="btn-default">Entrar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="fb-modal" id="fb-publish" hidden>
+      <div class="fb-modal__backdrop" data-close-publish></div>
+      <form class="fb-modal__box fb-modal__box--wide fb-form" id="fb-publish-form" role="dialog" aria-modal="true" aria-labelledby="fb-publish-title">
+        <h2 id="fb-publish-title">Colocar em votação</h2>
+        <p>Revise o texto antes de publicar. Os clientes verão só o título e a descrição, sem o nome de quem enviou.</p>
+        <label class="fb-field">
+          <span>Tipo</span>
+          <select name="tipo" required>
+            <option value="ideia">Ideia</option>
+            <option value="sabor">Novo sabor</option>
+            <option value="melhoria">Melhoria</option>
+          </select>
+        </label>
+        <label class="fb-field">
+          <span>Título</span>
+          <input type="text" name="titulo" maxlength="90" required placeholder="Ex.: Crepe de frango com cream cheese e biquinho" />
+        </label>
+        <label class="fb-field">
+          <span>Descrição <em>(opcional)</em></span>
+          <textarea name="descricao" rows="4" maxlength="400"></textarea>
+        </label>
+        <p class="fb-error" id="fb-publish-error" role="alert" hidden></p>
+        <div class="fb-modal__actions">
+          <button type="button" class="fb-link" data-close-publish>Cancelar</button>
+          <button type="submit" class="btn-default"><i class="fa-solid fa-check-to-slot" aria-hidden="true"></i> Publicar</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="fb-toast" id="fb-toast" role="status"></div>
+
+    <footer class="rodape">
+      <p>
+        2027 - Máximo Crepes. Todos os direitos reservados. <br />
+        CNPJ 21.193.217/0001-35 • SQN 306 Banca de Jornal - Asa Norte, DF.
+      </p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="javascript/eventos-config.js"></script>
+    <script defer src="javascript/script.js"></script>
+    <script defer src="javascript/feedback.js"></script>
+  </body>
+</html>

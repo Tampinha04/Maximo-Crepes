@@ -1,5 +1,6 @@
 const fs = require("fs/promises");
 const path = require("path");
+const crypto = require("crypto");
 
 const ROOT_DIR = path.resolve(__dirname, "..");
 const STORE_SLUG = process.env.ANOTA_STORE_SLUG || "mximo-crepes";
@@ -20,7 +21,23 @@ const REPORT_PATH = path.join(ROOT_DIR, "src", "data", "anota-sync-report.json")
 const CARDAPIO_IMAGE_PREFIX = "images/cardapio/anota/";
 const INDEX_IMAGE_PREFIX = "src/images/cardapio/anota/";
 const DEFAULT_PLACEHOLDER_IMAGE = "https://i.postimg.cc/XrDm7QXs/foto-sem-foto2.png";
-const HOME_FEATURED_LIMIT = 8;
+const HOME_FEATURED_LIMIT = 4;
+
+// Arte "Tentamos tirar foto..." usada quando o item não tem foto própria.
+const NO_PHOTO_IMAGE = "images/cardapio/sem-foto.png";
+// Na Anota Aí estes itens usam a foto de outro produto (X-Salada usa a do
+// X-Bacon). Tire da lista quando o item ganhar foto própria.
+const WRONG_PHOTO_ITEMS = new Set(["x salada"]);
+// Uma mesma imagem em vários itens é arte genérica, não foto do prato.
+const ART_MIN_ITEMS = 3;
+
+// Nomes que o site escreve diferente da Anota Aí (chaves já normalizadas).
+const DISPLAY_TITLES = new Map([
+  ["crepe da mamae", "Crepe da Mamãe"],
+  ["crepe mamae", "Crepe da Mamãe"],
+  ["x burger", "X-Burger"],
+  ["classico", "Clássico"],
+]);
 
 const SMALL_TITLE_WORDS = new Set([
   "a",
@@ -101,7 +118,7 @@ const CATEGORY_CONFIG = new Map([
       heading: "Crepes doces",
       navLabel: "Crepes doces",
       description:
-        "Combinações doces para fechar o pedido com chave de ouro.",
+        "Combinações doces para fechar o pedido com chave de ouro. O chocolate dos nossos crepes é creme de avelã: se você tem alergia, avise no pedido.",
       homeTag: "Doce",
       homeMetaLabel: "Crepe doce",
       includeInHome: true,
@@ -127,7 +144,7 @@ const CATEGORY_CONFIG = new Map([
       heading: "Hambúrgueres artesanais",
       navLabel: "Hambúrgueres artesanais",
       description:
-        "Blends selecionados com 180 g e combinações autorais atualizadas do Anota Aí.",
+        "Blends selecionados com 180 g e combinações autorais.",
       homeTag: "Artesanal",
       homeMetaLabel: "Burger artesanal",
       includeInHome: true,
@@ -139,7 +156,8 @@ const CATEGORY_CONFIG = new Map([
       id: "bebidas",
       heading: "Bebidas",
       navLabel: "Bebidas",
-      description: "Refrigerantes e águas para completar o seu pedido.",
+      description:
+        "Escolha o tamanho e depois a bebida gelada para acompanhar o seu pedido.",
       homeTag: "Bebida",
       homeMetaLabel: "Bebida gelada",
       includeInHome: false,
@@ -147,16 +165,22 @@ const CATEGORY_CONFIG = new Map([
   ],
 ]);
 
+// Destaques da home, na ordem em que aparecem.
 const HOME_FEATURED_ORDER = [
   "crepe do papai",
-  "crepe da mamae",
   "bacon supreme",
-  "frango caipira",
   "morango com chocolate",
-  "ouro branco",
   "maximo burger",
-  "nordestino",
 ];
+
+const HOME_LABELS = new Map([
+  ["crepes tradicionais", "Crepe Salgado Tradicional"],
+  ["crepes especiais", "Crepe Salgado Especial"],
+  ["crepes vegetarianos", "Crepe Vegetariano"],
+  ["crepes doces", "Crepe Doce"],
+  ["hamburgueres tradicionais", "Burger Tradicional"],
+  ["hamburgueres artesanais", "Burger Artesanal"],
+]);
 
 const currencyFormatter = new Intl.NumberFormat("pt-BR", {
   style: "currency",
@@ -270,10 +294,6 @@ function titleCaseToken(token, isFirstToken) {
 
   const lower = token.toLowerCase();
 
-  if (lower === "c/") {
-    return "c/";
-  }
-
   if (SMALL_TITLE_WORDS.has(lower) && !isFirstToken) {
     return lower;
   }
@@ -305,7 +325,15 @@ function titleCaseUpperText(value) {
 }
 
 function toDisplayTitle(value) {
-  const cleaned = cleanText(value);
+  const fixed = DISPLAY_TITLES.get(normalizeTitle(value));
+  if (fixed) {
+    return fixed;
+  }
+
+  // "Frango c/ Bacon" → "Frango com Bacon", "OVO C/ MILHO" → "OVO COM MILHO"
+  const cleaned = cleanText(value)
+    .replace(/\bC\s*\/\s*/g, "COM ")
+    .replace(/\bc\s*\/\s*/g, "com ");
   const letters = cleaned.match(/\p{L}/gu);
 
   if (!cleaned || !letters || cleaned !== cleaned.toUpperCase()) {
@@ -328,7 +356,19 @@ function replaceOnce(content, pattern, replacement, label) {
   return content.replace(pattern, replacement);
 }
 
+// "orégano E borda de queijo" → "orégano e borda de queijo"
+// O chocolate dos crepes é creme de avelã: o site avisa por causa de alergia.
+function toDisplayDescription(value) {
+  return cleanText(value)
+    .replace(/(\p{Ll}) E (?=\p{Ll})/gu, "$1 e ")
+    .replace(/\bchocolate(?=\.?$)/iu, "creme de avelã");
+}
+
 function getImageSource(item, prefix) {
+  if (WRONG_PHOTO_ITEMS.has(normalizeTitle(item.title))) {
+    return prefix.replace("images/cardapio/anota/", NO_PHOTO_IMAGE);
+  }
+
   if (item.localFileName) {
     return `${prefix}${item.localFileName}`;
   }
@@ -416,6 +456,11 @@ async function downloadImage(url, fileBaseName) {
   return fileName;
 }
 
+async function hashImage(fileName) {
+  const buffer = await fs.readFile(path.join(OUTPUT_DIR, fileName));
+  return crypto.createHash("md5").update(buffer).digest("hex");
+}
+
 async function buildItemMap(menuPayload) {
   const itemMap = new Map();
 
@@ -448,6 +493,10 @@ async function buildItemMap(menuPayload) {
       downloadImage(item.imageUrl, slugify(item.title))
         .then((fileName) => {
           item.localFileName = fileName;
+          return hashImage(fileName);
+        })
+        .then((hash) => {
+          item.imageHash = hash;
         })
         .catch((error) => {
           console.warn(`Aviso: ${item.title} não foi baixado (${error.message}).`);
@@ -456,6 +505,16 @@ async function buildItemMap(menuPayload) {
   }
 
   await Promise.all(imageTasks);
+
+  const itemsByHash = new Map();
+  for (const { imageHash } of itemMap.values()) {
+    if (imageHash) itemsByHash.set(imageHash, (itemsByHash.get(imageHash) || 0) + 1);
+  }
+  for (const item of itemMap.values()) {
+    item.isArt =
+      WRONG_PHOTO_ITEMS.has(item.normalizedTitle) ||
+      (itemsByHash.get(item.imageHash) || 0) >= ART_MIN_ITEMS;
+  }
   return itemMap;
 }
 
@@ -478,7 +537,22 @@ function buildMenuCategories(menuPayload, itemMap) {
       includeInHome: true,
     };
 
-    const items = category.itens.map((item) => {
+    // Pula itens repetidos na categoria e itens a R$ 0,00 (ex.: combos que são
+    // montados na Anota Aí): no carrinho do site eles sairiam de graça.
+    const seenTitles = new Set();
+    const uniqueItems = category.itens.filter((item) => {
+      const key = normalizeTitle(item.title);
+      const price = Number(item.price_base ?? item.price ?? 0);
+      if (seenTitles.has(key) || !(price > 0)) return false;
+      seenTitles.add(key);
+      return true;
+    });
+
+    if (uniqueItems.length === 0) {
+      continue;
+    }
+
+    const items = uniqueItems.map((item) => {
       const normalizedTitle = normalizeTitle(item.title);
       const product = resolveProduct(normalizedTitle, itemMap) || {
         title: cleanText(item.title),
@@ -491,11 +565,12 @@ function buildMenuCategories(menuPayload, itemMap) {
       return {
         title: toDisplayTitle(product.title || item.title),
         description:
-          cleanText(product.description || item.description) ||
+          toDisplayDescription(product.description || item.description) ||
           "Descrição disponível no Anota Aí.",
         price: Number(product.price ?? item.price_base ?? item.price ?? 0),
         normalizedTitle,
         categoryKey,
+        isArt: Boolean(product.isArt),
         categoryHeading: config.heading,
         homeTag: config.homeTag,
         homeMetaLabel: config.homeMetaLabel,
@@ -564,6 +639,8 @@ function renderCardapioMobileNav(categories) {
           category.id
         )}">${escapeHtml(category.navLabel)}</a></li>`
     ),
+    '          <li class="nav-item"><a href="eventos.html">Eventos Goiás</a></li>',
+    '          <li class="nav-item"><a href="../index.html#opiniao">Sua opinião</a></li>',
     '          <li class="nav-item"><a href="../index.html#home">Voltar para o site</a></li>',
   ];
 
@@ -595,7 +672,9 @@ function renderCardapioTabs(categories) {
 function renderCardapioItem(item) {
   return [
     '            <article class="menu-card" data-anota-sync="true">',
-    '              <figure class="menu-card__media">',
+    `              <figure class="menu-card__media${
+      item.isArt ? " menu-card__media--arte" : ""
+    }">`,
     `                <img src="${escapeHtml(
       item.cardapioImageSrc
     )}" alt="${escapeHtml(item.title)}" loading="lazy" decoding="async" />`,
@@ -627,9 +706,14 @@ function renderCardapioSections(categories) {
       `            <h2>${escapeHtml(category.heading)}</h2>`,
       `            <p>${escapeHtml(category.description)}</p>`,
       "          </header>",
-      '          <div class="menu-grid">',
-      category.items.map((item) => renderCardapioItem(item)).join("\n"),
-      "          </div>",
+      // Bebidas são montadas por tamanho pelo pedido.js (pedido-config.js).
+      ...(category.id === "bebidas"
+        ? ['          <div class="menu-grid" data-bebidas-grid></div>']
+        : [
+            '          <div class="menu-grid">',
+            category.items.map((item) => renderCardapioItem(item)).join("\n"),
+            "          </div>",
+          ]),
       "        </section>",
     ].join("\n")
   );
@@ -641,20 +725,18 @@ function renderCardapioSections(categories) {
   ].join("\n");
 }
 
-function renderHomeDish(item, index) {
+function renderHomeDish(item) {
   return [
     '          <article class="dish" data-anota-sync="true">',
     '            <div class="dish-media">',
-    '              <div class="dish-ribbon">',
-    '                <i class="fa-solid fa-crown" aria-hidden="true"></i>',
-    `                <span>Top ${index + 1}</span>`,
-    "              </div>",
+    `              <span class="dish-category-label">${escapeHtml(
+      HOME_LABELS.get(item.categoryKey) || item.categoryHeading
+    )}</span>`,
     `              <img src="${escapeHtml(
       item.indexImageSrc
     )}" class="dish-image" alt="${escapeHtml(
       item.title
     )}" loading="lazy" decoding="async" />`,
-    `              <span class="dish-tag">${escapeHtml(item.homeTag)}</span>`,
     "            </div>",
     '            <div class="dish-content">',
     `              <h3 class="dish-title">${escapeHtml(item.title)}</h3>`,
@@ -662,18 +744,14 @@ function renderHomeDish(item, index) {
     `                ${escapeHtml(item.description)}`,
     "              </p>",
     '              <div class="dish-meta">',
-    `                <div class="dish-rate" aria-label="${escapeHtml(
-      item.homeMetaLabel
-    )}">`,
-    '                  <i class="fa-solid fa-layer-group" aria-hidden="true"></i>',
-    `                  <span>${escapeHtml(item.homeMetaLabel)}</span>`,
-    "                </div>",
     '                <span class="dish-time">',
     '                  <i class="fa-solid fa-tag" aria-hidden="true"></i>',
     `                  ${escapeHtml(formatCurrency(item.price))}`,
     "                </span>",
     "              </div>",
-    '              <a href="https://api.whatsapp.com/send?phone=5561982714522&text=Ol%C3%A1!%20%F0%9F%98%8B%20Quero%20fazer%20meu%20pedido%20e%20aproveitar%20as%20del%C3%ADcias%20do%20M%C3%A1ximo%20Crepes!" class="dish-action">',
+    `              <a href="src/cardapio.html?pedir=${slugify(
+      item.title
+    )}" class="dish-action">`,
     '                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>',
     "                Pedir agora",
     "              </a>",
@@ -730,16 +808,9 @@ async function updateIndexPage(menuCategories) {
     html,
     /<div id="dishes" class="menu-dishes">[\s\S]*?<\/div>\s*<div class="menu-footer">/,
     `<div id="dishes" class="menu-dishes">\n\n${featuredItems
-      .map((item, index) => renderHomeDish(item, index))
+      .map((item) => renderHomeDish(item))
       .join("\n\n")}\n        </div>\n\n        <div class="menu-footer">`,
     "vitrine da home"
-  );
-
-  html = replaceOnce(
-    html,
-    /(<div class="menu-stat">\s*<strong>)([^<]+)(<\/strong>\s*<span>Sabores exclusivos<\/span>\s*<\/div>)/,
-    `$1${syncedMenuCount}$3`,
-    "contador de sabores da home"
   );
 
   await fs.writeFile(INDEX_PATH, html, "utf8");
