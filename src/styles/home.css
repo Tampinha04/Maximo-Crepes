@@ -1,6 +1,6 @@
 #home {
   display: flex;
-  min-height: calc(100vh - 91px);
+  min-height: min(calc(100vh - 91px), 820px);
   position: relative;
   align-items: center;
   gap: 48px;
@@ -15,7 +15,7 @@
 }
 
 #cta .title {
-  font-size: clamp(2.6rem, 3.9vw, 4.4rem);
+  font-size: clamp(2.6rem, min(3.9vw, 7.4vh), 4rem);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.015em;
@@ -332,6 +332,33 @@ body[data-theme='dark'] .banner-chip {
   }
   100% {
     border-radius: 32% 48% 8% 36%;
+  }
+}
+
+/* Monitor grande: tudo fica na largura do cabeçalho (1280px), sem esticar */
+@media (min-width: 1525px) {
+  .inicio main > section {
+    padding-inline: calc((100% - 1280px) / 2);
+  }
+
+  .inicio main > #home {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 80px;
+  }
+
+  #home #cta {
+    width: 44%;
+  }
+
+  #home #banner {
+    width: 56%;
+  }
+
+  /* tela larga e baixa (notebook): a comida encolhe para o botão de pedir caber */
+  #home .hero-food {
+    width: min(100%, 82vh);
   }
 }
 

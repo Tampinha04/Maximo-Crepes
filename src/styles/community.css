@@ -4,7 +4,7 @@
 .comunidade-wrapper {
   display: grid;
   grid-template-columns: minmax(0, 36rem) 326px;
-  justify-content: center;
+  justify-content: space-between;
   grid-template-rows: 1fr auto;
   column-gap: clamp(28px, 6vw, 130px);
   margin-block: 40px; /* o celular passa das bordas de cima e de baixo */
