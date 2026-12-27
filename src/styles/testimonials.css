@@ -852,6 +852,7 @@ body[data-theme='dark'] .testimonial-source i {
     gap: 12px;
   }
 
+  .testimonial-avatar,
   .testimonial-date {
     justify-self: center;
   }
