@@ -30,6 +30,18 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="src/styles/header.css" />
+    <link rel="stylesheet" href="src/styles/home.css" />
+    <link rel="stylesheet" href="src/styles/menu.css" />
+    <link rel="stylesheet" href="src/styles/testimonials.css" />
+    <link rel="stylesheet" href="src/styles/mapa.css" />
+    <link rel="stylesheet" href="src/styles/community.css" />
+    <link rel="stylesheet" href="src/styles/grupo.css" />
+    <link rel="stylesheet" href="src/styles/historia.css" />
+    <link rel="stylesheet" href="src/styles/eventos-cta.css" />
+    <link rel="stylesheet" href="src/styles/rodape.css" />
+    <link rel="stylesheet" href="src/styles/cookies.css" />
     <link rel="stylesheet" href="src/styles/styles.css" />
     <link rel="stylesheet" href="src/styles/feedback.css" />
 
@@ -89,14 +101,11 @@
     </script>
     <script defer src="src/javascript/visitas.js"></script>
   </head>
-  <body data-theme="light">
-    <div id="page_preloader" role="status" aria-live="polite">
-      <div class="preloader-core">
-        <span class="preloader-spinner" aria-hidden="true"></span>
-        <strong>Carregando Máximo Crepes</strong>
-        <p>Preparando uma experiência fresquinha...</p>
-      </div>
-    </div>
+  <body class="inicio" data-theme="light">
+    <script>
+      // Tema escuro escolhido nesta aba: aplica antes de a página aparecer
+      try { if (sessionStorage.getItem('maximo-tema') === 'dark') document.body.dataset.theme = 'dark'; } catch (e) {}
+    </script>
     <header class="site-header">
       <nav id="navbar">
         <a href="#home" class="nav-logo" aria-label="Ir para o início">
@@ -109,7 +118,7 @@
           <li class="nav-item">
             <a href="#menu">Cardápio</a>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" data-so-com-evento hidden>
             <a href="src/eventos.html">Eventos Goiás</a>
           </li>
           <li class="nav-item">
@@ -151,7 +160,7 @@
         <ul id="mobile_nav_list">
           <li class="nav-item"><a href="#home">Início</a></li>
           <li class="nav-item"><a href="#menu">Cardápio</a></li>
-          <li class="nav-item"><a href="src/eventos.html">Eventos Goiás</a></li>
+          <li class="nav-item" data-so-com-evento hidden><a href="src/eventos.html">Eventos Goiás</a></li>
           <li class="nav-item"><a href="#testimonials">Avaliações</a></li>
           <li class="nav-item"><a href="#opiniao">Sua opinião</a></li>
           <li class="nav-item"><a href="#mapa">Localização</a></li>
@@ -178,18 +187,23 @@
       <section id="home">
         <div class="shape"></div>
         <div id="cta">
+          <div class="hero-prova">
+            <span class="hero-prova__horario" data-horario-pill="curto" hidden></span>
+            <a class="hero-prova__nota" href="#testimonials">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <span><span data-google-nota>4,8</span> no <span translate="no">Google Maps</span></span>
+            </a>
+          </div>
           <h1 class="title">
-            <span class="title-line">Crepes</span>
-            <span class="title-line">que</span>
+            <span class="title-line">Crepes que</span>
             <span class="title-line">abraçam a</span>
             <span class="title-line"><span class="title-neon">família</span>.</span>
-            <span class="title-line">Burgers</span>
-            <span class="title-line">que puxam</span>
-            <span class="title-line">o <span class="title-neon">rolê</span>.</span>
+            <span class="title-line">Burgers que</span>
+            <span class="title-line">puxam o <span class="title-neon">rolê</span>.</span>
           </h1>
 
           <p class="description">
-            Crepes e burgers artesanais, feitos na hora com ingredientes frescos para reunir a família e animar o seu rolê.
+            Crepes e burgers artesanais, feitos na hora com ingredientes frescos.
           </p>
 
           <div id="cta_buttons">
@@ -224,6 +238,8 @@
             <img
               class="hero-food__img"
               src="src/images/hero-crepe-burger.webp"
+              srcset="src/images/hero-crepe-burger-800.webp 800w, src/images/hero-crepe-burger.webp 1300w"
+              sizes="(max-width: 768px) 266px, 50vw"
               data-ingredientes="src/images/hero-ingredientes.webp"
               alt="Crepe recheado do Máximo Crepes com queijo derretido puxando até um burger artesanal"
               width="1300"
@@ -233,8 +249,8 @@
             />
           </div>
           <span class="banner-chip chip-delivery" aria-hidden="true">
-            <i class="fa-solid fa-motorcycle"></i>
-            <span>Entrega turbo</span>
+            <i class="fa-solid fa-fire"></i>
+            <span>Feito na hora</span>
           </span>
           <span class="banner-chip chip-chef" aria-hidden="true">
             <i class="fa-solid fa-kitchen-set"></i>
@@ -256,258 +272,189 @@
       </div>
 
       <section id="menu">
-
-        <div class="menu-header">
-          <div class="menu-header-inner">
-            <div class="menu-header-copy">
-              <h3 class="section-subtitle title-stamp">Cardápio <span class="title-neon">Máximo</span> Crepes</h3>
-              <p class="menu-highlight">
-                Massas leves e recheios caprichados, preparados com cuidado em cada detalhe. Crepes salgados, doces especiais e burgers artesanais feitos no ponto certo.
-              </p>
-              <div class="menu-header-actions">
-                <a class="btn-default" href="src/cardapio.html">
-                  <i class="fa-solid fa-bars" aria-hidden="true"></i>
-                  Cardápio completo
-                </a>
-                <a
-                  class="menu-header-link"
-                  href="https://www.ifood.com.br/delivery/brasilia-df/maximo-crepes---crepes-e-hamburgueres-superquadra-norte-306/a8e8be0c-5c22-4bac-a58d-b3aad31147ca"
-                  target="_blank"
-                  rel="noopener"
-                >
-                  <img src="src/images/ifood-logo-white.svg" alt="iFood" />
-                  Peça pelo iFood
-                </a>
-              </div>
-            </div>
+        <header class="menu-top__cabeca">
+          <div>
+            <h2 class="title-stamp">Os <span class="title-neon">mais pedidos</span></h2>
+            <p>Toque em um deles para montar seu pedido.</p>
           </div>
-        </div>
-        <div id="dishes" class="menu-dishes">
-
-          <article class="dish" data-anota-sync="true">
-            <div class="dish-media">
-              <span class="dish-category-label">Crepe Salgado Tradicional</span>
-              <img src="src/images/cardapio/ifood/crepe-do-papai.jpg" class="dish-image" alt="Crepe do Papai" loading="lazy" decoding="async" />
-            </div>
-            <div class="dish-content">
-              <h3 class="dish-title">Crepe do Papai</h3>
-              <p class="dish-description">
-                Queijo, carne de sol, calabresa, bacon, milho, tomate, orégano e catupiry.
-              </p>
-              <div class="dish-meta">
-                <span class="dish-time">
-                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 30,00
-                </span>
-              </div>
-              <a href="src/cardapio.html?pedir=crepe-do-papai" class="dish-action">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                Pedir agora
-              </a>
-            </div>
-          </article>
-
-          <article class="dish" data-anota-sync="true">
-            <div class="dish-media">
-              <span class="dish-category-label">Crepe Salgado Especial</span>
-              <img src="src/images/cardapio/ifood/bacon-supreme.jpg" class="dish-image" alt="Bacon Supreme" loading="lazy" decoding="async" />
-            </div>
-            <div class="dish-content">
-              <h3 class="dish-title">Bacon Supreme</h3>
-              <p class="dish-description">
-                Queijo, bacon, tomate, manjericão, cheddar, orégano e borda de queijo.
-              </p>
-              <div class="dish-meta">
-                <span class="dish-time">
-                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 35,00
-                </span>
-              </div>
-              <a href="src/cardapio.html?pedir=bacon-supreme" class="dish-action">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                Pedir agora
-              </a>
-            </div>
-          </article>
-
-          <article class="dish" data-anota-sync="true">
-            <div class="dish-media">
-              <span class="dish-category-label">Crepe Doce</span>
-              <img src="src/images/cardapio/ifood/morango-com-chocolate.jpg" class="dish-image" alt="Morango com Chocolate" loading="lazy" decoding="async" />
-            </div>
-            <div class="dish-content">
-              <h3 class="dish-title">Morango com Chocolate</h3>
-              <p class="dish-description">
-                Queijo, morango, leite condensado e creme de avelã.
-              </p>
-              <div class="dish-meta">
-                <span class="dish-time">
-                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 25,00
-                </span>
-              </div>
-              <a href="src/cardapio.html?pedir=morango-com-chocolate" class="dish-action">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                Pedir agora
-              </a>
-            </div>
-          </article>
-
-          <article class="dish" data-anota-sync="true">
-            <div class="dish-media">
-              <span class="dish-category-label">Burger Artesanal</span>
-              <img src="src/images/cardapio/ifood/maximo-burger.jpg" class="dish-image" alt="Máximo Burger" loading="lazy" decoding="async" />
-            </div>
-            <div class="dish-content">
-              <h3 class="dish-title">Máximo Burger</h3>
-              <p class="dish-description">
-                Pão, maionese, barbecue, 2x blend Maturatta (180g cada), queijo, bacon, alface e tomate.
-              </p>
-              <div class="dish-meta">
-                <span class="dish-time">
-                  <i class="fa-solid fa-tag" aria-hidden="true"></i>
-                  R$ 35,00
-                </span>
-              </div>
-              <a href="src/cardapio.html?pedir=maximo-burger" class="dish-action">
-                <i class="fa-solid fa-cart-plus" aria-hidden="true"></i>
-                Pedir agora
-              </a>
-            </div>
-          </article>
-        </div>
-
-        <div class="menu-footer">
-          <a href="src/cardapio.html" class="menu-button-desktop">Ver cardápio completo</a>
+          <div class="menu-top__setas">
+            <button type="button" data-mover="-1" aria-label="Ver anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+            <button type="button" data-mover="1" aria-label="Ver próximos"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+          </div>
+        </header>
+        <!-- Ao mudar preço ou foto no cardápio (src/cardapio.html), mude aqui também -->
+        <ul class="menu-top__lista">
+          <li>
+            <a class="top-card" href="src/cardapio.html?pedir=crepe-do-papai">
+              <span class="top-card__foto"><img src="src/images/cardapio/ifood/crepe-do-papai.webp" alt="" loading="lazy" decoding="async" /></span>
+              <strong>Crepe do Papai</strong>
+              <span class="top-card__pe">R$ 30,00<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="top-card" href="src/cardapio.html?pedir=maximo-burger">
+              <span class="top-card__foto"><img src="src/images/cardapio/ifood/maximo-burger.webp" alt="" loading="lazy" decoding="async" /></span>
+              <strong>Máximo Burger</strong>
+              <span class="top-card__pe">R$ 35,00<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="top-card" href="src/cardapio.html?pedir=morango-com-chocolate">
+              <span class="top-card__foto"><img src="src/images/cardapio/ifood/morango-com-chocolate.webp" alt="" loading="lazy" decoding="async" /></span>
+              <strong>Morango com Chocolate</strong>
+              <span class="top-card__pe">R$ 25,00<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="top-card" href="src/cardapio.html?pedir=crepe-da-mamae">
+              <span class="top-card__foto"><img src="src/images/cardapio/ifood/crepe-da-mamae.webp" alt="" loading="lazy" decoding="async" /></span>
+              <strong>Crepe da Mamãe</strong>
+              <span class="top-card__pe">R$ 30,00<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="top-card" href="src/cardapio.html?pedir=x-tudo">
+              <span class="top-card__foto"><img src="src/images/cardapio/ifood/x-tudo.webp" alt="" loading="lazy" decoding="async" /></span>
+              <strong>X-Tudo</strong>
+              <span class="top-card__pe">R$ 27,00<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="top-card" href="src/cardapio.html?pedir=frango-com-catupiry">
+              <span class="top-card__foto"><img src="src/images/cardapio/ifood/frango-com-catupiry.webp" alt="" loading="lazy" decoding="async" /></span>
+              <strong>Frango com Catupiry</strong>
+              <span class="top-card__pe">R$ 23,00<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="top-card" href="src/cardapio.html?pedir=banana-com-chocolate">
+              <span class="top-card__foto"><img src="src/images/cardapio/ifood/banana-com-chocolate.webp" alt="" loading="lazy" decoding="async" /></span>
+              <strong>Banana com Chocolate</strong>
+              <span class="top-card__pe">R$ 23,00<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="top-card" href="src/cardapio.html?pedir=bacon-supreme">
+              <span class="top-card__foto"><img src="src/images/cardapio/ifood/bacon-supreme.webp" alt="" loading="lazy" decoding="async" /></span>
+              <strong>Bacon Supreme</strong>
+              <span class="top-card__pe">R$ 35,00<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+            </a>
+          </li>
+          <li>
+            <a class="top-card" href="src/cardapio.html?pedir=x-salada">
+              <span class="top-card__foto top-card__foto--icone"><img src="src/images/burger-icon.svg" alt="" loading="lazy" decoding="async" /></span>
+              <strong>X-Salada</strong>
+              <span class="top-card__pe">R$ 22,00<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+            </a>
+          </li>
+        </ul>
+        <div class="vitrine__acoes">
+          <a class="btn-default" href="src/cardapio.html">Cardápio completo</a>
+          <a class="vitrine__ifood" href="https://www.ifood.com.br/delivery/brasilia-df/maximo-crepes---crepes-e-hamburgueres-superquadra-norte-306/a8e8be0c-5c22-4bac-a58d-b3aad31147ca" target="_blank" rel="noopener">
+            Pedir no
+            <img src="src/images/ifood-logo-white.svg" alt="iFood" />
+          </a>
         </div>
       </section>
 
-      <section id="testimonials">
-        <div class="testimonials-wrapper">
-          <div class="testimonials-content" aria-labelledby="testimonials-title">
-            <header class="testimonials-heading">
-              <div class="testimonials-heading-surface">
-                <div class="testimonials-heading-top">
-                  <span class="testimonials-badge">Avaliações no Google</span>
+      <section id="testimonials" aria-labelledby="testimonials-title">
+        <header class="aval-topo">
+          <div>
+            <h2 class="title-stamp" id="testimonials-title">Quem prova, <span class="title-neon">conta</span></h2>
+            <p>Já pediu com a gente? Conte no Google como foi. Sua opinião ajuda quem está escolhendo onde comer na Asa Norte.</p>
+          </div>
+          <div class="testimonials-google-card">
+            <img src="src/images/google-reviews.svg" alt="" loading="lazy" decoding="async" />
+            <strong data-google-nota>4,8</strong>
+            <div>
+              <div class="google-stars" aria-hidden="true">
+                <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i>
+              </div>
+              <p class="google-card-count">Nota no <span translate="no">Google Maps</span></p>
+            </div>
+          </div>
+        </header>
+        <div class="testimonials-feed" aria-label="Algumas avaliações do Google">
+          <article class="testimonial-card">
+            <header class="testimonial-card-header">
+              <div class="testimonial-card-header-surface">
+                <span class="testimonial-avatar" data-initials="BO" aria-hidden="true"></span>
+                <div class="testimonial-identity">
+                  <strong>VIRGINIA MELLO</strong>
+                  <span>Cliente via WhatsApp – Google Avaliações</span>
                 </div>
-                <h2 class="section-title title-stamp" id="testimonials-title">Quem prova, <span class="title-neon">conta</span></h2>
-                <p class="testimonials-intro">
-                  Já pediu com a gente? Conte no Google como foi a sua experiência. Toda opinião ajuda quem está escolhendo onde comer na Asa Norte.
-                </p>
+                <span class="testimonial-date">nov/2025</span>
               </div>
             </header>
-
-            <div class="testimonials-proof">
-              <div class="testimonials-google-card" aria-label="Nota média no Google">
-                <div class="google-card-top">
-                  <span class="google-logo" aria-hidden="true">
-                    <img src="src/images/google-reviews.svg" alt="" loading="lazy" decoding="async" />
-                  </span>
-                  <div>
-                    <strong translate="no">Google Maps</strong>
-                    <span>Perfil oficial Máximo Crepes</span>
-                  </div>
-                </div>
-                <div class="google-card-score">
-                  <strong data-google-nota>4,8</strong>
-                  <div class="google-stars" aria-hidden="true">
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                    <i class="fa-solid fa-star"></i>
-                  </div>
-                </div>
-                <p class="google-card-count">Nota média dos clientes no Google.</p>
-                <p class="google-card-aviso" id="avaliacoes-aviso" hidden>
-                  Mostramos avaliações de 4 e 5 estrelas, na ordem de relevância do Google. O Google não verifica as avaliações, mas remove conteúdo falso quando identifica.
-                </p>
-              </div>
-
+            <div class="testimonial-rating" aria-label="Avaliação cinco estrelas">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
             </div>
-            <div class="testimonials-cta-group">
-              <a
-                href="https://search.google.com/local/writereview?placeid=ChIJf4m77L87WpMRJvCZN1aLlVg"
-                class="btn-default testimonials-action"
-                target="_blank"
-                rel="noopener"
-              >
-                <i class="fa-brands fa-google" aria-hidden="true"></i>
-                Avaliar no Google
-              </a>
-            </div>
-
-          </div>
-
-          <div class="testimonials-feed" aria-label="Algumas avaliações do Google">
-            <article class="testimonial-card">
-              <header class="testimonial-card-header">
-                <div class="testimonial-card-header-surface">
-                  <span class="testimonial-avatar" data-initials="BO" aria-hidden="true"></span>
-                  <div class="testimonial-identity">
-                    <strong>VIRGINIA MELLO</strong>
-                    <span>Cliente via WhatsApp – Google Avaliações</span>
-                  </div>
-                  <span class="testimonial-date">nov/2025</span>
-                </div>
-              </header>
-              <div class="testimonial-rating" aria-label="Avaliação cinco estrelas">
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-              </div>
-              <blockquote class="testimonial-quote">
-                <p>Fiz um pedido por WhatsApp, atendente educado, pedido feito com rapidez.
+            <blockquote class="testimonial-quote">
+              <p>Fiz um pedido por WhatsApp, atendente educado, pedido feito com rapidez.
 Pedi um uber para buscar, o pedido foi entregue devidamente. Chegou na minha casa ainda quente.
 Os sanduíches estavam deliciosos e o crepe doce perfeito.
 Estava tão bom que esquecemos de tirar foto.</p>
-              </blockquote>
-              <footer class="testimonial-source">
-                <i class="fa-brands fa-google" aria-hidden="true"></i>
-                <span>Avaliação no Google</span>
-              </footer>
-            </article>
+            </blockquote>
+            <footer class="testimonial-source">
+              <i class="fa-brands fa-google" aria-hidden="true"></i>
+              <span>Avaliação no Google</span>
+            </footer>
+          </article>
 
-            <article class="testimonial-card">
-              <header class="testimonial-card-header">
-                <div class="testimonial-card-header-surface">
-                  <span class="testimonial-avatar" data-initials="MA" aria-hidden="true"></span>
-                  <div class="testimonial-identity">
-                    <strong>FERNANDO JUNIOR</strong>
-                    <span>Cliente Presencial – Google Avaliações</span>
-                  </div>
-                  <span class="testimonial-date">out/2025</span>
+          <article class="testimonial-card">
+            <header class="testimonial-card-header">
+              <div class="testimonial-card-header-surface">
+                <span class="testimonial-avatar" data-initials="MA" aria-hidden="true"></span>
+                <div class="testimonial-identity">
+                  <strong>FERNANDO JUNIOR</strong>
+                  <span>Cliente Presencial – Google Avaliações</span>
                 </div>
-              </header>
-              <div class="testimonial-rating" aria-label="Avaliação cinco estrelas">
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
-                <i class="fa-solid fa-star" aria-hidden="true"></i>
+                <span class="testimonial-date">out/2025</span>
               </div>
-              <blockquote class="testimonial-quote">
-                <p>Sem dúvida o melhor da cidade, raro encontrar essa qualidade.
+            </header>
+            <div class="testimonial-rating" aria-label="Avaliação cinco estrelas">
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+              <i class="fa-solid fa-star" aria-hidden="true"></i>
+            </div>
+            <blockquote class="testimonial-quote">
+              <p>Sem dúvida o melhor da cidade, raro encontrar essa qualidade.
 Simplesmente sensacional</p>
-              </blockquote>
-              <footer class="testimonial-source">
-                <i class="fa-brands fa-google" aria-hidden="true"></i>
-                <span>Avaliação no Google</span>
-              </footer>
-            </article>
-          </div>
+            </blockquote>
+            <footer class="testimonial-source">
+              <i class="fa-brands fa-google" aria-hidden="true"></i>
+              <span>Avaliação no Google</span>
+            </footer>
+          </article>
+        </div>
+        <div class="aval-rodape">
+          <p class="google-card-aviso" id="avaliacoes-aviso" hidden>
+            Mostramos avaliações de 4 e 5 estrelas, na ordem de relevância do Google. O Google não verifica as avaliações, mas remove conteúdo falso quando identifica.
+          </p>
+          <a
+            href="https://search.google.com/local/writereview?placeid=ChIJf4m77L87WpMRJvCZN1aLlVg"
+            class="btn-default"
+            target="_blank"
+            rel="noopener"
+          >
+            <i class="fa-brands fa-google" aria-hidden="true"></i>
+            Avaliar no Google
+          </a>
         </div>
       </section>
+
       <section id="mapa" class="localizacao">
         <div class="localizacao-bloco">
           <div class="localizacao-info">
-            <span class="localizacao-badge">Venha nos visitar</span>
             <h2 class="title-stamp">Estamos no <span class="title-neon">coração</span> de Brasília</h2>
             <p class="localizacao-texto">
-              Nosso quiosque fica na SQN 306, pertinho de você. Chegue para um crepe fresquinho, pegue seu pedido
-              com agilidade ou combine a entrega pelo WhatsApp.
+              Coma no quiosque da SQN 306, retire seu pedido ou combine a entrega pelo WhatsApp.
             </p>
 
             <ul class="localizacao-dados">
@@ -535,7 +482,7 @@ Simplesmente sensacional</p>
             </ul>
 
             <div class="localizacao-chips" aria-label="Diferenciais do ponto físico">
-              <span>Retirada express</span>
+              <span>Retirada no quiosque</span>
               <span>Estacionamento fácil</span>
               <span>Entrega própria</span>
             </div>
@@ -557,7 +504,7 @@ Simplesmente sensacional</p>
                 rel="noopener"
               >
                 <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                Falar com a gente
+                WhatsApp
               </a>
             </div>
           </div>
@@ -579,56 +526,30 @@ Simplesmente sensacional</p>
       <section id="comunidade" class="comunidade">
         <div class="comunidade-wrapper">
           <div class="comunidade-content">
-            <div class="comunidade-heading">
-              <span class="comunidade-heading-icon" aria-hidden="true">
-                <i class="fa-solid fa-people-group"></i>
-              </span>
-              <h2 class="section-title title-stamp">Clube <span class="title-neon">Máximo</span></h2>
-            </div>
-            <h3 class="section-subtitle">Nosso grupo para quem vive a rotina da banca</h3>
+            <h2 class="title-stamp">Clube <span class="title-neon">Máximo</span></h2>
             <p class="comunidade-intro">
-              Um ponto de encontro direto com a equipe: novidades, bastidores, promoções e enquetes para quem ama crepe de verdade.
-              Junte-se para ficar por dentro de tudo e ajudar a construir novos sabores.
+              Nosso grupo no WhatsApp: novidades, promoções e enquetes direto da equipe. Só a equipe escreve, então seu celular não enche de mensagem.
             </p>
-
-            <ul class="comunidade-benefits" aria-label="Benefícios do grupo exclusivo">
+            <ul class="comunidade-benefits" aria-label="Benefícios do grupo">
               <li>
-                <span class="promo-icon">
-  <span class="combo-icon">
-  <i class="fa-solid fa-percent"></i>
-  </span>
-                </span>
-                <div>
-                  <strong>PROMOÇÕES EM PRIMEIRA MÃO</strong>
-                  <span>Quando tem promoção, quem é do grupo fica sabendo antes.</span>
-                </div>
+                <i class="fa-solid fa-percent" aria-hidden="true"></i>
+                <div><strong>Promoções em primeira mão</strong><span>Quando tem promoção, quem é do grupo fica sabendo antes.</span></div>
               </li>
-          
               <li>
-                <i class="fa-solid fa-utensils"></i>
-                <div>
-                  <strong>NOVIDADES DO CARDÁPIO</strong>
-                  <span>Conheça os sabores novos e dê a sua opinião nas enquetes da equipe.</span>
-                </div>
+                <i class="fa-solid fa-utensils" aria-hidden="true"></i>
+                <div><strong>Novidades do cardápio</strong><span>Conheça os sabores novos e vote nas enquetes da equipe.</span></div>
               </li>
-
             </ul>
-            <div class="comunidade-actions">
-              <a
-                href="https://chat.whatsapp.com/KA0cJsGEYuZLui806i1MYU"
-                class="btn-default comunidade-cta"
-              >
-                <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
-                Entrar na comunidade
-              </a>
-              <span class="comunidade-note">Aberto para clientes e amigos da banca. Chega mais!</span>
-            </div>
+            <a href="https://chat.whatsapp.com/KA0cJsGEYuZLui806i1MYU" class="btn-default comunidade-cta" target="_blank" rel="noopener">
+              <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+              Entrar no grupo
+            </a>
+            <span class="comunidade-note">Já somos mais de 200 no grupo. Chega mais!</span>
           </div>
 
           <aside class="comunidade-highlight" aria-label="Simulação do grupo Clube Máximo">
             <div class="highlight-header">
-              <span class="highlight-title">Dentro do grupo</span>
-              <span class="highlight-tag">Simulação</span>
+              <span class="highlight-tag">Simulação do grupo</span>
               <button type="button" class="zap-pausa" id="zap-pausa" aria-label="Pausar a simulação" hidden>
                 <i class="fa-solid fa-pause" aria-hidden="true"></i>
               </button>
@@ -657,7 +578,7 @@ Simplesmente sensacional</p>
                       <li class="zap-msg">
                         <div class="zap-balao">
                           <strong class="zap-nome">Máximo Crepes <small>Equipe</small></strong>
-                          <img class="zap-foto" src="src/images/cardapio/ifood/crepe-do-papai.jpg" alt="Crepe do Papai" width="270" height="169" loading="lazy" decoding="async" />
+                          <img class="zap-foto" src="src/images/cardapio/ifood/crepe-do-papai.webp" alt="Crepe do Papai" width="270" height="169" loading="lazy" decoding="async" />
                           <p>Boa noite, galera! 🔥 Crepe do Papai saindo da chapa agora. Quem vem? Reage aqui 👇</p>
                           <time>18:02</time>
                           <span class="zap-reacoes" aria-hidden="true"><span>😍</span><span>🔥</span><span>❤️</span><b>47</b></span>
@@ -718,27 +639,13 @@ Simplesmente sensacional</p>
                 </div>
               </div>
             </div>
-            <div class="highlight-footer">
-              <span class="highlight-status">
-                <i class="fa-solid fa-users" aria-hidden="true"></i>
-                200+ clientes conectados
-              </span>
-              <span class="highlight-status">
-                <i class="fa-solid fa-clock" aria-hidden="true"></i>
-                Avisos da equipe
-              </span>
-              <span class="highlight-status">
-                <i class="fa-solid fa-gift" aria-hidden="true"></i>
-                Promoções do grupo
-              </span>
-            </div>
           </aside>
         </div>
       </section>
 
       <section id="sobre-nos" class="sobre-nos">
         <div class="sobre-imagem">
-          <img src="src/images/entregadecrepes.webp" alt="Equipe do Máximo Crepes entregando crepes a clientes" loading="lazy" decoding="async" />
+          <img src="src/images/entregadecrepes-800.webp" alt="Equipe do Máximo Crepes entregando crepes a clientes" loading="lazy" decoding="async" />
           <div class="sobre-experiencia" aria-hidden="true">
             <span>Desde</span>
             <strong>2002</strong>
@@ -746,7 +653,6 @@ Simplesmente sensacional</p>
         </div>
 
         <div class="sobre-texto">
-          <span class="sobre-badge">Tradição que abraça</span>
           <h2 class="title-stamp">Sobre <span class="title-neon">nós</span></h2>
           <p class="sobre-intro">
             Somos uma família há mais de 20 anos entregando o melhor em custo-benefício, carinho e qualidade.
@@ -799,7 +705,7 @@ Simplesmente sensacional</p>
         </div>
       </section>
 
-      <section id="eventos-goias-cta" class="eventos-cta">
+      <section id="eventos-goias-cta" class="eventos-cta" data-so-com-evento hidden>
         <div class="eventos-cta__wrapper">
           <div class="eventos-cta__content">
             <span class="eventos-cta__badge">
@@ -834,12 +740,11 @@ Simplesmente sensacional</p>
                 <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
                 Conhecer os eventos no Goiás
               </a>
-              <span class="eventos-cta__note">Atualizado pela equipe toda semana</span>
             </div>
           </div>
 
           <a href="src/eventos.html" class="eventos-cta__visual" aria-label="Ver a agenda de eventos no Goiás">
-            <img src="src/images/doiscrepe.jpg" alt="Crepes da Máximo servidos nos eventos do Goiás" loading="lazy" decoding="async" />
+            <img src="src/images/doiscrepe.webp" alt="Crepes da Máximo servidos nos eventos do Goiás" loading="lazy" decoding="async" />
             <span class="eventos-cta__cities" aria-hidden="true">
               <span>Goiânia</span><span>Anápolis</span><span>Rio Verde</span>
             </span>
@@ -995,6 +900,12 @@ Simplesmente sensacional</p>
       </p>
     </footer>
 
+    <!-- Celular: some quando já há um botão de pedir na tela (javascript/inicio.js) -->
+    <a class="btn-default pedir-fixo" href="src/cardapio.html">
+      <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
+      Pedir agora
+    </a>
+
     <script defer src="src/javascript/horario.js"></script>
     <script defer src="src/javascript/script.js"></script>
     <script defer src="src/javascript/hero-animado.js"></script>
@@ -1002,7 +913,6 @@ Simplesmente sensacional</p>
     <script defer src="src/javascript/eventos-config.js"></script>
     <script defer src="src/javascript/eventos-home.js"></script>
     <script defer src="src/javascript/google-reviews.js"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    <script defer src="src/javascript/feedback.js"></script>
+    <script defer src="src/javascript/inicio.js"></script>
   </body>
 </html>

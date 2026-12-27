@@ -25,6 +25,10 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="styles/header.css" />
+    <link rel="stylesheet" href="styles/rodape.css" />
+    <link rel="stylesheet" href="styles/cookies.css" />
     <link rel="stylesheet" href="styles/styles.css" />
     <link rel="stylesheet" href="styles/privacidade.css" />
     <link rel="icon" href="images/logo.png" type="image/png" />
@@ -32,6 +36,10 @@
     <script defer src="javascript/visitas.js"></script>
   </head>
   <body data-theme="light">
+    <script>
+      // Tema escuro escolhido nesta aba: aplica antes de a página aparecer
+      try { if (sessionStorage.getItem('maximo-tema') === 'dark') document.body.dataset.theme = 'dark'; } catch (e) {}
+    </script>
     <header class="site-header">
       <nav id="navbar">
         <a href="../index.html#home" class="nav-logo" aria-label="Ir para a página inicial">
@@ -40,7 +48,7 @@
         <ul id="nav_list">
           <li class="nav-item"><a href="../index.html#home">Início</a></li>
           <li class="nav-item"><a href="cardapio.html">Cardápio</a></li>
-          <li class="nav-item"><a href="eventos.html">Eventos Goiás</a></li>
+          <li class="nav-item" data-so-com-evento hidden><a href="eventos.html">Eventos Goiás</a></li>
           <li class="nav-item"><a href="../index.html#testimonials">Avaliações</a></li>
           <li class="nav-item"><a href="../index.html#opiniao">Sua opinião</a></li>
           <li class="nav-item"><a href="../index.html#comunidade">Clube exclusivo</a></li>
@@ -68,7 +76,7 @@
         <ul id="mobile_nav_list">
           <li class="nav-item"><a href="../index.html#home">Início</a></li>
           <li class="nav-item"><a href="cardapio.html">Cardápio</a></li>
-          <li class="nav-item"><a href="eventos.html">Eventos Goiás</a></li>
+          <li class="nav-item" data-so-com-evento hidden><a href="eventos.html">Eventos Goiás</a></li>
           <li class="nav-item"><a href="../index.html#testimonials">Avaliações</a></li>
           <li class="nav-item"><a href="../index.html#opiniao">Sua opinião</a></li>
           <li class="nav-item"><a href="../index.html#comunidade">Clube exclusivo</a></li>
@@ -179,6 +187,8 @@
       </p>
     </footer>
 
+    <script defer src="javascript/eventos-config.js"></script>
+    <script defer src="javascript/eventos-home.js"></script>
     <script defer src="javascript/script.js"></script>
     <script defer src="javascript/privacidade.js"></script>
   </body>

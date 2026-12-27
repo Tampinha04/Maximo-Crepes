@@ -195,6 +195,20 @@
     el.textContent = textoHorario();
   });
 
+  // Etiqueta "Aberto agora" / "Fechado". Com data-horario-pill="curto", sem a contagem.
+  function atualizarEtiquetas() {
+    const aberto = estaAberto();
+    document.querySelectorAll('[data-horario-pill]').forEach((el) => {
+      const curto = el.dataset.horarioPill === 'curto';
+      el.hidden = false;
+      el.classList.toggle('is-closed', !aberto);
+      el.innerHTML = '<i class="fa-solid fa-' + (aberto ? 'circle-check' : 'clock') + '" aria-hidden="true"></i> ';
+      el.append(curto && !aberto ? 'Abre ' + quandoAbreTexto() : textoStatus());
+    });
+  }
+  atualizarEtiquetas();
+  setInterval(atualizarEtiquetas, 60000);
+
   // Dados da loja para o Google (index.html): mantém o horário igual ao HORARIO.
   const dadosGoogle = document.querySelector('#dados-google');
   if (dadosGoogle) {

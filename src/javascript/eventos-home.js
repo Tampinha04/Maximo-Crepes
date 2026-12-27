@@ -1,11 +1,10 @@
 /* =====================================================================
-   Máximo Crepes — Destaque dos Eventos no Goiás na página inicial
+   Máximo Crepes — Eventos no Goiás nas outras páginas
    ---------------------------------------------------------------------
-   • A seção #eventos-goias-cta fica no FINAL do site por padrão (logo antes
-     de "Sua opinião" #opiniao, que é sempre a última).
-   • Quando há um evento acontecendo HOJE no Goiás, a seção sobe para
-     CIMA do cardápio de Brasília (#menu) e ganha o estado "ao vivo".
-   • Assim que o evento acaba (dia seguinte), ela volta para o final.
+   • Tudo o que tem "data-so-com-evento" (links do menu e a seção da página
+     inicial) fica escondido até existir um evento de hoje em diante.
+   • A seção #eventos-goias-cta aparece no fim da página inicial, antes de
+     "Sua opinião". No dia do evento ela sobe para cima do cardápio.
    • Lê os eventos do Supabase (se configurado em eventos-config.js) ou,
      em modo demonstração, do mesmo localStorage usado na área de eventos.
    ===================================================================== */
@@ -13,9 +12,7 @@
   "use strict";
 
   const promo = document.getElementById("eventos-goias-cta");
-  if (!promo) return;
-
-  const main = promo.closest("main") || document.querySelector("main");
+  const main = document.querySelector("main");
   const menu = document.getElementById("menu");
 
   const MESES = [
@@ -126,6 +123,10 @@
       eventos = [];
     }
     const { ativo, proximo } = classify(eventos);
+    document.querySelectorAll("[data-so-com-evento]").forEach((el) => {
+      el.hidden = !ativo && !proximo;
+    });
+    if (!promo) return;
     place(!!ativo);
     renderHighlight(ativo, proximo);
   }

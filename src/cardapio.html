@@ -37,6 +37,12 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="styles/header.css" />
+    <link rel="stylesheet" href="styles/home.css" />
+    <link rel="stylesheet" href="styles/menu.css" />
+    <link rel="stylesheet" href="styles/rodape.css" />
+    <link rel="stylesheet" href="styles/cookies.css" />
     <link rel="stylesheet" href="styles/styles.css" />
     <link rel="stylesheet" href="styles/cardapio.css" />
     <link rel="stylesheet" href="styles/pedido.css" />
@@ -45,13 +51,10 @@
     <script defer src="javascript/visitas.js"></script>
   </head>
   <body class="cardapio-page" data-theme="light">
-    <div id="page_preloader" role="status" aria-live="polite">
-      <div class="preloader-core">
-        <span class="preloader-spinner" aria-hidden="true"></span>
-        <strong>Carregando Máximo Crepes</strong>
-        <p>Preparando seu cardápio completo...</p>
-      </div>
-    </div>
+    <script>
+      // Tema escuro escolhido nesta aba: aplica antes de a página aparecer
+      try { if (sessionStorage.getItem('maximo-tema') === 'dark') document.body.dataset.theme = 'dark'; } catch (e) {}
+    </script>
     <header class="site-header">
       <nav id="navbar">
         <a href="../index.html#home" class="nav-logo" aria-label="Ir para a página inicial">
@@ -64,7 +67,7 @@
           <li class="nav-item active">
             <a href="#cardapio-hero" aria-current="page">Cardápio</a>
           </li>
-          <li class="nav-item">
+          <li class="nav-item" data-so-com-evento hidden>
             <a href="eventos.html">Eventos Goiás</a>
           </li>
           <li class="nav-item">
@@ -113,7 +116,7 @@
           <li class="nav-item"><a href="#hamburgueres-tradicionais">Hambúrgueres tradicionais</a></li>
           <li class="nav-item"><a href="#hamburgueres-artesanais">Hambúrgueres artesanais</a></li>
           <li class="nav-item"><a href="#bebidas">Bebidas</a></li>
-          <li class="nav-item"><a href="eventos.html">Eventos Goiás</a></li>
+          <li class="nav-item" data-so-com-evento hidden><a href="eventos.html">Eventos Goiás</a></li>
           <li class="nav-item"><a href="../index.html#opiniao">Sua opinião</a></li>
           <li class="nav-item"><a href="../index.html#home">Voltar para o site</a></li>
         </ul>
@@ -147,6 +150,8 @@
             <img
               class="hero-food__img"
               src="images/hero-crepe-burger.webp"
+              srcset="images/hero-crepe-burger-800.webp 800w, images/hero-crepe-burger.webp 1300w"
+              sizes="(max-width: 768px) 260px, 45vw"
               data-ingredientes="images/hero-ingredientes.webp"
               alt="Crepe recheado do Máximo Crepes com queijo derretido puxando até um burger artesanal"
               width="1300"
@@ -206,7 +211,7 @@
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/crepe-do-papai.jpg" alt="Crepe do Papai" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/crepe-do-papai.webp" alt="Crepe do Papai" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -221,7 +226,7 @@
             
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/crepe-da-mamae.jpg" alt="Crepe da Mamãe" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/crepe-da-mamae.webp" alt="Crepe da Mamãe" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -236,7 +241,7 @@
 
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/carne-de-sol.jpg" alt="Carne de Sol" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/carne-de-sol.webp" alt="Carne de Sol" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -252,7 +257,7 @@
             
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/bacon-com-catupiry.jpg" alt="Bacon com Catupiry" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/bacon-com-catupiry.webp" alt="Bacon com Catupiry" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -268,7 +273,7 @@
             
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/frango-com-bacon.jpg" alt="Frango com Bacon" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-bacon.webp" alt="Frango com Bacon" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -284,7 +289,7 @@
             
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/frango-com-calabresa.jpg" alt="Frango com Calabresa" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-calabresa.webp" alt="Frango com Calabresa" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -300,7 +305,7 @@
             
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/calabresa.jpg" alt="Calabresa" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/calabresa.webp" alt="Calabresa" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -316,7 +321,7 @@
             
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media menu-card__media--arte">
-                <img src="images/cardapio/anota/calabresa-e-presunto.png" alt="Calabresa e Presunto" loading="lazy" decoding="async" />
+                <img src="images/cardapio/anota/calabresa-e-presunto.webp" alt="Calabresa e Presunto" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -332,7 +337,7 @@
             
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/frango-com-azeitona.jpg" alt="Frango com Azeitona" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-azeitona.webp" alt="Frango com Azeitona" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -348,7 +353,7 @@
             
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/frango-com-palmito.jpg" alt="Frango com Palmito" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-palmito.webp" alt="Frango com Palmito" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -364,7 +369,7 @@
             
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/frango-com-catupiry.jpg" alt="Frango com Catupiry" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-com-catupiry.webp" alt="Frango com Catupiry" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -379,7 +384,7 @@
 
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/napolitano.jpg" alt="Napolitano" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/napolitano.webp" alt="Napolitano" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -403,7 +408,7 @@
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/bacon-supreme.jpg" alt="Bacon Supreme" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/bacon-supreme.webp" alt="Bacon Supreme" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -417,7 +422,7 @@
             </article>
              <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media menu-card__media--arte">
-                <img src="images/cardapio/anota/calabresa-supreme.png" alt="Calabresa Supreme" loading="lazy" decoding="async" />
+                <img src="images/cardapio/anota/calabresa-supreme.webp" alt="Calabresa Supreme" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -431,7 +436,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/carne-de-sol-especial.jpg" alt="Carne de Sol Especial" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/carne-de-sol-especial.webp" alt="Carne de Sol Especial" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -445,7 +450,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/carne-de-sol-com-banana.jpg" alt="Carne com Banana" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/carne-de-sol-com-banana.webp" alt="Carne com Banana" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -459,7 +464,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/frango-caipira.jpg" alt="Frango Caipira" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/frango-caipira.webp" alt="Frango Caipira" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -473,7 +478,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media menu-card__media--arte">
-                <img src="images/cardapio/anota/pepperoni.png" alt="Pepperoni" loading="lazy" decoding="async" />
+                <img src="images/cardapio/anota/pepperoni.webp" alt="Pepperoni" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -487,7 +492,7 @@
             </article>
              <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media menu-card__media--arte">
-                <img src="images/cardapio/anota/peito-de-peru.png" alt="Peito de Peru" loading="lazy" decoding="async" />
+                <img src="images/cardapio/anota/peito-de-peru.webp" alt="Peito de Peru" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -511,7 +516,7 @@
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/vegetariano.jpg" alt="Vegetariano" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/vegetariano.webp" alt="Vegetariano" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -525,7 +530,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/rucula-com-tomate-seco.jpg" alt="Rúcula com Tomate Seco" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/rucula-com-tomate-seco.webp" alt="Rúcula com Tomate Seco" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -539,7 +544,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/margherita.jpg" alt="Margherita" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/margherita.webp" alt="Margherita" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -553,7 +558,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media menu-card__media--arte">
-                <img src="images/cardapio/anota/crepe-de-queijo.png" alt="Crepe de Queijo" loading="lazy" decoding="async" />
+                <img src="images/cardapio/anota/crepe-de-queijo.webp" alt="Crepe de Queijo" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -578,7 +583,7 @@
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/tropical.jpg" alt="Tropical" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/tropical.webp" alt="Tropical" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -592,7 +597,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/morango-com-chocolate.jpg" alt="Morango com Chocolate" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/morango-com-chocolate.webp" alt="Morango com Chocolate" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -606,7 +611,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/ouro-branco.jpg" alt="Ouro Branco" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/ouro-branco.webp" alt="Ouro Branco" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -620,7 +625,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/banana-com-chocolate.jpg" alt="Banana com Chocolate" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/banana-com-chocolate.webp" alt="Banana com Chocolate" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -634,7 +639,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/banana-caramelada.jpg" alt="Banana Caramelada" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/banana-caramelada.webp" alt="Banana Caramelada" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -648,7 +653,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media menu-card__media--arte">
-                <img src="images/cardapio/anota/chocolate-com-pacoca.png" alt="Chocolate com Paçoca" loading="lazy" decoding="async" />
+                <img src="images/cardapio/anota/chocolate-com-pacoca.webp" alt="Chocolate com Paçoca" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -662,7 +667,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/pacoquita.jpg" alt="Paçoquita" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/pacoquita.webp" alt="Paçoquita" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -676,7 +681,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/prestigio.jpg" alt="Prestígio" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/prestigio.webp" alt="Prestígio" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -690,7 +695,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/creme-de-avela.jpg" alt="Creme de Avelã" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/creme-de-avela.webp" alt="Creme de Avelã" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -704,7 +709,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/doce-de-leite.jpg" alt="Doce de Leite" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/doce-de-leite.webp" alt="Doce de Leite" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -718,7 +723,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/leite-condensado.jpg" alt="Leite Condensado" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/leite-condensado.webp" alt="Leite Condensado" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -732,7 +737,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/romeu-e-julieta.jpg" alt="Romeu e Julieta" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/romeu-e-julieta.webp" alt="Romeu e Julieta" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -755,7 +760,7 @@
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/x-baguncinha.jpg" alt="X-Baguncinha" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/x-baguncinha.webp" alt="X-Baguncinha" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -769,7 +774,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/x-tudo.jpg" alt="X-Tudo" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/x-tudo.webp" alt="X-Tudo" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -783,7 +788,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/x-bacon.jpg" alt="X-Bacon" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/x-bacon.webp" alt="X-Bacon" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -797,7 +802,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media menu-card__media--arte">
-                <img src="images/cardapio/sem-foto.png" alt="X-Salada" loading="lazy" decoding="async" />
+                <img src="images/cardapio/sem-foto.webp" alt="X-Salada" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -811,7 +816,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/anota/x-burger.jpg" alt="X-Burger" loading="lazy" decoding="async" />
+                <img src="images/cardapio/anota/x-burger.webp" alt="X-Burger" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -835,7 +840,7 @@
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/maximo-burger.jpg" alt="Máximo Burger" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/maximo-burger.webp" alt="Máximo Burger" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -849,7 +854,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/supremo-burger.jpg" alt="Supremo" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/supremo-burger.webp" alt="Supremo" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -863,7 +868,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media menu-card__media--arte">
-                <img src="images/cardapio/anota/classico.png" alt="Clássico" loading="lazy" decoding="async" />
+                <img src="images/cardapio/anota/classico.webp" alt="Clássico" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -877,7 +882,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/original-burger.jpg" alt="Original" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/original-burger.webp" alt="Original" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -891,7 +896,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/nordestino.jpg" alt="Nordestino" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/nordestino.webp" alt="Nordestino" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -905,7 +910,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/caramelizado-burger.jpg" alt="Caramelizado" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/caramelizado-burger.webp" alt="Caramelizado" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -919,7 +924,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/american-burger.jpg" alt="American" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/american-burger.webp" alt="American" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -933,7 +938,7 @@
             </article>
             <article class="menu-card" data-anota-sync="true">
               <figure class="menu-card__media">
-                <img src="images/cardapio/ifood/salad-burger.jpg" alt="Salad" loading="lazy" decoding="async" />
+                <img src="images/cardapio/ifood/salad-burger.webp" alt="Salad" loading="lazy" decoding="async" />
               </figure>
               <div class="menu-card__body">
                 <header class="menu-card__header">
@@ -970,6 +975,8 @@
     <script defer src="javascript/pedido.js"></script>
     <script defer src="javascript/cardapio-busca.js"></script>
     <script defer src="javascript/hero-animado.js"></script>
+    <script defer src="javascript/eventos-config.js"></script>
+    <script defer src="javascript/eventos-home.js"></script>
     <script defer src="javascript/script.js"></script>
   </body>
 </html>

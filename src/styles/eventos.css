@@ -13,11 +13,11 @@
 .btn-ghost {
   background: transparent;
   border: 1.5px solid var(--color-primary-2);
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
 }
 .btn-ghost:hover {
   background: var(--color-primary-2);
-  color: #fff;
+  color: var(--pd-on-accent);
 }
 
 /* ---- Visibilidade conforme login admin ---- */
@@ -39,7 +39,7 @@ body.evt-is-admin .evt-admin-hide {
   border-radius: 28px;
   overflow: hidden;
   background: linear-gradient(135deg, var(--color-primary-2), var(--color-primary-4));
-  color: #fff;
+  color: var(--pd-on-accent);
   box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.45);
 }
 .evt-hero::after {
@@ -77,7 +77,7 @@ body.evt-is-admin .evt-admin-hide {
 }
 .evt-hero__cta .btn-default {
   background: #fff;
-  color: var(--color-primary-4);
+  color: var(--pd-on-accent);
 }
 .evt-hero__cta .btn-default:hover {
   background: var(--color-primary-7);
@@ -130,12 +130,12 @@ body.evt-is-admin .evt-admin-hide {
 }
 .evt-tab:hover {
   border-color: var(--color-primary-2);
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
 }
 .evt-tab.active {
   background: var(--color-primary-2);
   border-color: var(--color-primary-2);
-  color: #fff;
+  color: var(--pd-on-accent);
   box-shadow: 0 10px 24px -12px var(--color-primary-2);
 }
 
@@ -195,13 +195,13 @@ body.evt-is-admin .evt-admin-hide {
   border-radius: 50%;
   border: 1px solid var(--color-border);
   background: var(--color-primary-1);
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
   cursor: pointer;
   transition: all 0.2s ease;
 }
 .evt-cal__nav:hover {
   background: var(--color-primary-2);
-  color: #fff;
+  color: var(--pd-on-accent);
 }
 .evt-cal__grid {
   display: grid;
@@ -245,11 +245,11 @@ body.evt-is-admin .evt-admin-hide {
 }
 .evt-cal__cell.has-event:hover {
   background: var(--color-primary-2);
-  color: #fff;
+  color: var(--pd-on-accent);
 }
 .evt-cal__cell.is-selected {
   background: var(--color-primary-2);
-  color: #fff;
+  color: var(--pd-on-accent);
   box-shadow: 0 8px 18px -8px var(--color-primary-2);
 }
 .evt-cal__dot {
@@ -279,7 +279,7 @@ body.evt-is-admin .evt-admin-hide {
 }
 .evt-cal-list__date {
   font-size: 1.05rem;
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
   margin: 0 0 14px;
 }
 .evt-event-card {
@@ -295,7 +295,7 @@ body.evt-is-admin .evt-admin-hide {
 .evt-event-card__time {
   flex-shrink: 0;
   font-weight: 700;
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
   font-size: 0.9rem;
   display: flex;
   align-items: center;
@@ -313,7 +313,7 @@ body.evt-is-admin .evt-admin-hide {
   line-height: 1.45;
 }
 .evt-event-card__place {
-  color: var(--color-primary-4) !important;
+  color: var(--verde-texto) !important;
   font-weight: 600;
 }
 
@@ -337,12 +337,12 @@ body.evt-is-admin .evt-admin-hide {
 }
 .evt-cat-chip:hover {
   border-color: var(--color-primary-2);
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
 }
 .evt-cat-chip.active {
   background: var(--color-primary-2);
   border-color: var(--color-primary-2);
-  color: #fff;
+  color: var(--pd-on-accent);
 }
 
 /* ===================== GRIDS (cardápio / vídeos) ===================== */
@@ -388,7 +388,7 @@ body.evt-is-admin .evt-admin-hide {
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.04em;
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
   background: color-mix(in srgb, var(--color-primary-2) 16%, transparent);
   padding: 3px 10px;
   border-radius: 999px;
@@ -407,7 +407,7 @@ body.evt-is-admin .evt-admin-hide {
 }
 .evt-menu-card__price {
   font-weight: 800;
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
   font-size: 1.05rem;
 }
 
@@ -439,7 +439,7 @@ body.evt-is-admin .evt-admin-hide {
   gap: 10px;
   aspect-ratio: 9 / 16;
   background: var(--color-primary-1);
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
   font-weight: 700;
   text-decoration: none;
 }
@@ -494,7 +494,7 @@ body.evt-is-admin .evt-admin-hide {
   margin-top: 8px;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--color-primary-4);
+  color: var(--verde-texto);
   text-decoration: none;
 }
 .evt-event-card__map:hover {
@@ -510,7 +510,7 @@ body.evt-is-admin .evt-admin-hide {
   max-width: 640px;
   text-align: center;
   background: linear-gradient(135deg, var(--color-primary-2), var(--color-primary-4));
-  color: #fff;
+  color: var(--pd-on-accent);
   padding: 48px 36px;
   border-radius: 26px;
   box-shadow: 0 24px 60px -28px rgba(0, 0, 0, 0.45);
@@ -563,7 +563,7 @@ body.evt-is-admin .evt-admin-hide {
 }
 .evt-grupo__cta {
   background: #fff;
-  color: var(--color-primary-4);
+  color: var(--pd-on-accent);
 }
 .evt-grupo__cta:hover {
   background: var(--color-primary-7);

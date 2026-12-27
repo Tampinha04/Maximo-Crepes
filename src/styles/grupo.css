@@ -15,7 +15,6 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr); /* a largura não muda com as mensagens */
   justify-items: center;
-  padding-inline: 16px;
   font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
 }
 
@@ -28,16 +27,6 @@ body[data-theme='dark'] .zap {
   --zap-linha: #3b4430;
   --zap-verde: #b5e02a;
   --zap-desenho: 0.07;
-}
-
-/* Fundo verde da marca, o mesmo do topo do site */
-.zap::before {
-  content: '';
-  position: absolute;
-  inset: 72px 0 48px;
-  z-index: -1;
-  border-radius: 28px;
-  background: radial-gradient(circle at 50% 40%, #a9d91a, #97c800 62%);
 }
 
 /* ---------- Aparelho ---------- */
@@ -519,35 +508,20 @@ body[data-theme='dark'] .zap {
   place-items: center;
   width: 36px;
   height: 36px;
-  margin-left: auto;
-  border: 1px solid rgba(151, 200, 0, 0.4);
+  border: 1.5px solid rgba(19, 32, 10, 0.5);
   border-radius: 50%;
   background: transparent;
-  color: var(--color-neutral-1);
+  color: #13200a;
   font-size: 13px;
   cursor: pointer;
 }
 
 .zap-pausa:hover {
-  background: rgba(151, 200, 0, 0.16);
+  background: rgba(255, 255, 255, 0.35);
 }
 
 .zap-pausa[hidden] {
   display: none;
-}
-
-@media (max-width: 680px) {
-  /* passa por cima dos recuos da seção para o celular não ficar espremido */
-  .zap {
-    margin-inline: -44px;
-    padding-inline: 6px;
-  }
-
-  .highlight-header:has(.zap-pausa) {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-  }
 }
 
 @media (max-width: 360px) {

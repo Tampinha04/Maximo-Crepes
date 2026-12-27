@@ -147,7 +147,7 @@ body[data-theme='dark'] .eventos-cta__highlight {
 }
 
 .eventos-cta__perks i {
-  color: var(--color-primary-6);
+  color: var(--verde-texto);
   width: 20px;
   text-align: center;
 }

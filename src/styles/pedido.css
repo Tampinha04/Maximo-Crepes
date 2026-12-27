@@ -1,30 +1,5 @@
 /* Pedido online do cardápio (carrinho → WhatsApp) */
 
-body.cardapio-page {
-  --pd-surface: #ffffff;
-  --pd-surface-2: #f3f8e9;
-  --pd-text: #1c2b1f;
-  --pd-muted: rgba(26, 46, 34, 0.68);
-  --pd-border: rgba(26, 46, 34, 0.12);
-  --pd-accent: #97c800;
-  --pd-accent-strong: #7fa500;
-  --pd-accent-soft: rgba(151, 200, 0, 0.14);
-  --pd-on-accent: #13200a;
-  --pd-danger: #d93025;
-  --pd-shadow: 0 24px 60px rgba(16, 22, 28, 0.22);
-}
-
-body.cardapio-page[data-theme='dark'] {
-  --pd-surface: #2e2e2e;
-  --pd-surface-2: #242424;
-  --pd-text: #f5fbff;
-  --pd-muted: rgba(245, 251, 255, 0.7);
-  --pd-border: rgba(255, 255, 255, 0.12);
-  --pd-accent-soft: rgba(151, 200, 0, 0.18);
-  --pd-danger: #ff6b6b;
-  --pd-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
-}
-
 body.pedido-lock {
   overflow: hidden;
 }

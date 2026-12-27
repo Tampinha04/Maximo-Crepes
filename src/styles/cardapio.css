@@ -1,5 +1,5 @@
 /* Página do cardápio: topo, barra de categorias, mais pedidos e lista.
-   As cores --pd-* ficam em pedido.css. */
+   As cores --pd-* ficam em styles.css e o quadro "Mais pedidos" em menu.css. */
 
 :root {
   --menu-category-offset: 96px; /* medido em script.js */
@@ -7,7 +7,6 @@
 
 body.cardapio-page {
   --cardapio-largura: min(100% - 2 * clamp(14px, 4vw, 40px), 1240px);
-  --cardapio-linha: rgba(151, 200, 0, 0.22);
   --cardapio-fundo: #f7fdf1;
 
   min-height: 100vh;
@@ -151,7 +150,7 @@ body.cardapio-page main {
   width: var(--cardapio-largura);
   margin: 24px auto 0;
   padding: 7px;
-  border: 1px solid var(--cardapio-linha);
+  border: 1px solid var(--pd-linha);
   border-radius: 22px;
   background: var(--pd-surface);
   box-shadow: 0 10px 26px rgba(16, 22, 28, 0.1);
@@ -270,8 +269,6 @@ body.cardapio-page main {
 
 .menu-busca button:focus-visible,
 .menu-tab:focus-visible,
-.menu-top__setas button:focus-visible,
-.top-card:focus-visible,
 .menu-resultado button:focus-visible {
   outline: 3px solid var(--color-primary-7);
   outline-offset: -3px;
@@ -357,136 +354,6 @@ body.cardapio-page main {
   font-size: 0.92rem;
 }
 
-/* ---------- Mais pedidos ---------- */
-
-.menu-top__cabeca {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 16px;
-}
-
-.menu-top__setas {
-  display: flex;
-  gap: 8px;
-}
-
-.menu-top__setas button {
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--cardapio-linha);
-  border-radius: 50%;
-  background: var(--pd-surface);
-  color: var(--pd-text);
-  cursor: pointer;
-  transition: background-color 0.2s ease, opacity 0.2s ease;
-}
-
-.menu-top__setas button:hover:not(:disabled) {
-  background: #97c800;
-  color: #13200a;
-}
-
-.menu-top__setas button:disabled {
-  opacity: 0.35;
-  cursor: default;
-}
-
-.menu-top__lista {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 214px;
-  gap: 14px;
-  margin: 0;
-  padding: 4px 0 8px;
-  overflow-x: auto;
-  list-style: none;
-  scroll-snap-type: x proximity;
-  scrollbar-width: none;
-}
-
-.menu-top__lista::-webkit-scrollbar {
-  display: none;
-}
-
-.menu-top__lista li {
-  display: flex;
-  scroll-snap-align: start;
-}
-
-.top-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  width: 100%;
-  padding: 0 0 14px;
-  overflow: hidden;
-  border: 1px solid var(--cardapio-linha);
-  border-radius: 22px;
-  background: var(--pd-surface);
-  color: var(--pd-text);
-  font: inherit;
-  text-align: left;
-  cursor: pointer;
-}
-
-.top-card__foto {
-  display: block;
-  aspect-ratio: 1 / 0.86;
-  margin-bottom: 11px;
-  overflow: hidden;
-  background: var(--pd-surface-2);
-}
-
-.top-card__foto img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  transition: transform 0.4s ease;
-}
-
-.top-card:hover .top-card__foto img {
-  transform: scale(1.06);
-}
-
-.top-card__foto--icone img {
-  padding: 22%;
-  object-fit: contain;
-}
-
-.top-card strong {
-  flex: 1;
-  padding-inline: 14px;
-  font-size: 1rem;
-  font-weight: 700;
-  line-height: 1.25;
-}
-
-.top-card__pe {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 8px 12px 0 14px;
-  font-weight: 800;
-  font-variant-numeric: tabular-nums;
-}
-
-.top-card__mais {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  border-radius: 50%;
-  background: #97c800;
-  color: #13200a;
-  transition: background-color 0.2s ease;
-}
-
-.top-card:hover .top-card__mais {
-  background: #b3e02b;
-}
-
 /* ---------- Lista de produtos ---------- */
 
 .menu-grid {
@@ -500,7 +367,7 @@ body.cardapio-page main {
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border: 1px solid var(--cardapio-linha);
+  border: 1px solid var(--pd-linha);
   border-radius: 22px;
   background: var(--pd-surface);
   cursor: pointer;
@@ -725,39 +592,6 @@ body.cardapio-page main {
 
   .menu-category__header p {
     font-size: 0.9rem;
-  }
-
-  .menu-top__setas {
-    display: none;
-  }
-
-  /* desliza até a borda da tela */
-  .menu-top__lista {
-    grid-auto-columns: 156px;
-    gap: 10px;
-    margin-inline: calc(-1 * clamp(14px, 4vw, 40px));
-    padding-inline: clamp(14px, 4vw, 40px);
-    scroll-padding-inline: clamp(14px, 4vw, 40px);
-  }
-
-  .top-card {
-    padding-bottom: 11px;
-    border-radius: 18px;
-  }
-
-  .top-card strong {
-    padding-inline: 11px;
-    font-size: 0.94rem;
-  }
-
-  .top-card__pe {
-    padding: 6px 10px 0 11px;
-    font-size: 0.95rem;
-  }
-
-  .top-card__mais {
-    width: 34px;
-    height: 34px;
   }
 
   .menu-grid {

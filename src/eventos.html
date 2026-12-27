@@ -37,6 +37,10 @@
       crossorigin="anonymous"
       referrerpolicy="no-referrer"
     ></script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800;900&display=swap" />
+    <link rel="stylesheet" href="styles/header.css" />
+    <link rel="stylesheet" href="styles/rodape.css" />
+    <link rel="stylesheet" href="styles/cookies.css" />
     <link rel="stylesheet" href="styles/styles.css" />
     <link rel="stylesheet" href="styles/eventos.css" />
     <link rel="icon" href="images/logo.png" type="image/png" />
@@ -44,14 +48,10 @@
     <script defer src="javascript/visitas.js"></script>
   </head>
   <body class="eventos-page" data-theme="light">
-    <div id="page_preloader" role="status" aria-live="polite">
-      <div class="preloader-core">
-        <span class="preloader-spinner" aria-hidden="true"></span>
-        <strong>Carregando Máximo Crepes</strong>
-        <p>Preparando os eventos no Goiás...</p>
-      </div>
-    </div>
-
+    <script>
+      // Tema escuro escolhido nesta aba: aplica antes de a página aparecer
+      try { if (sessionStorage.getItem('maximo-tema') === 'dark') document.body.dataset.theme = 'dark'; } catch (e) {}
+    </script>
     <header class="site-header">
       <nav id="navbar">
         <a href="../index.html#home" class="nav-logo" aria-label="Ir para a página inicial">

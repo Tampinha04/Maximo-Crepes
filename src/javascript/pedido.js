@@ -312,21 +312,6 @@
       if (card) openProduct(products.get(card.dataset.produto));
     });
     section.hidden = false;
-
-    // Setas do computador
-    const arrows = Array.from(section.querySelectorAll('[data-mover]'));
-    const refreshArrows = () => {
-      arrows[0].disabled = list.scrollLeft < 4;
-      arrows[1].disabled = list.scrollLeft > list.scrollWidth - list.clientWidth - 4;
-    };
-    arrows.forEach((arrow) =>
-      arrow.addEventListener('click', () =>
-        list.scrollBy({ left: Number(arrow.dataset.mover) * list.clientWidth * 0.8, behavior: 'smooth' })
-      )
-    );
-    list.addEventListener('scroll', refreshArrows, { passive: true });
-    window.addEventListener('resize', refreshArrows);
-    refreshArrows();
   }
 
   function openProduct(product) {
@@ -1251,17 +1236,6 @@
   });
 
   // Selo "aberto agora / fechado" no topo do cardápio
-  function updateHorarioPill() {
-    const pill = document.querySelector('[data-horario-pill]');
-    if (!pill || !window.MaximoHorario) return;
-    const aberto = window.MaximoHorario.estaAberto();
-    pill.hidden = false;
-    pill.classList.toggle('is-closed', !aberto);
-    pill.innerHTML =
-      '<i class="fa-solid fa-' + (aberto ? 'circle-check' : 'clock') + '" aria-hidden="true"></i> ' +
-      escapeHtml(window.MaximoHorario.textoStatus());
-  }
-
   // Link vindo da home: cardapio.html?pedir=crepe-do-papai abre a janela do produto.
   function openProductFromUrl() {
     const params = new URLSearchParams(window.location.search);
@@ -1281,6 +1255,4 @@
   openProductFromUrl();
   renderDrinkSection();
   updateFab(false);
-  updateHorarioPill();
-  setInterval(updateHorarioPill, 60000);
 })();

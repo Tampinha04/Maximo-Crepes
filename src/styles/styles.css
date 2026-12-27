@@ -1,16 +1,5 @@
-﻿@import url("https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap");
-@import url("header.css");
-@import url("home.css");
-@import url("menu.css");
-@import url("testimonials.css");
-@import url("footer.css");
-@import url("mapa.css");
-@import url("community.css");
-@import url("grupo.css");
-@import url("historia.css");
-@import url("rodape.css");
-@import url("eventos-cta.css");
-@import url("cookies.css");
+/* Base do site: cores, botões, títulos e peças usadas em todas as páginas.
+   Cada parte tem o seu arquivo; as páginas carregam só os que usam. */
 
 :root {
   --header-offset: 120px;
@@ -69,6 +58,36 @@ body[data-theme='dark'] {
   --surface-neon: rgba(151, 200, 0, 0.08);
   --surface-contrast: #2e2e2e;
   --hero-highlight: #c0f121;
+}
+
+/* Superfícies e textos usados no cardápio, na vitrine e na página inicial */
+body {
+  --pd-surface: #ffffff;
+  --pd-surface-2: #f3f8e9;
+  --pd-text: #1c2b1f;
+  --pd-muted: rgba(26, 46, 34, 0.72);
+  --pd-border: rgba(26, 46, 34, 0.12);
+  --pd-linha: rgba(151, 200, 0, 0.24);
+  --pd-accent: #97c800;
+  --pd-accent-strong: #7fa500;
+  --pd-accent-soft: rgba(151, 200, 0, 0.14);
+  --pd-on-accent: #13200a; /* letra em cima do verde: escura, para dar leitura */
+  --pd-danger: #d93025;
+  --pd-shadow: 0 24px 60px rgba(16, 22, 28, 0.22);
+  --verde-texto: #4a6a00; /* verde que dá para ler em fundo claro */
+}
+
+body[data-theme='dark'] {
+  --pd-surface: #2e2e2e;
+  --pd-surface-2: #242424;
+  --pd-text: #f5fbff;
+  --pd-muted: rgba(245, 251, 255, 0.74);
+  --pd-border: rgba(255, 255, 255, 0.12);
+  --pd-linha: rgba(151, 200, 0, 0.28);
+  --pd-accent-soft: rgba(151, 200, 0, 0.18);
+  --pd-danger: #ff6b6b;
+  --pd-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+  --verde-texto: #b9e62e;
 }
 
 @keyframes float-y {
@@ -205,62 +224,6 @@ main {
   overflow-x: clip;
 }
 
-#page_preloader {
-  position: fixed;
-  inset: 0;
-  z-index: 2000;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background: #242424;
-  color: #e9f5d2;
-  transition: opacity 0.5s ease, visibility 0.5s ease;
-}
-
-#page_preloader.is-hidden {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
-
-.preloader-core {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  align-items: center;
-  text-align: center;
-  padding: 32px 40px;
-  border-radius: 28px;
-  background: #2e2e2e;
-  border: 1px solid rgba(151, 200, 0, 0.25);
-}
-
-.preloader-core strong {
-  font-size: 1.05rem;
-  letter-spacing: 0.02em;
-}
-
-.preloader-core p {
-  margin: 0;
-  color: rgba(233, 238, 225, 0.8);
-  font-size: 0.92rem;
-}
-
-.preloader-spinner {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  border: 4px solid rgba(255, 255, 255, 0.15);
-  border-top-color: var(--color-primary-6);
-  animation: preloader-spin 0.9s linear infinite;
-}
-
-@keyframes preloader-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 .btn-default {
   --btn-radius: 12px;
   display: inline-flex;
@@ -272,8 +235,8 @@ main {
   border-radius: var(--btn-radius);
   background: var(--color-primary-6);
   padding: 12px 20px;
-  font-weight: 600;
-  color: var(--color-neutral-0);
+  font-weight: 700;
+  color: var(--pd-on-accent);
   cursor: pointer;
   transition: transform 0.2s ease, background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
   text-decoration: none;
@@ -283,7 +246,8 @@ main {
 
 .btn-default:hover,
 .btn-default:focus {
-  background: var(--color-primary-4);
+  background: #b3e02b;
+  color: var(--pd-on-accent);
   transform: translateY(-2px);
 }
 
@@ -306,15 +270,6 @@ main {
   left: 130%;
 }
 
-body[data-theme='light'] #cta_buttons .btn-default {
-  color: var(--color-neutral-1);
-}
-
-body[data-theme='light'] #cta_buttons .btn-default:hover,
-body[data-theme='light'] #cta_buttons .btn-default:focus {
-  color: var(--color-neutral-0);
-}
-
 .btn-default:focus-visible {
   outline: 3px solid var(--color-primary-7);
   outline-offset: 2px;
@@ -322,30 +277,6 @@ body[data-theme='light'] #cta_buttons .btn-default:focus {
 
 body[data-theme='dark'] .btn-default {
   border-color: rgba(151, 200, 0, 0.55);
-}
-
-.phone-link {
-  background: var(--color-primary-6);
-  color: #1d1d1d;
-}
-
-.phone-link i,
-.phone-link span {
-  color: inherit;
-  transition: color 0.3s ease;
-}
-
-.phone-link:hover,
-.phone-link:focus {
-  background: var(--color-primary-4);
-  color: #ffffff;
-}
-
-.phone-link:hover i,
-.phone-link:hover span,
-.phone-link:focus i,
-.phone-link:focus span {
-  color: inherit;
 }
 
 .theme-toggle {
@@ -681,7 +612,7 @@ body[data-theme='dark'] .social-media-buttons a:focus {
 }
 
 .section-title {
-  color: var(--color-primary-6);
+  color: var(--color-neutral-1);
   font-size: 1.75rem;
 }
 
@@ -698,17 +629,25 @@ body[data-theme='dark'] .social-media-buttons a:focus {
   line-height: 1.1;
 }
 
-.title-stamp .title-neon {
+/* Carimbo: letra neon em fundo escuro (no tema escuro, só a letra) */
+.title-neon {
   display: inline-block;
-  color: var(--hero-highlight, var(--color-primary-6));
-  transform: rotate(-4deg) skewX(-4deg);
-  transform-origin: center;
-  padding: 0 0.02em;
+  padding: 0 0.18em;
+  border-radius: 0.16em;
+  background: #13200a;
+  color: #b9e62e;
+  transform: rotate(-3deg);
   transition: transform 0.25s ease;
 }
 
+body[data-theme='dark'] .title-neon {
+  padding: 0 0.03em;
+  background: none;
+  color: var(--hero-highlight);
+}
+
 .title-stamp:hover .title-neon {
-  transform: rotate(-7deg) skewX(-4deg) scale(1.06);
+  transform: rotate(-5deg) scale(1.04);
 }
 
 /* ---------- Reveal on scroll (classes aplicadas via JS) ---------- */
@@ -729,9 +668,6 @@ body[data-theme='dark'] .social-media-buttons a:focus {
 }
 
 /* Cascata nos grupos de cards */
-.menu-dishes .dish:nth-child(2).is-revealed { animation-delay: 0.1s; }
-.menu-dishes .dish:nth-child(3).is-revealed { animation-delay: 0.2s; }
-.menu-dishes .dish:nth-child(4).is-revealed { animation-delay: 0.3s; }
 .testimonials-feed .testimonial-card:nth-child(2).is-revealed { animation-delay: 0.12s; }
 .testimonials-feed .testimonial-card:nth-child(3).is-revealed { animation-delay: 0.24s; }
 

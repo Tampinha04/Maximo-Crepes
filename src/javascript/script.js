@@ -4,14 +4,11 @@ $(document).ready(function () {
   const $body = $('body');
   const rootElement = document.documentElement;
   const $header = $('.site-header');
-  const $preloader = $('#page_preloader');
   const $mobileMenu = $('#mobile_menu');
   const $mobileToggleButton = $('#mobile_btn');
   const $mobileToggleIcon = $mobileToggleButton.find('i');
   const $mobileNavLinks = $('#mobile_nav_list a');
   const $themeToggles = $('#theme_toggle, #mobile_theme_toggle');
-  const $menuButton = $('.menu-button');
-  const $dishesSection = $('#dishes');
 
   const $menuTabs = $('.menu-tab');
   const $menuCategories = $('.menu-category');
@@ -55,23 +52,11 @@ $(document).ready(function () {
     }
   }
 
-  function hidePreloader() {
-    if (!$preloader.length || $preloader.hasClass('is-hidden')) return;
-    $preloader.addClass('is-hidden');
-    setTimeout(function () {
-      $preloader.remove();
-    }, 650);
-  }
-
-  function schedulePreloaderHide() {
-    const nextFrame = window.requestAnimationFrame || function (callback) {
-      return window.setTimeout(callback, 16);
-    };
-
-    nextFrame(function () {
-      nextFrame(hidePreloader);
-    });
-  }
+  let followingLink = 0;
+  $(document).on('click', 'a[href^="#"]', function () {
+    clearTimeout(followingLink);
+    followingLink = setTimeout(function () { followingLink = 0; }, 1600);
+  });
 
   function updateHeaderVisibility() {
     if (!$header.length) return;
@@ -92,21 +77,14 @@ $(document).ready(function () {
       $header.removeClass('is-floating');
     }
 
-    if (delta > 4 && currentY > threshold + 20) {
+    // Indo para uma seção pelo menu, o cabeçalho não volta para não cobrir o título
+    if ((delta > 4 || followingLink) && currentY > threshold + 20) {
       $header.addClass('is-hidden');
     } else if (delta < -4 || currentY <= threshold) {
       $header.removeClass('is-hidden');
     }
 
     lastScrollY = currentY <= 0 ? 0 : currentY;
-  }
-
-  function toggleMenuButtonVisibility() {
-    if ($dishesSection.length === 0 || $menuButton.length === 0) return;
-
-    const rect = $dishesSection[0].getBoundingClientRect();
-    const isVisible = rect.top <= window.innerHeight && rect.bottom >= 0;
-    $menuButton.toggleClass('hidden', !isVisible);
   }
 
   // Altura coberta pela barra de categorias. Ao subir a página, o cabeçalho volta
@@ -363,7 +341,6 @@ $(document).ready(function () {
   function onScrollRaf() {
     scrollScheduled = false;
     setActiveNavigation();
-    toggleMenuButtonVisibility();
     updateHeaderVisibility();
     setActiveMenuTab();
   }
@@ -386,14 +363,30 @@ $(document).ready(function () {
 
   // ---------- Estado inicial ----------
   setActiveNavigation();
-  toggleMenuButtonVisibility();
   setHeaderOffset();
   updateHeaderVisibility();
   syncMenuCategoryOffset();
   setActiveMenuTab();
   applyImageLoadingHints();
-  schedulePreloaderHide();
-  $(window).one('load', hidePreloader);
+});
+
+// ---------- Setas do quadro "Mais pedidos" (computador) ----------
+document.addEventListener('DOMContentLoaded', function () {
+  const list = document.querySelector('.menu-top__lista');
+  if (!list) return;
+  const arrows = Array.from(document.querySelectorAll('.menu-top__setas [data-mover]'));
+  const refresh = function () {
+    arrows[0].disabled = list.scrollLeft < 4;
+    arrows[1].disabled = list.scrollLeft > list.scrollWidth - list.clientWidth - 4;
+  };
+  arrows.forEach(function (arrow) {
+    arrow.addEventListener('click', function () {
+      list.scrollBy({ left: Number(arrow.dataset.mover) * list.clientWidth * 0.8, behavior: 'smooth' });
+    });
+  });
+  list.addEventListener('scroll', refresh, { passive: true });
+  window.addEventListener('resize', refresh);
+  refresh();
 });
 
 // ---------- Tilt 3D, reveal on scroll e botões magnéticos ----------
@@ -404,7 +397,7 @@ $(document).ready(function () {
   // Reveal on scroll (qualquer dispositivo)
   if (!reduceMotion && 'IntersectionObserver' in window) {
     const revealTargets = document.querySelectorAll(
-      '.dish, .menu-header-copy, .testimonial-card, .testimonials-content, .localizacao-info, .localizacao-mapa, .comunidade-content, .comunidade-highlight, .sobre-imagem, .sobre-texto'
+      '.localizacao-info, .localizacao-mapa, .comunidade-content, .sobre-imagem, .sobre-texto'
     );
     if (revealTargets.length) {
       const revealObserver = new IntersectionObserver(function (entries) {
@@ -470,7 +463,7 @@ $(document).ready(function () {
   }
 
   // Tilt 3D dos cards com brilho seguindo o cursor
-  document.querySelectorAll('.menu-card, .dish, .testimonial-card').forEach(function (card) {
+  document.querySelectorAll('.menu-card, .testimonial-card').forEach(function (card) {
     card.addEventListener('mousemove', function (event) {
       const rect = card.getBoundingClientRect();
       if (!rect.width || !rect.height) return;

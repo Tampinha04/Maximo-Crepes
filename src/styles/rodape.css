@@ -5,7 +5,7 @@
   width: 100%;
   padding: clamp(32px, 6vw, 48px) clamp(3%, 5vw, 6%);
   background-color: var(--color-primary-2);
-  color: var(--color-neutral-0);
+  color: var(--pd-on-accent);
   text-align: center;
   margin-top: clamp(48px, 8vw, 72px);
   transition: background-color 0.3s ease, color 0.3s ease;

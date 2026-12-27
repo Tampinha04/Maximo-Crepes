@@ -1,4 +1,4 @@
-﻿#home {
+#home {
   display: flex;
   min-height: calc(100vh - 91px);
   position: relative;
@@ -10,14 +10,12 @@
   width: 40%;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  margin-top: 5%;
+  gap: 22px;
   z-index: 2;
-  animation: fade-scale 1s ease both;
 }
 
 #cta .title {
-  font-size: clamp(2.8rem, 4.6vw, 4.6rem);
+  font-size: clamp(2.6rem, 3.9vw, 4.4rem);
   font-weight: 900;
   text-transform: uppercase;
   letter-spacing: -0.015em;
@@ -30,13 +28,11 @@
   animation: line-rise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
 }
 
-#cta .title .title-line:nth-child(1) { animation-delay: 0.15s; }
-#cta .title .title-line:nth-child(2) { animation-delay: 0.25s; }
-#cta .title .title-line:nth-child(3) { animation-delay: 0.35s; }
-#cta .title .title-line:nth-child(4) { animation-delay: 0.45s; }
-#cta .title .title-line:nth-child(5) { animation-delay: 0.55s; }
-#cta .title .title-line:nth-child(6) { animation-delay: 0.65s; }
-#cta .title .title-line:nth-child(7) { animation-delay: 0.75s; }
+#cta .title .title-line:nth-child(1) { animation-delay: 0.05s; }
+#cta .title .title-line:nth-child(2) { animation-delay: 0.12s; }
+#cta .title .title-line:nth-child(3) { animation-delay: 0.19s; }
+#cta .title .title-line:nth-child(4) { animation-delay: 0.26s; }
+#cta .title .title-line:nth-child(5) { animation-delay: 0.33s; }
 
 @keyframes line-rise {
   from {
@@ -46,17 +42,8 @@
 }
 
 #cta .title .title-neon {
-  display: inline-block;
-  color: var(--hero-highlight, var(--color-primary-6));
-  transform: rotate(-5deg) skewX(-4deg);
-  transform-origin: center;
-  padding: 0 0.02em;
-  transition: transform 0.25s ease;
-  animation: neon-stamp 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  animation: neon-stamp 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s backwards;
 }
-
-#cta .title .title-line:nth-child(4) .title-neon { animation-delay: 0.7s; }
-#cta .title .title-line:nth-child(7) .title-neon { animation-delay: 1s; }
 
 @keyframes neon-stamp {
   from {
@@ -72,20 +59,50 @@
   }
 }
 
-#cta .title .title-line:last-child .title-neon {
-  transform: rotate(-7deg) skewX(-4deg) translateY(0.06em);
-}
-
 #cta .title:hover .title-neon {
-  transform: rotate(-3deg) skewX(-4deg) scale(1.06);
+  transform: rotate(-5deg) scale(1.04);
 }
 
-#cta .title:hover .title-line:last-child .title-neon {
-  transform: rotate(-9deg) skewX(-4deg) translateY(0.06em) scale(1.06);
+/* Horário e nota do Google, logo antes do título */
+.hero-prova {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hero-prova > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--pd-linha);
+  border-radius: 999px;
+  background: var(--pd-surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.hero-prova > [hidden] {
+  display: none;
+}
+
+.hero-prova__horario i {
+  color: var(--verde-texto);
+}
+
+.hero-prova__horario.is-closed i {
+  color: #b45309;
+}
+
+body[data-theme='dark'] .hero-prova__horario.is-closed i {
+  color: var(--color-primary-7);
 }
 
 #cta .description {
-  font-size: 1.5rem;
+  max-width: 44ch;
+  font-size: 1.2rem;
   color: var(--color-neutral-2);
 }
 
@@ -99,31 +116,16 @@
   text-decoration: none;
 }
 
-#phone_button {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px 18px;
-}
-
-#phone_button .fa-solid {
-  font-size: 1rem;
-}
-
-/* Botão secundário (contorno) para destacar o CTA principal "Peça agora" */
+/* Botão secundário (contorno) para destacar o principal, "Peça agora" */
 #cta_buttons .btn-outline {
-  background: rgba(151, 200, 0, 0.12) !important;
   border: 2px solid var(--color-primary-2);
-  color: var(--color-primary-4) !important;
+  background: transparent;
+  color: var(--verde-texto);
 }
-#cta_buttons .btn-outline:hover,
-#cta_buttons .btn-outline:focus {
-  background: var(--color-primary-2) !important;
-  color: #fff !important;
-}
-body[data-theme='dark'] #cta_buttons .btn-outline {
-  background: rgba(151, 200, 0, 0.16) !important;
-  color: var(--color-primary-2) !important;
+
+#cta_buttons .btn-outline:hover {
+  background: var(--color-primary-2);
+  color: var(--pd-on-accent);
 }
 
 #banner {
@@ -421,7 +423,7 @@ body[data-theme='dark'] .banner-chip {
 
   #banner {
     max-width: 720px;
-    height: clamp(250px, 37vh, 440px);
+    height: clamp(196px, 29vh, 440px);
     margin-inline: auto;
     align-items: center;
     border-radius: 24px;
@@ -445,22 +447,34 @@ body[data-theme='dark'] .banner-chip {
 }
 
 @media screen and (max-width: 640px) {
-  #home {
-    padding-top: 8px;
-    gap: 20px;
+  .inicio main > #home {
+    padding-top: 6px;
+    gap: 16px;
   }
 
   #cta {
-    gap: 18px;
+    gap: 15px;
+  }
+
+  .hero-prova {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .hero-prova > * {
+    min-height: 34px;
+    padding: 0 11px;
+    font-size: 0.8rem;
   }
 
   #cta .title {
-    font-size: clamp(1.7rem, 8.2vw, 2.1rem);
+    font-size: clamp(1.45rem, 7.8vw, 2.4rem);
   }
 
   /* Título em texto corrido: ocupa menos linhas e deixa o botão à vista */
   #cta .title .title-line {
     display: inline;
+    white-space: nowrap;
   }
 
   #cta .description {
@@ -473,12 +487,6 @@ body[data-theme='dark'] .banner-chip {
   }
 }
 
-@media screen and (max-width: 450px) {
-  #phone_button .fa-solid {
-    display: none;
-  }
-}
-
 @media (min-width: 1171px) and (prefers-reduced-motion: reduce) {
   #home .banner-chip {
     animation-duration: 7s !important;
@@ -488,6 +496,55 @@ body[data-theme='dark'] .banner-chip {
 
 #home .fa-star {
   color: #ffc400;
+}
+
+@media (min-width: 1171px) {
+  .hero-prova__nota {
+    display: none !important;
+  }
+}
+
+/* Botão fixo de pedir, só no celular (javascript/inicio.js mostra e esconde) */
+.btn-default.pedir-fixo {
+  display: none;
+}
+
+@media (max-width: 768px) {
+  .btn-default.pedir-fixo {
+    position: fixed;
+    right: 14px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    left: 14px;
+    z-index: 900;
+    display: flex;
+    min-height: 56px;
+    border: 3px solid var(--color-primary-1);
+    border-radius: 18px;
+    font-size: 1.05rem;
+    transform: translateY(90px);
+    visibility: hidden;
+    transition: transform 0.3s ease, visibility 0.3s;
+  }
+
+  .btn-default.pedir-fixo.is-visivel {
+    transform: none;
+    visibility: visible;
+  }
+
+  /* o aviso de cookies ocupa o mesmo lugar */
+  body.com-aviso-cookies .btn-default.pedir-fixo {
+    display: none;
+  }
+
+  /* Página mais curta: menos vazio entre as seções */
+  .inicio main {
+    gap: 0;
+  }
+
+  .inicio main > section {
+    padding-block: 26px;
+    scroll-margin-top: 12px;
+  }
 }
 
 /* Faixa marquee no estilo da estampa: tipografia pesada + neon */

@@ -106,7 +106,7 @@ body[data-theme='dark'] .fb-scope {
 }
 
 .fb-home__help a {
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
   font-weight: 700;
 }
 
@@ -134,7 +134,7 @@ body[data-theme='dark'] .fb-home__help a {
 }
 
 .fb-team__intro a {
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
   font-weight: 700;
 }
 
@@ -163,7 +163,7 @@ body[data-theme='dark'] .fb-home__help a {
   height: 48px;
   border-radius: 14px;
   background: var(--fb-accent-soft);
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
   font-size: 1.15rem;
 }
 
@@ -257,7 +257,7 @@ body[data-theme='dark'] .fb-steps__icon {
 }
 
 .fb-type span i {
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
 }
 
 body[data-theme='dark'] .fb-type span i {
@@ -528,7 +528,7 @@ body[data-theme='dark'] .fb-stars__row input:checked ~ label {
   padding: 8px 4px;
   border: 0;
   background: none;
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
   font: inherit;
   font-weight: 700;
   text-decoration: none;
@@ -741,7 +741,7 @@ body[data-theme='dark'] .fb-link--danger {
 }
 
 .fb-item__meta a {
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
   font-weight: 600;
 }
 
@@ -750,7 +750,7 @@ body[data-theme='dark'] .fb-item__meta a {
 }
 
 .fb-item__ok {
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
   font-weight: 600;
 }
 
@@ -940,7 +940,7 @@ body[data-theme='dark'] .fb-idea__lead {
 
 .fb-idea__done {
   background: var(--fb-accent-soft);
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
 }
 
 body[data-theme='dark'] .fb-idea__done {
@@ -1098,7 +1098,7 @@ button.fb-idea__vote:focus-visible {
 
 .fb-admin__hint i {
   margin-top: 4px;
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
 }
 
 .fb-item__publish,
@@ -1129,7 +1129,7 @@ button.fb-idea__vote:focus-visible {
 .fb-item__published {
   border: 0;
   background: var(--fb-accent-soft);
-  color: var(--fb-accent-strong);
+  color: var(--verde-texto);
 }
 
 body[data-theme='dark'] .fb-item__published {
@@ -1163,6 +1163,35 @@ body[data-theme='dark'] .fb-item__published {
 
   .fb-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  .fb-home__grid {
+    gap: 18px;
+  }
+
+  .fb-home__intro {
+    gap: 12px;
+  }
+
+  .fb-home__text {
+    font-size: 0.98rem;
+  }
+
+  /* o formulário já explica o que fazer */
+  .fb-home__intro .fb-badge,
+  .fb-home__intro .fb-steps {
+    display: none;
+  }
+
+  .fb-card {
+    padding: 20px 16px;
+    border-radius: 22px;
+  }
+
+  .fb-form {
+    gap: 18px;
   }
 }
 
