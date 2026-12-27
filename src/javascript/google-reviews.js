@@ -17,6 +17,7 @@
 
   const cfg = window.MAXIMO_SUPABASE || {};
   const configured =
+    cfg.AVALIACOES_GOOGLE &&
     cfg.SUPABASE_URL &&
     cfg.SUPABASE_ANON_KEY &&
     !String(cfg.SUPABASE_URL).startsWith("COLE_AQUI") &&
@@ -128,10 +129,7 @@
     let data;
     try {
       const res = await fetch(ENDPOINT, {
-        headers: {
-          apikey: cfg.SUPABASE_ANON_KEY,
-          Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY,
-        },
+        headers: { apikey: cfg.SUPABASE_ANON_KEY },
       });
       if (!res.ok) return; // mantém o fallback estático
       data = await res.json();

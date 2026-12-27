@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+      integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <script
+      defer
+      src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
+      integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+    <link rel="stylesheet" href="/src/styles/styles.css" />
+    <link rel="stylesheet" href="/src/styles/privacidade.css" />
+    <link rel="icon" href="/src/images/logo.png" type="image/png" />
+    <title>Página não encontrada | Máximo Crepes</title>
+  </head>
+  <body data-theme="light">
+    <header class="site-header">
+      <nav id="navbar">
+        <a href="/#home" class="nav-logo" aria-label="Ir para a página inicial">
+          <img src="/src/images/logo.png" alt="Logotipo Máximo Crepes" />
+        </a>
+        <ul id="nav_list">
+          <li class="nav-item"><a href="/#home">Início</a></li>
+          <li class="nav-item"><a href="/src/cardapio.html">Cardápio</a></li>
+          <li class="nav-item"><a href="/src/eventos.html">Eventos Goiás</a></li>
+          <li class="nav-item"><a href="/#testimonials">Avaliações</a></li>
+          <li class="nav-item"><a href="/#opiniao">Sua opinião</a></li>
+          <li class="nav-item"><a href="/#comunidade">Clube exclusivo</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="theme_toggle" class="theme-toggle" type="button" aria-pressed="false">
+            <span class="theme-toggle__icon" aria-hidden="true">
+              <span class="theme-toggle__crepe"></span>
+              <span class="theme-toggle__burger"></span>
+            </span>
+            <div class="theme-toggle__text theme-toggle__text--inline" aria-hidden="true">
+              <span class="theme-toggle__title">Tema do site</span>
+              <span class="theme-toggle__state">Modo claro</span>
+            </div>
+            <span class="sr-only">Ativar modo escuro</span>
+          </button>
+          <a href="/src/cardapio.html" class="btn-default desktop-only">Peça aqui</a>
+        </div>
+        <button id="mobile_btn" aria-label="Abrir menu de navegação">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+      </nav>
+
+      <div id="mobile_menu" aria-hidden="true">
+        <ul id="mobile_nav_list">
+          <li class="nav-item"><a href="/#home">Início</a></li>
+          <li class="nav-item"><a href="/src/cardapio.html">Cardápio</a></li>
+          <li class="nav-item"><a href="/src/eventos.html">Eventos Goiás</a></li>
+          <li class="nav-item"><a href="/#testimonials">Avaliações</a></li>
+          <li class="nav-item"><a href="/#opiniao">Sua opinião</a></li>
+          <li class="nav-item"><a href="/#comunidade">Clube exclusivo</a></li>
+        </ul>
+        <button id="mobile_theme_toggle" class="theme-toggle mobile-only" type="button" aria-pressed="false">
+          <span class="theme-toggle__icon" aria-hidden="true">
+            <span class="theme-toggle__crepe"></span>
+            <span class="theme-toggle__burger"></span>
+          </span>
+          <div class="theme-toggle__text" aria-hidden="true">
+            <span class="theme-toggle__title">Tema do site</span>
+            <span class="theme-toggle__state">Modo claro</span>
+          </div>
+          <span class="sr-only">Ativar modo escuro</span>
+        </button>
+        <a href="/src/cardapio.html" class="btn-default mobile-only">Peça aqui</a>
+      </div>
+    </header>
+
+    <main class="priv">
+      <h1>Essa página não está no cardápio</h1>
+      <p>O endereço mudou ou foi digitado errado. Os crepes continuam aqui:</p>
+      <div class="priv__acoes">
+        <a href="/src/cardapio.html" class="btn-default">Ver o cardápio</a>
+        <a href="/" class="priv__botao">Voltar ao início</a>
+      </div>
+    </main>
+
+    <footer class="rodape">
+      <p>
+        © 2027 - Máximo Crepes. Todos os direitos reservados. <br />
+        CNPJ 21.193.217/0001-35 • SQN 306 Banca de Jornal - Asa Norte, DF. <br />
+        <a href="/src/privacidade.html">Privacidade e cookies</a>
+      </p>
+    </footer>
+
+    <script defer src="/src/javascript/script.js"></script>
+  </body>
+</html>

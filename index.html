@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Máximo Crepes: crepes artesanais com ingredientes frescos, entregues com qualidade e carinho em Brasília."
+      content="Crepes salgados e doces e burgers artesanais feitos na hora na SQN 306, Asa Norte, Brasília. Veja o cardápio com preços, monte seu pedido e finalize no WhatsApp."
     />
     <link rel="canonical" href="https://maximocrepes.com.br/" />
     <meta property="og:type" content="website" />
@@ -23,8 +23,6 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin />
-    <link rel="preconnect" href="https://unpkg.com" crossorigin />
-    <link rel="preconnect" href="https://i.postimg.cc" crossorigin />
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
@@ -43,17 +41,53 @@
       referrerpolicy="no-referrer"
     ></script>
     <link rel="icon" href="src/images/logo.png" type="image/png" />
-    <title>Máximo Crepes</title>
-    <!-- Google tag (gtag.js) -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-T72D3GRPHV"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() {
-        dataLayer.push(arguments);
+    <title>Máximo Crepes | Crepes e burgers na Asa Norte, Brasília</title>
+    <script type="application/ld+json" id="dados-google">
+      {
+        "@context": "https://schema.org",
+        "@type": "Restaurant",
+        "@id": "https://maximocrepes.com.br/#loja",
+        "name": "Máximo Crepes",
+        "url": "https://maximocrepes.com.br/",
+        "image": "https://maximocrepes.com.br/src/images/compartilhar.jpg",
+        "logo": "https://maximocrepes.com.br/src/images/logo.png",
+        "description": "Crepes e burgers artesanais feitos na hora na Asa Norte, em Brasília.",
+        "telephone": "+55 61 98271-4522",
+        "priceRange": "R$ 15 a R$ 35",
+        "servesCuisine": [
+          "Crepes",
+          "Hambúrguer"
+        ],
+        "hasMenu": "https://maximocrepes.com.br/src/cardapio.html",
+        "hasMap": "https://www.google.com/maps/place/?q=place_id:ChIJf4m77L87WpMRJvCZN1aLlVg",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "SQN 306, Banca de Jornal, Asa Norte",
+          "addressLocality": "Brasília",
+          "addressRegion": "DF",
+          "addressCountry": "BR"
+        },
+        "openingHoursSpecification": [
+          {
+            "@type": "OpeningHoursSpecification",
+            "dayOfWeek": [
+              "Monday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
+            "opens": "17:30",
+            "closes": "22:30"
+          }
+        ],
+        "sameAs": [
+          "https://www.instagram.com/maximo_crepes/"
+        ]
       }
-      gtag("js", new Date());
-      gtag("config", "G-T72D3GRPHV");
     </script>
+    <script defer src="src/javascript/visitas.js"></script>
   </head>
   <body data-theme="light">
     <div id="page_preloader" role="status" aria-live="polite">
@@ -830,6 +864,7 @@ Simplesmente sensacional</p>
               <p class="fb-privacy">
                 <i class="fa-solid fa-lock" aria-hidden="true"></i>
                 Sua mensagem é privada: só a equipe do Máximo Crepes tem acesso.
+                <a href="src/privacidade.html">Veja como cuidamos dos seus dados</a>
               </p>
             </form>
 
@@ -867,7 +902,8 @@ Simplesmente sensacional</p>
     <footer class="rodape">
       <p>
         © 2027 - Máximo Crepes. Todos os direitos reservados. <br />
-        CNPJ 21.193.217/0001-35 • SQN 306 Banca de Jornal - Asa Norte, DF.
+        CNPJ 21.193.217/0001-35 • SQN 306 Banca de Jornal - Asa Norte, DF. <br />
+        <a href="src/privacidade.html">Privacidade e cookies</a>
       </p>
     </footer>
 

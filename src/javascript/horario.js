@@ -2,7 +2,8 @@
    Máximo Crepes — Horário de funcionamento
    ---------------------------------------------------------------------
    Para mudar o horário, edite só o HORARIO abaixo. O site inteiro usa
-   este arquivo (cardápio, carrinho e o horário escrito na página inicial):
+   este arquivo (cardápio, carrinho, o horário escrito na página inicial
+   e o horário informado ao Google):
      • diasFechados: 0 = domingo, 1 = segunda, 2 = terça ... 6 = sábado
      • datasFechadas: feriados e folgas, no formato "AAAA-MM-DD".
        Ex.: datasFechadas: ['2027-01-01', '2027-02-09'],
@@ -193,4 +194,20 @@
   document.querySelectorAll('[data-horario-texto]').forEach((el) => {
     el.textContent = textoHorario();
   });
+
+  // Dados da loja para o Google (index.html): mantém o horário igual ao HORARIO.
+  const dadosGoogle = document.querySelector('#dados-google');
+  if (dadosGoogle) {
+    const SEMANA = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+    const loja = JSON.parse(dadosGoogle.textContent);
+    loja.openingHoursSpecification = [
+      {
+        '@type': 'OpeningHoursSpecification',
+        dayOfWeek: SEMANA.filter((nome, dia) => !HORARIO.diasFechados.includes(dia)),
+        opens: HORARIO.abre,
+        closes: HORARIO.fecha,
+      },
+    ];
+    dadosGoogle.textContent = JSON.stringify(loja);
+  }
 })();

@@ -541,7 +541,7 @@
         const yt = youtubeId(v.url);
         let media;
         if (yt) {
-          media = `<div class="evt-video-card__frame"><iframe src="https://www.youtube.com/embed/${yt}" title="${esc(
+          media = `<div class="evt-video-card__frame"><iframe src="https://www.youtube-nocookie.com/embed/${yt}" title="${esc(
             v.titulo
           )}" loading="lazy" allowfullscreen allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"></iframe></div>`;
         } else if (isInstagram(v.url)) {

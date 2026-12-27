@@ -1,0 +1,101 @@
+/* Aviso de cookies (javascript/visitas.js) */
+
+.cookies {
+  position: fixed;
+  left: max(16px, env(safe-area-inset-left));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: 1090; /* abaixo do botão do carrinho (1100) */
+  width: min(420px, calc(100% - 32px));
+  padding: 16px 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 16px;
+  background: var(--color-primary-3);
+  color: var(--color-neutral-1);
+  box-shadow: 0 14px 34px rgba(16, 22, 28, 0.22);
+  animation: cookies-entra 0.35s ease both;
+}
+
+@keyframes cookies-entra {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+.cookies p {
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+
+.cookies strong {
+  display: block;
+  font-size: 1rem;
+}
+
+.cookies a {
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.cookies__acoes {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* Os dois botões têm o mesmo destaque: a escolha é livre */
+.cookies button {
+  min-height: 44px;
+  border: 2px solid var(--color-primary-2);
+  border-radius: 12px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.92rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cookies button:hover {
+  background: var(--color-primary-2);
+  color: #13200a;
+}
+
+.cookies button:focus-visible,
+.cookies a:focus-visible {
+  outline: 3px solid var(--color-primary-7);
+  outline-offset: 2px;
+}
+
+/* No fim da página, o aviso não pode tampar o rodapé */
+body.com-aviso-cookies .rodape {
+  padding-bottom: 200px;
+}
+
+@media (max-width: 640px) {
+  .cookies {
+    left: 12px;
+    right: 12px;
+    bottom: max(12px, env(safe-area-inset-bottom));
+    width: auto;
+    padding: 14px 16px;
+  }
+
+  /* Com itens no carrinho, sobe para não tampar o botão do pedido */
+  body.pedido-has-cart .cookies {
+    bottom: 92px;
+  }
+
+  body.com-aviso-cookies.pedido-has-cart .rodape {
+    padding-bottom: 280px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cookies {
+    animation: none;
+  }
+}

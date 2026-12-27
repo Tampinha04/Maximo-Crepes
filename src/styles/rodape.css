@@ -19,6 +19,13 @@
   margin: 0 auto;
 }
 
+.rodape a {
+  display: inline-block;
+  padding: 8px 4px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 body[data-theme='dark'] .rodape {
   background-color: var(--color-primary-2);
 }

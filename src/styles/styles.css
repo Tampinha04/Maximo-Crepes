@@ -9,6 +9,7 @@
 @import url("historia.css");
 @import url("rodape.css");
 @import url("eventos-cta.css");
+@import url("cookies.css");
 
 :root {
   --header-offset: 120px;
