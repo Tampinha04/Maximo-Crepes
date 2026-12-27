@@ -49,10 +49,7 @@
         const res = await fetch(
           `${cfg.SUPABASE_URL}/rest/v1/eventos?select=*&order=data.asc`,
           {
-            headers: {
-              apikey: cfg.SUPABASE_ANON_KEY,
-              Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY,
-            },
+            headers: { apikey: cfg.SUPABASE_ANON_KEY },
           }
         );
         if (res.ok) return await res.json();

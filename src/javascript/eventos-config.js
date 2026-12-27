@@ -4,11 +4,14 @@
    Preencha as duas variáveis abaixo com os dados do SEU projeto Supabase:
 
      1. Acesse  https://supabase.com  e crie um projeto (grátis).
-     2. No painel: Project Settings > API
+     2. No painel: Project Settings > API Keys
         - "Project URL"        -> cole em SUPABASE_URL
-        - "anon public" key    -> cole em SUPABASE_ANON_KEY
-     3. Rode o arquivo  supabase-schema.sql  no SQL Editor do Supabase.
-     4. Crie o usuário admin em  Authentication > Users > Add user.
+        - "Publishable key"    -> cole em SUPABASE_ANON_KEY
+        A chave "secret" nunca pode vir para este arquivo.
+     3. Rode os arquivos  supabase-schema.sql  e  supabase-feedback.sql  no
+        SQL Editor do Supabase.
+     4. Crie o usuário admin em  Authentication > Users > Add user  e ponha
+        ele na lista da equipe (comando no topo do supabase-schema.sql).
 
    ENQUANTO os campos estiverem com "COLE_AQUI...", o site funciona em
    MODO DEMONSTRAÇÃO: os dados ficam salvos só no seu navegador
@@ -16,7 +19,6 @@
    ===================================================================== */
 
 window.MAXIMO_SUPABASE = {
-  SUPABASE_URL: "https://xaxwmjahqruineqvkecq.supabase.co",
-  SUPABASE_ANON_KEY:
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InhheHdtamFocXJ1aW5lcXZrZWNxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODcwNjk5NjIsImV4cCI6MjEwMjY0NTk2Mn0.WPWcPTJQYGzLptLmjKfmxGRGpXnBtdkiokpXV6k1bYI",
+  SUPABASE_URL: "https://rowvnuadituyjcfgmqbb.supabase.co",
+  SUPABASE_ANON_KEY: "sb_publishable_gkql2sypOS2PbVuBZzWTIA_9RlhavuV",
 };

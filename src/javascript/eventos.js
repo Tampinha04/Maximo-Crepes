@@ -38,7 +38,11 @@
 
   /* ---- Dados de exemplo usados apenas no modo demonstração ---------- */
   const today = new Date();
-  const iso = (d) => d.toISOString().slice(0, 10);
+  // Data local: toISOString usa o horário de Londres e viraria o dia às 21h.
+  const iso = (d) =>
+    [d.getFullYear(), d.getMonth() + 1, d.getDate()]
+      .map((n) => String(n).padStart(2, "0"))
+      .join("-");
   const demoSeed = {
     eventos: [
       {
@@ -389,7 +393,7 @@
         <article class="evt-event-card">
           <div class="evt-event-card__time">
             <i class="fa-solid fa-clock" aria-hidden="true"></i>
-            ${esc(e.hora || "A definir")}
+            ${esc(e.hora ? String(e.hora).slice(0, 5) : "A definir")}
           </div>
           <div class="evt-event-card__body">
             <h4>${esc(e.titulo)}</h4>
