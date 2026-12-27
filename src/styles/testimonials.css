@@ -663,6 +663,44 @@ body[data-theme='dark'] .testimonial-card-header-surface {
   content: none;
 }
 
+.testimonial-avatar img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.testimonial-identity a {
+  text-decoration: none;
+}
+
+.testimonial-identity a:hover {
+  text-decoration: underline;
+}
+
+/* Nome exigido pelo Google: sem negrito e em cor neutra */
+.testimonial-maps {
+  font-size: 0.88rem;
+  font-weight: 400;
+  color: #5e5e5e;
+  white-space: nowrap;
+}
+
+body[data-theme='dark'] .testimonial-maps {
+  color: #ffffff;
+}
+
+.testimonial-source a {
+  margin-left: auto;
+  text-underline-offset: 3px;
+}
+
+.google-card-aviso {
+  font-size: 0.78rem;
+  line-height: 1.5;
+  color: var(--color-neutral-2);
+}
+
 body[data-theme='dark'] .testimonial-avatar {
   background-color: #c1c1c1;
 }

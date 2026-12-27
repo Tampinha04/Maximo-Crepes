@@ -21,7 +21,7 @@
 window.MAXIMO_SUPABASE = {
   SUPABASE_URL: "https://rowvnuadituyjcfgmqbb.supabase.co",
   SUPABASE_ANON_KEY: "sb_publishable_gkql2sypOS2PbVuBZzWTIA_9RlhavuV",
-  // Mude para true depois de instalar a função google-reviews
-  // (passo a passo em GOOGLE-AVALIACOES-SETUP.md).
-  AVALIACOES_GOOGLE: false,
+  // true = nota e avaliações do Google ao vivo; false = as fixas do index.html
+  // (como funciona: GOOGLE-AVALIACOES-SETUP.md).
+  AVALIACOES_GOOGLE: true,
 };
