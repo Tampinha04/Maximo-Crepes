@@ -95,7 +95,7 @@
             </div>
             <span class="sr-only">Ativar modo escuro</span>
           </button>
-          <a href="#crepes-salgados" class="btn-default desktop-only" data-pedido-start>Peça aqui</a>
+          <a href="#mais-pedidos" class="btn-default desktop-only" data-pedido-start>Peça aqui</a>
         </div>
         <button id="mobile_btn" aria-label="Abrir menu de navegação">
           <i class="fa-solid fa-bars"></i>
@@ -105,6 +105,7 @@
       <div id="mobile_menu" aria-hidden="true">
         <ul id="mobile_nav_list">
           <li class="nav-item"><a href="#cardapio-hero">Topo</a></li>
+          <li class="nav-item"><a href="#mais-pedidos">Mais pedidos</a></li>
           <li class="nav-item"><a href="#crepes-salgados">Crepes salgados</a></li>
           <li class="nav-item"><a href="#crepes-especiais">Crepes especiais</a></li>
           <li class="nav-item"><a href="#crepes-vegetarianos">Crepes vegetarianos</a></li>
@@ -127,82 +128,76 @@
           </div>
           <span class="sr-only">Ativar modo escuro</span>
         </button>
-        <a href="#crepes-salgados" class="btn-default mobile-only" data-pedido-start>Peça aqui</a>
+        <a href="#mais-pedidos" class="btn-default mobile-only" data-pedido-start>Peça aqui</a>
       </div>
     </header>
     <main>
       <section id="cardapio-hero" class="menu-hero">
         <div class="menu-hero__content">
-          <div class="menu-hero__status">
-            <span class="menu-hero__status-pill menu-hero__status-pill--horario" data-horario-pill hidden></span>
-          </div>
-          <h1>Cardápio <span class="title-neon">Máximo</span> Crepes</h1>
+          <span class="menu-hero__status" data-horario-pill hidden></span>
+          <h1>Cardápio <span class="menu-hero__selo">Máximo</span> Crepes</h1>
           <p>Tudo feito na hora. Monte seu pedido aqui e finalize no WhatsApp.</p>
+          <ul class="menu-hero__fatos">
+            <li><i class="fa-solid fa-clock" aria-hidden="true"></i>Pronto em cerca de 7 minutos</li>
+            <li><i class="fa-solid fa-location-dot" aria-hidden="true"></i><a href="../index.html#mapa">SQN 306, Asa Norte</a></li>
+          </ul>
         </div>
-        <div class="menu-hero__media">
-          <div class="menu-hero__photo-shell">
-            <img src="images/imagem-chamativa.webp" alt="Crepe e hambúrguer artesanal do Máximo Crepes" loading="lazy" decoding="async" width="1080" height="1080" />
-          </div>
-        </div>
-        <div class="menu-hero__actions">
-          <a href="#crepes-salgados" class="btn-default" data-pedido-start>
-            <i class="fa-solid fa-bag-shopping" aria-hidden="true"></i>
-            Montar meu pedido
-          </a>
-          <a href="../index.html#mapa" class="menu-hero__link">Ver endereço</a>
-        </div>
-        <div class="menu-hero__media-badges">
-          <div class="media-badge">
-            <i class="fa-solid fa-fire" aria-hidden="true"></i>
-            <div>
-              <strong>Favorito da casa</strong>
-              <span>Crepe do Papai</span>
-            </div>
-          </div>
-          <div class="media-badge">
-            <i class="fa-solid fa-clock" aria-hidden="true"></i>
-            <div>
-              <strong>Preparado na hora</strong>
-              <span>Em média 7 minutos</span>
-            </div>
+        <div class="menu-hero__food">
+          <div class="hero-food">
+            <img
+              class="hero-food__img"
+              src="images/hero-crepe-burger.webp"
+              data-ingredientes="images/hero-ingredientes.webp"
+              alt="Crepe recheado do Máximo Crepes com queijo derretido puxando até um burger artesanal"
+              width="1300"
+              height="1245"
+              decoding="async"
+              fetchpriority="high"
+            />
           </div>
         </div>
       </section>
 
-      <div class="hero-marquee" aria-hidden="true">
-        <div class="hero-marquee__track">
-          <span>Crepes salgados</span><span class="marquee-neon">✦</span><span>Crepes especiais</span><span class="marquee-neon">✦</span><span>Vegetarianos</span><span class="marquee-neon">✦</span><span>Crepes doces</span><span class="marquee-neon">✦</span><span>Burgers artesanais</span><span class="marquee-neon">✦</span><span>Bebidas geladas</span><span class="marquee-neon">✦</span><span>Crepes salgados</span><span class="marquee-neon">✦</span><span>Crepes especiais</span><span class="marquee-neon">✦</span><span>Vegetarianos</span><span class="marquee-neon">✦</span><span>Crepes doces</span><span class="marquee-neon">✦</span><span>Burgers artesanais</span><span class="marquee-neon">✦</span><span>Bebidas geladas</span><span class="marquee-neon">✦</span>
-        </div>
+      <div class="menu-barra">
+        <form class="menu-busca" role="search">
+          <button type="button" data-busca-abrir aria-label="Buscar no cardápio">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+          </button>
+          <input type="search" placeholder="Buscar no cardápio" aria-label="Buscar no cardápio" autocomplete="off" enterkeyhint="search" />
+          <button type="button" data-busca-limpar aria-label="Fechar busca" hidden>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </form>
+        <nav class="menu-tabs" aria-label="Categorias do cardápio">
+          <button type="button" class="menu-tab" data-target="#mais-pedidos">Mais pedidos</button>
+          <button type="button" class="menu-tab" data-target="#crepes-salgados">Salgados</button>
+          <button type="button" class="menu-tab" data-target="#crepes-especiais">Especiais</button>
+          <button type="button" class="menu-tab" data-target="#crepes-vegetarianos">Vegetarianos</button>
+          <button type="button" class="menu-tab" data-target="#crepes-doces">Doces</button>
+          <button type="button" class="menu-tab" data-target="#hamburgueres-tradicionais">Burgers</button>
+          <button type="button" class="menu-tab" data-target="#hamburgueres-artesanais">Burgers artesanais</button>
+          <button type="button" class="menu-tab" data-target="#bebidas">Bebidas</button>
+        </nav>
       </div>
 
-      <nav class="menu-tabs menu-tabs--floating" aria-label="Categorias do cardápio">
-        <button
-          type="button"
-          class="menu-tabs__toggle"
-          aria-expanded="false"
-          aria-controls="menu-tabs-panel"
-        >
-          <span class="menu-tabs__toggle-label">Explorar categorias</span>
-          <i class="fa-solid fa-bars" aria-hidden="true"></i>
-        </button>
-        <div class="menu-tabs__overlay" hidden></div>
-                        <div
-          id="menu-tabs-panel"
-          class="menu-tabs__panel"
-          role="group"
-          aria-label="Categorias disponíveis"
-        >
-          <button type="button" class="menu-tab active" data-target="#crepes-salgados">Crepes salgados</button>
-          <button type="button" class="menu-tab" data-target="#crepes-especiais">Crepes especiais</button>
-          <button type="button" class="menu-tab" data-target="#crepes-vegetarianos">Crepes vegetarianos</button>
-          <button type="button" class="menu-tab" data-target="#crepes-doces">Crepes doces</button>
-          <button type="button" class="menu-tab" data-target="#hamburgueres-tradicionais">Hambúrgueres tradicionais</button>
-          <button type="button" class="menu-tab" data-target="#hamburgueres-artesanais">Hambúrgueres artesanais</button>
-          <button type="button" class="menu-tab" data-target="#bebidas">Bebidas</button>
-        </div>
-      </nav>
+      <section id="menu-principal" class="menu-sections">
+        <p class="menu-resultado" role="status"></p>
 
-                  <section id="menu-principal" class="menu-sections">
+        <!-- Os produtos deste quadro ficam em javascript/pedido-config.js (maisPedidos) -->
+        <section id="mais-pedidos" class="menu-category" hidden>
+          <header class="menu-category__header menu-top__cabeca">
+            <div>
+              <h2>Mais pedidos</h2>
+              <p>Na dúvida, comece por um destes.</p>
+            </div>
+            <div class="menu-top__setas">
+              <button type="button" data-mover="-1" aria-label="Ver anteriores"><i class="fa-solid fa-chevron-left" aria-hidden="true"></i></button>
+              <button type="button" data-mover="1" aria-label="Ver próximos"><i class="fa-solid fa-chevron-right" aria-hidden="true"></i></button>
+            </div>
+          </header>
+          <ul class="menu-top__lista"></ul>
+        </section>
+
         <section id="crepes-salgados" class="menu-category">
           <header class="menu-category__header">
             <h2>Crepes salgados</h2>
@@ -577,7 +572,8 @@
         <section id="crepes-doces" class="menu-category">
           <header class="menu-category__header">
             <h2>Crepes doces</h2>
-            <p>Combinações doces para fechar o pedido com chave de ouro. O chocolate dos nossos crepes é creme de avelã: se você tem alergia, avise no pedido.</p>
+            <p>Combinações doces para fechar o pedido com chave de ouro.</p>
+            <p class="menu-category__aviso"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span>O chocolate dos nossos crepes é creme de avelã: se você tem alergia, avise no pedido.</span></p>
           </header>
           <div class="menu-grid">
             <article class="menu-card" data-anota-sync="true">
@@ -972,6 +968,8 @@
     <script defer src="javascript/horario.js"></script>
     <script defer src="javascript/pedido-config.js"></script>
     <script defer src="javascript/pedido.js"></script>
+    <script defer src="javascript/cardapio-busca.js"></script>
+    <script defer src="javascript/hero-animado.js"></script>
     <script defer src="javascript/script.js"></script>
   </body>
 </html>

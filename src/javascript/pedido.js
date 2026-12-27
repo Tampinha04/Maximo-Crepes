@@ -247,12 +247,14 @@
         const footer = card.querySelector('.menu-card__footer');
         if (!titleEl || !priceEl || !footer || card.querySelector('.menu-card__add')) return;
 
-        const img = card.querySelector('.menu-card__media img');
+        const media = card.querySelector('.menu-card__media');
+        const img = media ? media.querySelector('img') : null;
         const product = {
           nome: titleCase(titleEl.textContent),
           descricao: (card.querySelector('.menu-card__description') || {}).textContent || '',
           preco: parsePrice(priceEl.textContent),
           imagem: img ? img.getAttribute('src') : '',
+          semFoto: !img || media.classList.contains('menu-card__media--arte'),
           secao: section.id,
           secaoNome: (section.querySelector('.menu-category__header h2') || {}).textContent || '',
         };
@@ -264,15 +266,67 @@
         button.className = 'menu-card__add';
         button.innerHTML = '<i class="fa-solid fa-plus" aria-hidden="true"></i> Adicionar';
         button.setAttribute('aria-label', 'Adicionar ' + product.nome + ' ao pedido');
-        button.addEventListener('click', () => openProduct(product));
         footer.appendChild(button);
 
-        if (img) {
-          img.closest('.menu-card__media').classList.add('is-clickable');
-          img.closest('.menu-card__media').addEventListener('click', () => openProduct(product));
-        }
+        // O cartão inteiro abre o produto; o clique no botão também chega aqui.
+        card.addEventListener('click', () => {
+          button.focus({ preventScroll: true });
+          openProduct(product);
+        });
       });
     });
+  }
+
+  // Foto para miniaturas: a arte "tentamos tirar foto" não dá para ler pequena.
+  function thumb(product) {
+    if (!product.semFoto) return product.imagem;
+    return 'images/' + (product.secao.startsWith('hamburgueres') ? 'burger' : 'crepe') + '-icon.svg';
+  }
+
+  function lineImage(item) {
+    const product = item.tipo === 'lanche' && products.get(slugify(item.nome));
+    return product ? thumb(product) : item.imagem;
+  }
+
+  // ---------- Mais pedidos ----------
+
+  function renderTopProducts() {
+    const section = document.querySelector('#mais-pedidos');
+    if (!section) return;
+    const list = section.querySelector('.menu-top__lista');
+    const top = (config.maisPedidos || []).map((name) => products.get(slugify(name))).filter(Boolean);
+    if (!top.length) return;
+
+    list.innerHTML = top
+      .map(
+        (product) => `
+        <li><button type="button" class="top-card" data-produto="${slugify(product.nome)}">
+          <span class="top-card__foto${product.semFoto ? ' top-card__foto--icone' : ''}"><img src="${escapeHtml(thumb(product))}" alt="" loading="lazy" decoding="async" /></span>
+          <strong>${escapeHtml(product.nome)}</strong>
+          <span class="top-card__pe">${formatMoney(product.preco)}<span class="top-card__mais" aria-hidden="true"><i class="fa-solid fa-plus"></i></span></span>
+        </button></li>`
+      )
+      .join('');
+    list.addEventListener('click', (event) => {
+      const card = event.target.closest('[data-produto]');
+      if (card) openProduct(products.get(card.dataset.produto));
+    });
+    section.hidden = false;
+
+    // Setas do computador
+    const arrows = Array.from(section.querySelectorAll('[data-mover]'));
+    const refreshArrows = () => {
+      arrows[0].disabled = list.scrollLeft < 4;
+      arrows[1].disabled = list.scrollLeft > list.scrollWidth - list.clientWidth - 4;
+    };
+    arrows.forEach((arrow) =>
+      arrow.addEventListener('click', () =>
+        list.scrollBy({ left: Number(arrow.dataset.mover) * list.clientWidth * 0.8, behavior: 'smooth' })
+      )
+    );
+    list.addEventListener('scroll', refreshArrows, { passive: true });
+    window.addEventListener('resize', refreshArrows);
+    refreshArrows();
   }
 
   function openProduct(product) {
@@ -414,8 +468,9 @@
     grid.innerHTML = config.bebidas
       .map(
         (size) => `
-        <article class="menu-card menu-card--drink">
-          <figure class="menu-card__media menu-card__media--drink is-clickable" data-drink="${escapeHtml(size.id)}">
+        <article class="menu-card" data-drink="${escapeHtml(size.id)}"
+          data-busca="${escapeHtml('bebida refrigerante ' + size.opcoes.map((option) => option.nome).join(' '))}">
+          <figure class="menu-card__media menu-card__media--drink">
             ${
               size.imagem
                 ? `<img src="${escapeHtml(size.imagem)}" alt="Bebida tamanho ${escapeHtml(size.nome)}" loading="lazy" decoding="async" />`
@@ -429,7 +484,7 @@
             <p class="menu-card__description">${escapeHtml(size.detalhe)}</p>
             <div class="menu-card__footer">
               <span class="menu-card__price">${formatMoney(size.preco)}</span>
-              <button type="button" class="menu-card__add" data-drink="${escapeHtml(size.id)}" aria-label="Escolher bebida ${escapeHtml(size.nome)}">
+              <button type="button" class="menu-card__add" aria-label="Escolher bebida ${escapeHtml(size.nome)}">
                 <i class="fa-solid fa-plus" aria-hidden="true"></i> Escolher
               </button>
             </div>
@@ -439,9 +494,27 @@
       .join('');
 
     grid.addEventListener('click', (event) => {
-      const trigger = event.target.closest('[data-drink]');
-      if (trigger) openDrinks(trigger.dataset.drink);
+      const card = event.target.closest('[data-drink]');
+      if (!card) return;
+      card.querySelector('.menu-card__add').focus({ preventScroll: true });
+      openDrinks(card.dataset.drink);
     });
+  }
+
+  function drinkItem(size, choice, qtd) {
+    const ask = choice === config.bebidaPerguntar;
+    const option = size.opcoes.find((entry) => entry.nome === choice);
+    return {
+      tipo: 'bebida',
+      nome: 'Bebida ' + size.nome + ' (' + size.detalhe + ')',
+      preco: size.preco,
+      imagem: (option && option.imagem) || size.imagem,
+      bebida: ask ? '' : choice,
+      perguntar: ask,
+      adicionais: [],
+      obs: '',
+      qtd,
+    };
   }
 
   function openDrinks(initialSizeId) {
@@ -550,19 +623,7 @@
       }
 
       if (event.target.closest('[data-confirm]') && choice) {
-        const ask = choice === config.bebidaPerguntar;
-        const option = size.opcoes.find((entry) => entry.nome === choice);
-        addToCart({
-          tipo: 'bebida',
-          nome: 'Bebida ' + size.nome + ' (' + size.detalhe + ')',
-          preco: size.preco,
-          imagem: (option && option.imagem) || size.imagem,
-          bebida: ask ? '' : choice,
-          perguntar: ask,
-          adicionais: [],
-          obs: '',
-          qtd,
-        });
+        addToCart(drinkItem(size, choice, qtd));
         closeLayer(itemLayer);
       }
     };
@@ -635,6 +696,52 @@
     return lines;
   }
 
+  // Só sugere o que falta: bebida se não tem bebida, doce se não tem doce.
+  function suggestions() {
+    const names = config.sugestoes || {};
+    const list = [];
+    if (!cart.some((item) => item.tipo === 'bebida')) {
+      (names.bebidas || []).forEach((name) => {
+        const size = config.bebidas.find((entry) => entry.opcoes.some((option) => option.nome === name));
+        if (size) list.push({ nome: name, foto: drinkItem(size, name, 1).imagem, item: drinkItem(size, name, 1), bebida: true });
+      });
+    }
+    const isSweet = (item) => (products.get(slugify(item.nome)) || {}).secao === 'crepes-doces';
+    if (!cart.some(isSweet)) {
+      (names.doces || []).forEach((name) => {
+        const product = products.get(slugify(name));
+        if (!product) return;
+        const item = { tipo: 'lanche', nome: product.nome, preco: product.preco, imagem: product.imagem, adicionais: [], obs: '', qtd: 1 };
+        list.push({ nome: product.nome, foto: thumb(product), item, avela: /avelã/i.test(product.descricao) });
+      });
+    }
+    return list;
+  }
+
+  function suggestionsHtml() {
+    const list = suggestions();
+    if (!list.length) return '';
+    const drink = list.some((entry) => entry.bebida);
+    const sweet = list.some((entry) => !entry.bebida);
+    const title = drink && sweet ? 'Vai uma bebida ou um doce?' : drink ? 'Vai uma bebida?' : 'Que tal um doce para fechar?';
+    return `
+      <section class="pedido-sugestoes" aria-label="Sugestões">
+        <h3>${title}</h3>
+        <ul>
+          ${list
+            .map(
+              (entry) => `
+            <li><button type="button" data-sugestao="${escapeHtml(entry.nome)}" aria-label="Adicionar ${escapeHtml(entry.nome)}${entry.avela ? ', com creme de avelã' : ''}, ${formatMoney(entry.item.preco)}">
+              <img src="${escapeHtml(entry.foto)}" alt="" class="${entry.bebida ? 'is-bebida' : ''}" />
+              <span><strong>${escapeHtml(entry.nome)}</strong>${entry.avela ? '<small>com creme de avelã</small>' : ''}${formatMoney(entry.item.preco)}</span>
+              <i class="fa-solid fa-plus" aria-hidden="true"></i>
+            </button></li>`
+            )
+            .join('')}
+        </ul>
+      </section>`;
+  }
+
   function renderCart() {
     if (!cart.length) {
       cartContent.innerHTML = `
@@ -661,7 +768,7 @@
           .map(
             (item, index) => `
           <li class="pedido-line">
-            ${item.imagem ? `<img class="pedido-line__thumb" src="${escapeHtml(item.imagem)}" alt="" />` : '<span class="pedido-line__thumb pedido-line__thumb--icon"><i class="fa-solid fa-glass-water" aria-hidden="true"></i></span>'}
+            ${item.imagem ? `<img class="pedido-line__thumb" src="${escapeHtml(lineImage(item))}" alt="" />` : '<span class="pedido-line__thumb pedido-line__thumb--icon"><i class="fa-solid fa-glass-water" aria-hidden="true"></i></span>'}
             <div class="pedido-line__info">
               <strong>${escapeHtml(item.nome)}</strong>
               ${describeItem(item).map((line) => `<small>${escapeHtml(line)}</small>`).join('')}
@@ -679,6 +786,8 @@
           )
           .join('')}
       </ul>
+
+      ${suggestionsHtml()}
 
       <form class="pedido-form" novalidate>
         <h3>Seus dados</h3>
@@ -857,6 +966,18 @@
     saveJson(CUSTOMER_KEY, customer);
     return customer;
   }
+
+  cartContent.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-sugestao]');
+    if (!button) return;
+    const chosen = suggestions().find((entry) => entry.nome === button.dataset.sugestao);
+    if (!chosen) return;
+    readCustomer();
+    addToCart(chosen.item);
+    renderCart();
+    const next = cartContent.querySelector('[data-sugestao]') || cartLayer.querySelector('.pedido-close');
+    next.focus({ preventScroll: true });
+  });
 
   cartContent.addEventListener('click', (event) => {
     const qtyButton = event.target.closest('[data-line-qty]');
@@ -1156,6 +1277,7 @@
   }
 
   enhanceMenuCards();
+  renderTopProducts();
   openProductFromUrl();
   renderDrinkSection();
   updateFab(false);

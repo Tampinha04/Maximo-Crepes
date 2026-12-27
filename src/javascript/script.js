@@ -15,10 +15,7 @@ $(document).ready(function () {
 
   const $menuTabs = $('.menu-tab');
   const $menuCategories = $('.menu-category');
-  const $menuTabsContainer = $('.menu-tabs');
-  const $menuTabsPanel = $('.menu-tabs__panel');
-  const $menuTabsToggle = $('.menu-tabs__toggle');
-  const $menuTabsOverlay = $('.menu-tabs__overlay');
+  const $menuBar = $('.menu-barra'); // busca + categorias, fixa no topo do cardápio
   let currentActiveMenuTab = null;
   let lastScrollY = window.pageYOffset || document.documentElement.scrollTop || 0;
 
@@ -30,9 +27,6 @@ $(document).ready(function () {
 
   const reduceMotionQuery = window.matchMedia
     ? window.matchMedia('(prefers-reduced-motion: reduce)')
-    : null;
-  const mobileTabsQuery = window.matchMedia
-    ? window.matchMedia('(max-width: 768px)')
     : null;
 
   // ---------- Navegação e botões ----------
@@ -115,33 +109,23 @@ $(document).ready(function () {
     $menuButton.toggleClass('hidden', !isVisible);
   }
 
-  function getMenuCategoryOffset() {
-    const rawValue = window
-      .getComputedStyle(document.documentElement)
-      .getPropertyValue('--menu-category-offset');
-    const numericValue = parseInt(rawValue, 10);
-    return Number.isNaN(numericValue) ? 120 : numericValue;
+  // Altura coberta pela barra de categorias. Ao subir a página, o cabeçalho volta
+  // e a barra fica embaixo dele; ao descer, ela encosta no topo.
+  function getMenuBarBottom(goingUp) {
+    const barHeight = $menuBar.outerHeight() || 0;
+    return goingUp ? ($header.outerHeight() || 0) - 4 + barHeight : 8 + barHeight;
   }
 
-  // Mede o que fica fixo no topo (menu de categorias no celular, cabeçalho no
-  // computador) para o título da seção parar logo abaixo. O CSS usa o mesmo valor.
   function syncMenuCategoryOffset() {
-    if (!$menuTabsContainer.length || $menuTabsContainer.hasClass('is-open')) return;
-    const tabs = $menuTabsContainer[0];
-    const tabsStyle = window.getComputedStyle(tabs);
-    const fixedHeight =
-      tabsStyle.position === 'sticky'
-        ? (parseInt(tabsStyle.top, 10) || 0) + tabs.offsetHeight
-        : $header.outerHeight() || 0;
-    rootElement.style.setProperty('--menu-category-offset', `${Math.ceil(fixedHeight) + 16}px`);
+    if (!$menuBar.length) return;
+    rootElement.style.setProperty('--menu-category-offset', `${Math.ceil(getMenuBarBottom(false)) + 16}px`);
   }
 
   function scrollToCategory($section) {
-    // Fecha a lista antes de medir: aberta, ela empurra as seções para baixo.
-    closeMenuTabs();
-    syncMenuCategoryOffset();
+    const top = $section.offset().top;
+    const goingUp = top < $(window).scrollTop() + getMenuBarBottom(false);
     window.scrollTo({
-      top: Math.max(0, $section.offset().top - getMenuCategoryOffset()),
+      top: Math.max(0, top - getMenuBarBottom(goingUp) - 16),
       behavior: reduceMotionQuery && reduceMotionQuery.matches ? 'auto' : 'smooth',
     });
   }
@@ -154,58 +138,11 @@ $(document).ready(function () {
     });
   }
 
-  // ---------- Abas do cardápio (tabs/dropdown) ----------
-  function isDropdownTabsMode() {
-    if (!$menuTabsToggle.length) return false;
-    if (mobileTabsQuery && typeof mobileTabsQuery.matches === 'boolean') {
-      return mobileTabsQuery.matches;
-    }
-    return $menuTabsToggle.is(':visible');
-  }
-
-  function setMenuTabsOpenState(isOpen) {
-    if (!$menuTabsContainer.length || !$menuTabsToggle.length) return;
-
-    const shouldOpen = Boolean(isOpen) && isDropdownTabsMode();
-
-    $menuTabsContainer.toggleClass('is-open', shouldOpen);
-    $menuTabsToggle.attr('aria-expanded', shouldOpen);
-
-    if ($menuTabsPanel.length) {
-      if (isDropdownTabsMode()) {
-        $menuTabsPanel.attr('aria-hidden', !shouldOpen);
-      } else {
-        $menuTabsPanel.removeAttr('aria-hidden');
-      }
-    }
-
-    if ($menuTabsOverlay.length) {
-      if (shouldOpen) {
-        $menuTabsOverlay.removeAttr('hidden');
-      } else {
-        $menuTabsOverlay.attr('hidden', 'hidden');
-      }
-    }
-  }
-
-  function openMenuTabs()  { setMenuTabsOpenState(true);  }
-  function closeMenuTabs() { setMenuTabsOpenState(false); }
-
-  function toggleMenuTabs() {
-    if (!$menuTabsContainer.length || !$menuTabsToggle.length || !isDropdownTabsMode()) return;
-    setMenuTabsOpenState(!$menuTabsContainer.hasClass('is-open'));
-  }
-
+  // ---------- Abas do cardápio ----------
   function centerMenuTab($tab) {
     if (!$tab || !$tab.length) return;
 
-    const $scrollContainer = $tab.closest('.menu-tabs__panel').length
-      ? $tab.closest('.menu-tabs__panel')
-      : $tab.closest('.menu-tabs');
-
-    if (!$scrollContainer.length) return;
-
-    const container = $scrollContainer[0];
+    const container = $tab.closest('.menu-tabs')[0];
     if (!container || container.scrollWidth <= container.clientWidth) return;
 
     const tab = $tab[0];
@@ -227,22 +164,19 @@ $(document).ready(function () {
       return;
     }
 
-    if (!shouldReduceMotion && typeof $scrollContainer.stop === 'function' && typeof $scrollContainer.animate === 'function') {
-      $scrollContainer.stop(true, false).animate({ scrollLeft: nextScrollLeft }, 240);
-      return;
-    }
-
     container.scrollLeft = nextScrollLeft;
   }
 
   function setActiveMenuTab() {
     if (!$menuTabs.length || !$menuCategories.length) return null;
 
-    const scrollPosition = $(window).scrollTop() + getMenuCategoryOffset() + 2;
+    const barBottom = $menuBar.length ? $menuBar[0].getBoundingClientRect().bottom : 0;
+    const scrollPosition = $(window).scrollTop() + barBottom + 32;
     let activeId = null;
 
     for (let i = $menuCategories.length - 1; i >= 0; i -= 1) {
       const $category = $($menuCategories[i]);
+      if ($category[0].hidden) continue;
       const categoryTop = $category.offset().top;
       if (scrollPosition >= categoryTop) {
         activeId = $category.attr('id');
@@ -405,24 +339,23 @@ $(document).ready(function () {
   $menuTabs.on('click', function () {
     const $tab = $(this);
     const target = $tab.data('target');
-    const usingDropdown = isDropdownTabsMode();
-    if (!target) return;
-
     const $targetSection = $(target);
-    const targetId = typeof target === 'string' ? target.replace('#', '') : null;
+    if (!$targetSection.length) return;
 
-    if ($targetSection.length) {
-      scrollToCategory($targetSection);
-    }
-
+    scrollToCategory($targetSection);
     $menuTabs.removeClass('active');
     $tab.addClass('active');
-    currentActiveMenuTab = targetId;
+    currentActiveMenuTab = target.replace('#', '');
     centerMenuTab($tab);
+  });
 
-    if (usingDropdown && $menuTabsToggle.length) {
-      $menuTabsToggle[0].focus({ preventScroll: true });
-    }
+  // "Peça aqui": começa pelos mais pedidos (com itens no carrinho, pedido.js abre o carrinho).
+  $('[data-pedido-start]').on('click', function (event) {
+    const $target = $(this.hash || null);
+    if (event.isDefaultPrevented() || !$target.hasClass('menu-category')) return;
+    event.preventDefault();
+    closeMobileMenu();
+    scrollToCategory($target);
   });
 
   // ---------- Eventos de janela (com rAF-throttle leve) ----------
@@ -444,33 +377,14 @@ $(document).ready(function () {
 
   $(window).on('resize orientationchange', function () {
     setHeaderOffset();
-    setMenuTabsOpenState(false);
     syncMenuCategoryOffset();
     setActiveMenuTab();
   });
 
-  if ($menuTabsToggle.length) {
-    $menuTabsToggle.on('click', function (event) {
-      event.preventDefault();
-      toggleMenuTabs();
-    });
-  }
-
-  if ($menuTabsOverlay.length) {
-    $menuTabsOverlay.on('click', function () {
-      closeMenuTabs();
-    });
-  }
-
-  $(document).on('keydown', function (event) {
-    if (event.key === 'Escape' && $menuTabsContainer.hasClass('is-open') && isDropdownTabsMode()) {
-      closeMenuTabs();
-      if ($menuTabsToggle.length) $menuTabsToggle.trigger('focus');
-    }
-  });
+  // A barra termina de se mover depois da rolagem: confere a categoria de novo.
+  $menuBar.on('transitionend', setActiveMenuTab);
 
   // ---------- Estado inicial ----------
-  setMenuTabsOpenState(false);
   setActiveNavigation();
   toggleMenuButtonVisibility();
   setHeaderOffset();
@@ -490,7 +404,7 @@ $(document).ready(function () {
   // Reveal on scroll (qualquer dispositivo)
   if (!reduceMotion && 'IntersectionObserver' in window) {
     const revealTargets = document.querySelectorAll(
-      '.menu-card, .menu-category__header, .dish, .menu-header-copy, .testimonial-card, .testimonials-content, .localizacao-info, .localizacao-mapa, .comunidade-content, .comunidade-highlight, .sobre-imagem, .sobre-texto'
+      '.dish, .menu-header-copy, .testimonial-card, .testimonials-content, .localizacao-info, .localizacao-mapa, .comunidade-content, .comunidade-highlight, .sobre-imagem, .sobre-texto'
     );
     if (revealTargets.length) {
       const revealObserver = new IntersectionObserver(function (entries) {
@@ -573,25 +487,6 @@ $(document).ready(function () {
       card.style.setProperty('--tilt-y', '0deg');
     });
   });
-
-  // Tilt 3D da foto do hero do cardápio
-  const menuHero = document.querySelector('.menu-hero');
-  const menuHeroShell = document.querySelector('.menu-hero__photo-shell');
-
-  if (menuHero && menuHeroShell) {
-    menuHero.addEventListener('mousemove', function (event) {
-      const rect = menuHeroShell.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      const ratioX = (event.clientX - rect.left) / rect.width - 0.5;
-      const ratioY = (event.clientY - rect.top) / rect.height - 0.5;
-      menuHeroShell.style.transform =
-        'perspective(1000px) rotateY(' + (ratioX * 8).toFixed(2) + 'deg) rotateX(' + (ratioY * -6).toFixed(2) + 'deg)';
-    });
-
-    menuHero.addEventListener('mouseleave', function () {
-      menuHeroShell.style.transform = '';
-    });
-  }
 
   // Botões magnéticos em todos os CTAs
   document.querySelectorAll('.btn-default').forEach(function (button) {

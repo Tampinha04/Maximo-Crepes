@@ -127,5 +127,24 @@ window.MAXIMO_PEDIDO = {
   // Opção extra mostrada em todos os tamanhos: o atendente confirma no WhatsApp.
   bebidaPerguntar: "Quero saber quais estão disponíveis",
 
+  // Quadro "Mais pedidos", no começo do cardápio. Escreva o nome igual ao da lista.
+  maisPedidos: [
+    "Crepe do Papai",
+    "Máximo Burger",
+    "Morango com Chocolate",
+    "Crepe da Mamãe",
+    "X-Tudo",
+    "Frango com Catupiry",
+    "Banana com Chocolate",
+    "Bacon Supreme",
+    "X-Salada",
+  ],
+
+  // Sugestões no carrinho: a de bebida some quando já tem bebida, e a de doce também.
+  sugestoes: {
+    bebidas: ["Coca-Cola Original 310ml", "Guaraná Antarctica 350ml", "Coca-Cola 2L", "Água mineral sem gás"],
+    doces: ["Morango com Chocolate", "Banana com Chocolate"],
+  },
+
   pagamentos: ["Pix", "Cartão de crédito", "Cartão de débito", "Dinheiro"],
 };

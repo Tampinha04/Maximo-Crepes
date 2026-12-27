@@ -29,82 +29,16 @@ body.pedido-lock {
   overflow: hidden;
 }
 
-/* ---------- Botão "Adicionar" nos cards ---------- */
-
-.menu-card__footer {
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 10px;
-}
-
-.menu-card__add {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  padding: 12px 20px;
-  border-radius: 16px;
-  border: 1px solid var(--pd-accent);
-  background: transparent;
-  color: var(--pd-text);
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
-}
-
-.menu-card__add i {
-  color: var(--pd-accent);
-  transition: color 0.2s ease;
-}
-
-.menu-card__add:hover,
 .menu-card__add:focus-visible {
-  background: var(--pd-accent);
-  color: var(--pd-on-accent);
-  transform: translateY(-2px);
+  outline: 3px solid var(--pd-text);
+  outline-offset: 2px;
 }
 
-.menu-card__add:hover i,
-.menu-card__add:focus-visible i {
-  color: var(--pd-on-accent);
-}
-
-.menu-card__add:focus-visible,
 .pedido-sheet button:focus-visible,
 .pedido-sheet a:focus-visible,
 .pedido-fab:focus-visible {
   outline: 3px solid var(--pd-accent);
   outline-offset: 2px;
-}
-
-.menu-card__media.is-clickable {
-  cursor: pointer;
-}
-
-.menu-card__media--drink {
-  background: #ffffff;
-}
-
-.menu-card__media--drink img {
-  inset: 12%;
-  width: 76%;
-  height: 76%;
-  object-fit: contain;
-  transform: none;
-}
-
-.menu-card:hover .menu-card__media--drink img,
-.menu-card:focus-within .menu-card__media--drink img {
-  transform: scale(1.05);
-}
-
-.menu-card__drink-icon {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  font-size: 4rem;
-  color: var(--pd-accent);
 }
 
 /* ---------- Botão flutuante do carrinho ---------- */
@@ -838,6 +772,85 @@ body.cardapio-page[data-theme='dark'] .pedido-item__section {
 .pedido-line__price {
   font-weight: 800;
   font-variant-numeric: tabular-nums;
+}
+
+/* Sugestões de bebida e doce */
+.pedido-sugestoes {
+  margin: 4px 0 14px;
+  padding: 14px 0;
+  background: var(--pd-accent-soft);
+}
+
+.pedido-sugestoes h3 {
+  margin: 0 20px 10px;
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.pedido-sugestoes ul {
+  display: flex;
+  gap: 8px;
+  margin: 0;
+  padding: 0 20px 2px;
+  overflow-x: auto;
+  list-style: none;
+  scrollbar-width: none;
+}
+
+.pedido-sugestoes ul::-webkit-scrollbar {
+  display: none;
+}
+
+.pedido-sugestoes li {
+  display: flex;
+  flex: 0 0 236px;
+}
+
+.pedido-sugestoes button {
+  display: grid;
+  grid-template-columns: 48px 1fr 32px;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px;
+  border: 1px solid var(--pd-border);
+  border-radius: 16px;
+  background: var(--pd-surface);
+  color: var(--pd-text);
+  font: inherit;
+  font-size: 0.86rem;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pedido-sugestoes strong,
+.pedido-sugestoes small {
+  display: block;
+  margin-bottom: 2px;
+}
+
+.pedido-sugestoes img {
+  width: 48px;
+  height: 48px;
+  border-radius: 11px;
+  background: #ffffff;
+  object-fit: cover;
+}
+
+.pedido-sugestoes img.is-bebida {
+  padding: 4px;
+  object-fit: contain;
+}
+
+.pedido-sugestoes i {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--pd-accent);
+  color: var(--pd-on-accent);
 }
 
 .pedido-form {
