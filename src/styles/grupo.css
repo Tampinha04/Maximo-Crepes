@@ -1,0 +1,567 @@
+/* Celular do Clube Máximo: conversa simulada (javascript/grupo-animado.js) */
+
+.zap {
+  --zap-papel: #f0f5e4;
+  --zap-topo: #ffffff;
+  --zap-balao: #ffffff;
+  --zap-texto: #1d2419;
+  --zap-fraco: #66705d;
+  --zap-linha: #dfe6d0;
+  --zap-verde: #5b7d00;
+  --zap-desenho: 0.09;
+
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr); /* a largura não muda com as mensagens */
+  justify-items: center;
+  padding-inline: 16px;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+body[data-theme='dark'] .zap {
+  --zap-papel: #10150c;
+  --zap-topo: #1c2216;
+  --zap-balao: #262d1f;
+  --zap-texto: #eef3e6;
+  --zap-fraco: #a5b096;
+  --zap-linha: #3b4430;
+  --zap-verde: #b5e02a;
+  --zap-desenho: 0.07;
+}
+
+/* Fundo verde da marca, o mesmo do topo do site */
+.zap::before {
+  content: '';
+  position: absolute;
+  inset: 72px 0 48px;
+  z-index: -1;
+  border-radius: 28px;
+  background: radial-gradient(circle at 50% 40%, #a9d91a, #97c800 62%);
+}
+
+/* ---------- Aparelho ---------- */
+
+.zap-fone {
+  position: relative;
+  width: min(100%, 326px);
+  height: 668px;
+  padding: 9px;
+  border-radius: 50px;
+  background: #0c0e0a;
+  box-shadow:
+    inset 0 0 0 2px #3f443a,
+    0 0 0 1px #0c0e0a,
+    0 28px 50px rgba(19, 32, 10, 0.34);
+}
+
+.zap-fone::before,
+.zap-fone::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 5px;
+  border-radius: 3px;
+  background: #23271f;
+}
+
+.zap-fone::before {
+  right: -3px;
+  top: 178px;
+  height: 78px;
+}
+
+.zap-fone::after {
+  left: -3px;
+  top: 150px;
+  height: 48px;
+  box-shadow: 0 62px 0 #23271f;
+}
+
+.zap-tela {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 41px;
+  background: var(--zap-papel);
+  color: var(--zap-texto);
+  font-size: 13.5px;
+  line-height: 1.38;
+}
+
+.zap-status {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex: none;
+  height: 42px;
+  padding: 4px 24px 0 28px;
+  background: var(--zap-topo);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.zap-status::after {
+  content: '';
+  position: absolute;
+  top: 9px;
+  left: 50%;
+  width: 82px;
+  height: 24px;
+  border-radius: 999px;
+  background: #0c0e0a;
+  transform: translateX(-50%);
+}
+
+.zap-status i {
+  margin-left: 5px;
+  font-size: 11px;
+}
+
+.zap-topo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: none;
+  padding: 6px 14px 10px;
+  background: var(--zap-topo);
+  border-bottom: 1px solid var(--zap-linha);
+}
+
+.zap-topo > i {
+  color: var(--zap-verde);
+  font-size: 15px;
+}
+
+.zap-topo img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #1d1d1d;
+  object-fit: contain;
+}
+
+.zap-topo div {
+  min-width: 0;
+}
+
+.zap-topo strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.2;
+}
+
+.zap-topo span {
+  display: block;
+  overflow: hidden;
+  font-size: 12px;
+  color: var(--zap-fraco);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zap-topo span.is-digitando {
+  color: var(--zap-verde);
+}
+
+/* ---------- Conversa ---------- */
+
+.zap-conversa {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: flex-end; /* as mensagens novas empurram as antigas para cima */
+  min-height: 0;
+  overflow: hidden;
+}
+
+.zap-conversa::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../images/grupo-fundo.svg') 0 0 / 112px;
+  filter: grayscale(1);
+  opacity: var(--zap-desenho);
+}
+
+.zap-lista {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+  padding: 12px 12px 14px;
+  list-style: none;
+}
+
+.zap-dia {
+  align-self: center;
+  padding: 4px 12px;
+  border-radius: 8px;
+  background: var(--zap-balao);
+  color: var(--zap-fraco);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.zap-msg {
+  align-self: flex-start;
+  max-width: 94%;
+  transform-origin: 0 100%;
+}
+
+.zap-msg.tem-reacao {
+  margin-bottom: 14px;
+}
+
+.zap-balao {
+  position: relative;
+  min-width: 0;
+  padding: 6px 9px 7px;
+  border-radius: 14px 14px 14px 4px;
+  background: var(--zap-balao);
+  box-shadow: 0 1px 1px rgba(19, 32, 10, 0.12);
+}
+
+.zap-nome {
+  display: block;
+  color: var(--zap-verde);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.zap-nome small {
+  margin-left: 4px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(151, 200, 0, 0.2);
+  font-size: 10.5px;
+  font-weight: 600;
+}
+
+.zap-balao p {
+  margin: 0;
+  color: inherit;
+  overflow-wrap: break-word;
+}
+
+/* reserva o canto da hora, como nos aplicativos de conversa */
+.zap-balao > p::after {
+  content: '';
+  display: inline-block;
+  width: 36px;
+}
+
+.zap-balao time {
+  position: absolute;
+  right: 9px;
+  bottom: 5px;
+  color: var(--zap-fraco);
+  font-size: 10.5px;
+}
+
+.zap-foto {
+  display: block;
+  width: 270px;
+  max-width: 100%;
+  height: auto;
+  aspect-ratio: 8 / 5;
+  margin: 4px 0 6px;
+  border-radius: 9px;
+  background: var(--zap-linha);
+  object-fit: cover;
+}
+
+/* ---------- Reações ---------- */
+
+.zap-reacoes {
+  position: absolute;
+  left: 10px;
+  bottom: -15px;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 2px 7px;
+  border: 1px solid var(--zap-linha);
+  border-radius: 999px;
+  background: var(--zap-balao);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.zap-reacoes b {
+  margin-left: 4px;
+  color: var(--zap-fraco);
+  font-size: 11.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.zap-reacoes [hidden],
+.zap-reacoes[hidden] {
+  display: none;
+}
+
+/* Emoji que sobe por fora do celular */
+.zap-voa {
+  position: absolute;
+  z-index: 2;
+  font-size: 26px;
+  line-height: 1;
+  pointer-events: none;
+}
+
+/* ---------- Digitando ---------- */
+
+.zap-digitando .zap-balao {
+  display: flex;
+  gap: 4px;
+  padding: 12px 13px;
+}
+
+.zap-digitando i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--zap-fraco);
+  animation: zap-ponto 1s ease-in-out infinite;
+}
+
+.zap-digitando i:nth-child(2) {
+  animation-delay: 0.15s;
+}
+
+.zap-digitando i:nth-child(3) {
+  animation-delay: 0.3s;
+}
+
+@keyframes zap-ponto {
+  0%,
+  60%,
+  100% {
+    opacity: 0.35;
+    transform: none;
+  }
+  30% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+
+/* ---------- Enquete ---------- */
+
+.zap-enquete {
+  width: 246px;
+  max-width: 100%;
+  padding-bottom: 14px;
+}
+
+.zap-enquete > p {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.zap-enquete__dica {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--zap-fraco);
+  font-size: 11.5px;
+}
+
+.zap-opcao {
+  display: grid;
+  grid-template-columns: 20px 1fr auto 20px;
+  align-items: center;
+  gap: 5px 8px;
+  width: 100%;
+  min-height: 44px;
+  padding: 5px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.zap-opcao__marca {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--zap-fraco);
+  border-radius: 50%;
+  color: #13200a;
+  font-size: 11px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.zap-opcao:hover .zap-opcao__marca {
+  border-color: #97c800;
+}
+
+.zap-opcao[aria-pressed='true'] .zap-opcao__marca {
+  border-color: #97c800;
+  background: #97c800;
+}
+
+.zap-opcao[aria-pressed='true'] .zap-opcao__marca::before {
+  content: '✓';
+  font-weight: 900;
+}
+
+.zap-opcao:focus-visible,
+.zap-entrar:focus-visible,
+.zap-pausa:focus-visible {
+  outline: 3px solid var(--color-primary-7);
+  outline-offset: 2px;
+  border-radius: 10px;
+}
+
+.zap-opcao__quem {
+  display: flex;
+}
+
+.zap-opcao__quem i {
+  display: grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  margin-left: -5px;
+  border: 1.5px solid var(--zap-balao);
+  border-radius: 50%;
+  background: var(--cor);
+  color: #ffffff;
+  font-size: 8.5px;
+  font-style: normal;
+  font-weight: 700;
+}
+
+.zap-opcao__quem [hidden] {
+  display: none;
+}
+
+.zap-opcao b {
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+.zap-opcao__barra {
+  grid-column: 2 / -1;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--zap-linha);
+}
+
+.zap-opcao__barra span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: #97c800;
+  transition: width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ---------- Rodapé do celular e pausa ---------- */
+
+.zap-rodape {
+  flex: none;
+  padding: 9px 12px 18px;
+  border-top: 1px solid var(--zap-linha);
+  background: var(--zap-topo);
+}
+
+.zap-regra {
+  margin: 0 0 8px;
+  color: var(--zap-fraco);
+  font-size: 12px;
+  text-align: center;
+}
+
+.zap-regra i {
+  margin-right: 3px;
+  color: var(--zap-verde);
+}
+
+.zap-entrar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: none;
+  min-height: 46px;
+  border-radius: 999px;
+  background: #97c800;
+  color: #13200a;
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.zap-entrar:hover,
+.zap-entrar:focus {
+  background: #a9d91a;
+  color: #13200a;
+}
+
+.zap-entrar i {
+  font-size: 18px;
+}
+
+.zap-pausa {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-left: auto;
+  border: 1px solid rgba(151, 200, 0, 0.4);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-neutral-1);
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.zap-pausa:hover {
+  background: rgba(151, 200, 0, 0.16);
+}
+
+.zap-pausa[hidden] {
+  display: none;
+}
+
+@media (max-width: 680px) {
+  /* passa por cima dos recuos da seção para o celular não ficar espremido */
+  .zap {
+    margin-inline: -44px;
+    padding-inline: 6px;
+  }
+
+  .highlight-header:has(.zap-pausa) {
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 360px) {
+  .zap-opcao {
+    grid-template-columns: 20px 1fr 20px;
+  }
+
+  .zap-opcao__quem {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .zap-opcao__barra span {
+    transition: none;
+  }
+}

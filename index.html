@@ -587,7 +587,7 @@ Simplesmente sensacional</p>
             </div>
             <h3 class="section-subtitle">Nosso grupo para quem vive a rotina da banca</h3>
             <p class="comunidade-intro">
-              Um ponto de encontro direto com a equipe: novidades, bastidores, promoções e conversas de quem ama crepe de verdade.
+              Um ponto de encontro direto com a equipe: novidades, bastidores, promoções e enquetes para quem ama crepe de verdade.
               Junte-se para ficar por dentro de tudo e ajudar a construir novos sabores.
             </p>
 
@@ -608,7 +608,7 @@ Simplesmente sensacional</p>
                 <i class="fa-solid fa-utensils"></i>
                 <div>
                   <strong>NOVIDADES DO CARDÁPIO</strong>
-                  <span>Conheça os sabores novos e dê a sua opinião direto para a equipe.</span>
+                  <span>Conheça os sabores novos e dê a sua opinião nas enquetes da equipe.</span>
                 </div>
               </li>
 
@@ -625,13 +625,98 @@ Simplesmente sensacional</p>
             </div>
           </div>
 
-          <aside class="comunidade-highlight" aria-label="O que acontece no Clube Máximo">
+          <aside class="comunidade-highlight" aria-label="Simulação do grupo Clube Máximo">
             <div class="highlight-header">
               <span class="highlight-title">Dentro do grupo</span>
-              <span class="highlight-tag">Exemplo de mensagem</span>
+              <span class="highlight-tag">Simulação</span>
+              <button type="button" class="zap-pausa" id="zap-pausa" aria-label="Pausar a simulação" hidden>
+                <i class="fa-solid fa-pause" aria-hidden="true"></i>
+              </button>
             </div>
-            <div class="highlight-visual" aria-label="Exemplo de interações no grupo exclusivo">
-              <img src="src/images/celulargrupo.webp" alt="Visual do grupo exclusivo Máximo Crepes em um celular" loading="lazy" decoding="async" />
+            <div class="zap" id="zap">
+              <div class="zap-fone">
+                <div class="zap-tela">
+                  <div class="zap-status" aria-hidden="true">
+                    <span>18:05</span>
+                    <span><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span>
+                  </div>
+                  <div class="zap-topo">
+                    <i class="fa-solid fa-chevron-left" aria-hidden="true"></i>
+                    <img src="src/images/logo.png" alt="" width="36" height="36" loading="lazy" decoding="async" />
+                    <div>
+                      <strong>Clube Máximo</strong>
+                      <span id="zap-situacao">200+ participantes</span>
+                    </div>
+                  </div>
+                  <!-- Exemplo do grupo: só a equipe escreve; os clientes reagem e votam.
+                       Para mudar, edite os textos aqui: a animação
+                       (javascript/grupo-animado.js) segue a ordem das mensagens. -->
+                  <div class="zap-conversa">
+                    <ol class="zap-lista">
+                      <li class="zap-dia">Hoje</li>
+                      <li class="zap-msg">
+                        <div class="zap-balao">
+                          <strong class="zap-nome">Máximo Crepes <small>Equipe</small></strong>
+                          <img class="zap-foto" src="src/images/cardapio/ifood/crepe-do-papai.jpg" alt="Crepe do Papai" width="270" height="169" loading="lazy" decoding="async" />
+                          <p>Boa noite, galera! 🔥 Crepe do Papai saindo da chapa agora. Quem vem? Reage aqui 👇</p>
+                          <time>18:02</time>
+                          <span class="zap-reacoes" aria-hidden="true"><span>😍</span><span>🔥</span><span>❤️</span><b>47</b></span>
+                        </div>
+                      </li>
+                      <li class="zap-msg">
+                        <div class="zap-balao">
+                          <div class="zap-enquete">
+                            <p>Qual é o seu campeão? 🏆</p>
+                            <span class="zap-enquete__dica" role="status">Toque para votar</span>
+                            <button type="button" class="zap-opcao" data-votos="28" aria-pressed="false">
+                              <span class="zap-opcao__marca" aria-hidden="true"></span>
+                              <span class="zap-opcao__nome">Crepe do Papai</span>
+                              <span class="zap-opcao__quem" aria-hidden="true"><i style="--cor: #d9480f">A</i><i style="--cor: #1c7ed6">R</i></span>
+                              <b>28</b>
+                              <span class="zap-opcao__barra" aria-hidden="true"><span style="width: 46%"></span></span>
+                            </button>
+                            <button type="button" class="zap-opcao" data-votos="22" aria-pressed="false">
+                              <span class="zap-opcao__marca" aria-hidden="true"></span>
+                              <span class="zap-opcao__nome">Bacon Supreme</span>
+                              <span class="zap-opcao__quem" aria-hidden="true"><i style="--cor: #7048e8">L</i><i style="--cor: #c2255c">M</i></span>
+                              <b>22</b>
+                              <span class="zap-opcao__barra" aria-hidden="true"><span style="width: 36%"></span></span>
+                            </button>
+                            <button type="button" class="zap-opcao" data-votos="11" aria-pressed="false">
+                              <span class="zap-opcao__marca" aria-hidden="true"></span>
+                              <span class="zap-opcao__nome">Máximo Burger</span>
+                              <span class="zap-opcao__quem" aria-hidden="true"><i style="--cor: #0b7285">B</i><i style="--cor: #e67700">J</i></span>
+                              <b>11</b>
+                              <span class="zap-opcao__barra" aria-hidden="true"><span style="width: 18%"></span></span>
+                            </button>
+                          </div>
+                          <time>18:03</time>
+                        </div>
+                      </li>
+                      <li class="zap-msg">
+                        <div class="zap-balao">
+                          <p>Crepe do Papai na frente! 👀 Ainda dá tempo de votar.</p>
+                          <time>18:04</time>
+                          <span class="zap-reacoes" aria-hidden="true"><span>😂</span><span>👏</span><b>19</b></span>
+                        </div>
+                      </li>
+                      <li class="zap-msg">
+                        <div class="zap-balao">
+                          <p>Valeu pelos votos! Aqui vocês que mandam 💚</p>
+                          <time>18:05</time>
+                          <span class="zap-reacoes" aria-hidden="true"><span>💚</span><span>🙌</span><b>32</b></span>
+                        </div>
+                      </li>
+                    </ol>
+                  </div>
+                  <div class="zap-rodape">
+                    <p class="zap-regra"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Só a equipe escreve. Você reage e vota.</p>
+                    <a class="zap-entrar" href="https://chat.whatsapp.com/KA0cJsGEYuZLui806i1MYU" target="_blank" rel="noopener">
+                      <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Entrar no grupo
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
             <div class="highlight-footer">
               <span class="highlight-status">
@@ -913,6 +998,7 @@ Simplesmente sensacional</p>
     <script defer src="src/javascript/horario.js"></script>
     <script defer src="src/javascript/script.js"></script>
     <script defer src="src/javascript/hero-animado.js"></script>
+    <script defer src="src/javascript/grupo-animado.js"></script>
     <script defer src="src/javascript/eventos-config.js"></script>
     <script defer src="src/javascript/eventos-home.js"></script>
     <script defer src="src/javascript/google-reviews.js"></script>
